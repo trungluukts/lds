@@ -744,8 +744,8 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <p class="sub" style="margin:0">Các trang soi cầu hay giới thiệu dàn đề, dàn lô, song thủ, bạch thủ, “nuôi khung” gấp thếp, kèm lời hứa “tỷ lệ trúng cao”. Ở đây app làm lại đúng quy tắc phổ biến của từng cách, rồi chấm trên <b>các kỳ thật từ 29/08/2023 đến nay</b>, so với chọn bừa và tính tiền lãi lỗ theo tỷ lệ trả thưởng ở mục 4.</p>
     <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
       <label class="f" style="max-width:120px">Đầu/đuôi đề: 1 ăn<input type="text" id="pw-dd" inputmode="decimal" value="9"></label>
-      <label class="f" style="max-width:120px">Xiên 2: 1 ăn<input type="text" id="pw-x2" inputmode="decimal" value="10"></label>
-      <label class="f" style="max-width:120px">Xiên 3: 1 ăn<input type="text" id="pw-x3" inputmode="decimal" value="40"></label>
+      <label class="f" style="max-width:120px">Xiên 2: 1 ăn<input type="text" id="pw-x2" inputmode="decimal" value="17"></label>
+      <label class="f" style="max-width:120px">Xiên 3: 1 ăn<input type="text" id="pw-x3" inputmode="decimal" value="65"></label>
       <label class="f" style="max-width:120px">3 càng: 1 ăn<input type="text" id="pw-d3" inputmode="decimal" value="400"></label>
       <label class="f" style="max-width:120px">4 càng: 1 ăn<input type="text" id="pw-d4" inputmode="decimal" value="4000"></label>
     </div>
@@ -804,7 +804,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
       <label class="f" style="max-width:150px">Tiền mỗi cặp (nghìn đ)<input type="text" id="xg-tien" inputmode="decimal" value="100"></label>
       <button type="button" class="btn gold" id="xg-run">Tính</button>
     </div>
-    <p class="note" style="margin:0">Xiên 2 trả 1 ăn <span id="xg-px">10</span> (sửa ở màn Trang mạng, ô tỷ lệ trả thưởng). Trên điện thoại, 30 ngày mất khoảng 1–2 phút.</p>
+    <p class="note" style="margin:0">Xiên 2 trả 1 ăn <span id="xg-px">17</span> (sửa ở màn Trang mạng, ô tỷ lệ trả thưởng). Trên điện thoại, 30 ngày mất khoảng 1–2 phút.</p>
     <div id="xg-out"></div>
   </section>
   <section class="card" id="g-xien">
@@ -2067,7 +2067,7 @@ function xgPairs(a){var u=[];a.forEach(function(v){if(u.indexOf(v)<0)u.push(v);}
 function xgInit(){var s=$('xg-m');if(!s||s.options.length||!M.L)return;s.appendChild(el('option',{value:'30',text:'30 ngày gần nhất'}));
   var last=M.L[M.L.length-1].d,y=+last.slice(0,4),m=+last.slice(5,7);for(var k=0;k<12;k++){var mm=('0'+m).slice(-2);s.appendChild(el('option',{value:y+'-'+mm,text:'Tháng '+mm+'/'+y}));m--;if(!m){m=12;y--;}}
   $('xg-run').addEventListener('click',xgRun);}
-function xgNow(){var o=$('xg-now');if(!o)return;xgInit();$('xg-px').textContent=fmt(numIn('pw-x2',10),0);
+function xgNow(){var o=$('xg-now');if(!o)return;xgInit();$('xg-px').textContent=fmt(numIn('pw-x2',17),0);
   var a=[].map.call(document.querySelectorAll('#fc-x2 .ball, #fc-x3 .ball'),function(b){return +b.textContent;}),P=xgPairs(a);o.textContent='';if(!P.p.length)return;
   var p0=LM&&LM.X?LM.X.x2.p0:0.055;
   o.appendChild(el('div',{'class':'kdn',text:'Kỳ tới, '+P.u.length+' số ('+P.u.map(two).join(' ')+') ghép được '+P.p.length+' cặp; mỗi cặp có khả năng về đủ ≈ '+pctX(p0)+'. Chờ kết quả, không phải gợi ý.'}));
@@ -2076,7 +2076,7 @@ function xgRun(){xgInit();var o=$('xg-out'),v=$('xg-m').value,L=M.L,days;
   if(v==='30')days=L.slice(-30);else days=L.filter(function(x){return x.d.slice(0,7)===v;});
   days=days.filter(function(x){return x.dg;});if(!days.length){o.textContent='Không có kỳ nào đủ 27 giải trong khoảng này.';return;}
   var key=L.length+'|'+L[L.length-1].d+'|'+M.LL.length+'|'+(LM?1:0);if(key!==KD.key){KD.key=key;KD.cache={};}
-  var job=++XG.job,res=[],k=0,st=numIn('xg-tien',100),PX=numIn('pw-x2',10);
+  var job=++XG.job,res=[],k=0,st=numIn('xg-tien',100),PX=numIn('pw-x2',17);
   function step(){if(job!==XG.job)return;if(k>=days.length){xgShow(res,st,PX);return;}
     o.textContent='Đang tính '+(k+1)+'/'+days.length+'…';var x=days[k],f=KD.cache[x.d];
     if(!f){f=KD.cache[x.d]=kdForecast(x.d);}
@@ -2293,7 +2293,7 @@ function renderWeb(){
     var n=0,h=0;for(var i=Math.max(i0,1);i<L.length;i++){n++;if(m.g(de[i])===m.s(i))h++;}
     rows.push([{n:m.n,r:m.r},'Đầu/đuôi',n,h/n,0.1,(PD*h-n)/n,'',1]);});
   /* xiên, càng: cách tốt nhất (chọn ở giai đoạn dò) của từng loại, chấm trên kiểm chứng */
-  if(LM&&LM.X){var PX={x2:numIn('pw-x2',10),x3:numIn('pw-x3',40),d3:numIn('pw-d3',400),d4:numIn('pw-d4',4000)},NM={x2:'Xiên 2',x3:'Xiên 3',d3:'3 càng',d4:'4 càng'};
+  if(LM&&LM.X){var PX={x2:numIn('pw-x2',17),x3:numIn('pw-x3',65),d3:numIn('pw-d3',400),d4:numIn('pw-d4',4000)},NM={x2:'Xiên 2',x3:'Xiên 3',d3:'3 càng',d4:'4 càng'};
     ['x2','x3','d3','d4'].forEach(function(k){var s=LM.X[k],b=s.best,n=b.te[1],h=b.te[0];if(!n)return;
       rows.push([{n:NM[k]+': '+b.d,r:'Cách tốt nhất trong '+s.N+' cách '+NM[k].toLowerCase()+' phổ biến, chọn theo giai đoạn dò.'},NM[k],n,h/n,s.p0,(PX[k]*h-n)/n,'',k[0]==='x'?(k==='x2'?2:3):1]);});}
   rows.forEach(function(r){var m=r[0];if(r[5]>=0)allLoss=false;
@@ -2482,7 +2482,7 @@ function renderCatalog(){
   [{n:'Đánh đầu đề bệt',how:'Đánh “đầu” (chữ số hàng chục của đề), chọn đúng đầu của đề hôm trước.',rule:'Đầu = đầu đề kỳ trước.',g:function(v){return Math.floor(v/10);},s:function(j){return Math.floor(DE[j-1]/10);}},
    {n:'Đánh đuôi đề lộn',how:'Đánh “đuôi” (chữ số hàng đơn vị của đề), lấy đầu hôm trước làm đuôi.',rule:'Đuôi = đầu đề kỳ trước.',g:function(v){return v%10;},s:function(j){return Math.floor(DE[j-1]/10);}}].forEach(function(m){
     var n=0,h=0;for(var j=j0;j<N;j++){n++;if(m.g(DE[j])===m.s(j))h++;}XC.push([m,{n:n,k:1,hit:h/n,exp:0.1,roi:(PD*h-n)/n,p:1-ncdf((h-n*0.1)/Math.sqrt(n*0.09)),unit:'chữ số'}]);});
-  if(LM&&LM.X){var PX={x2:numIn('pw-x2',10),x3:numIn('pw-x3',40),d3:numIn('pw-d3',400),d4:numIn('pw-d4',4000)},NM={x2:'Xiên 2',x3:'Xiên 3',d3:'3 càng',d4:'4 càng'},
+  if(LM&&LM.X){var PX={x2:numIn('pw-x2',17),x3:numIn('pw-x3',65),d3:numIn('pw-d3',400),d4:numIn('pw-d4',4000)},NM={x2:'Xiên 2',x3:'Xiên 3',d3:'3 càng',d4:'4 càng'},
     HOW={x2:'Ghép 2 số lô thành 1 bộ, phải về đủ cả 2 mới thắng. Các trang ghép theo lô nóng, lô rơi, lô gan, cặp hay về cùng nhau…',x3:'Ghép 3 số lô thành 1 bộ, phải về đủ cả 3.',d3:'Đánh 3 số cuối giải đặc biệt. Các trang soi theo chu kỳ, bạc nhớ, giải nhất, ghép càng với đề…',d4:'Đánh 4 số cuối giải đặc biệt.'};
     ['x2','x3','d3','d4'].forEach(function(k){var s=LM.X[k],b=s.best,n=b.te[1],h=b.te[0];if(!n)return;
       XC.push([{n:NM[k],how:HOW[k],rule:'App thử '+s.N+' cách phổ biến, lấy cách tốt nhất ở giai đoạn dò: '+b.d+'.'},{n:n,k:k[0]==='x'?(k==='x2'?2:3):(k==='d3'?3:4),hit:h/n,exp:s.p0,roi:(PX[k]*h-n)/n,p:1-ncdf((h-n*s.p0)/Math.sqrt(n*s.p0*(1-s.p0))),unit:k[0]==='x'?'số trong bộ':'chữ số'}]);});}
