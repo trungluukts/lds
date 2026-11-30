@@ -336,6 +336,9 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
 #g-kd .kdl .k{min-width:30px;font-weight:700;font-size:14px}
 #g-kd .kb{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:50%;font-family:var(--num);font-weight:700;font-size:17px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
 #g-kd .kb.hit{background:#1F9D55;border-color:#1F9D55;color:#fff}
+.kp{display:inline-block;padding:3px 9px;border-radius:14px;border:2px solid var(--line);font-family:var(--num);font-weight:700;font-size:15px;background:var(--card);color:var(--ink);white-space:nowrap}
+.kp.hit{background:#1F9D55;border-color:#1F9D55;color:#fff}
+#fc-x9{flex-wrap:wrap;gap:6px}
 #g-kd .kb sup{font-size:10px;margin-left:1px}
 #g-kd .tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
 #g-kd .tag.ok{background:#DDF5E6;color:#14653A}
@@ -777,6 +780,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div class="fc-row"><span class="fc-k">Lô</span><div class="balls" id="fc-lo"></div><span class="fc-p" id="fc-lop">mỗi số 23,9%</span></div>
     <div class="fc-row"><span class="fc-k">Xiên 2</span><div class="balls" id="fc-x2"></div><span class="fc-p" id="fc-x2p"></span></div>
     <div class="fc-row"><span class="fc-k">Xiên 3</span><div class="balls" id="fc-x3"></div><span class="fc-p" id="fc-x3p"></span></div>
+    <div class="fc-row"><span class="fc-k">Ghép xiên 2</span><div class="balls" id="fc-x9"></div><span class="fc-p" id="fc-x9p"></span></div>
     <div class="fc-row"><span class="fc-k">3 càng</span><div class="balls" id="fc-d3"></div><span class="fc-p" id="fc-d3p">0,1%</span></div>
     <div class="fc-row"><span class="fc-k">4 càng</span><div class="balls" id="fc-d4"></div><span class="fc-p" id="fc-d4p">0,01%</span></div>
     <p class="fc-n">Đề, lô: số được nhiều loại cầu cùng báo nhất. Xiên, 3 càng, 4 càng: số của cách dò tốt nhất ở giai đoạn dò. Chưa cách nào qua kiểm chứng nên các số này có cơ hội như mọi số khác. Xiên 2/3 trúng khi cả 2/3 số đều về.</p>
@@ -1866,6 +1870,7 @@ function renderXien(){
       else X[k].best.next.forEach(function(v){b.appendChild(el('span',{'class':'ball big2'+(XW[k]>2?' w':''),text:xfmt(k,v)}));});
       if(X)$('fc-'+k+'p').textContent=(k[0]==='x'?'cả bộ ':'')+pctX(X[k].p0);}
   });
+  var b9=$('fc-x9');if(b9){b9.textContent='';if(X){xg9(X.x2.best.next,X.x3.best.next).forEach(function(q){b9.appendChild(xgChip(q,false));});$('fc-x9p').textContent='mỗi cặp '+pctX(X.x2.p0);}}
   if(!X){box.appendChild(el('p',{'class':'sub',text:'Đang tính…'}));return;}
   var tb=el('tbody'),tbl=el('div',{'class':'tbl'},[el('table',{style:'min-width:760px'},[el('thead',null,[el('tr',null,[el('th',{text:'Loại'}),el('th',{text:'Cách dò tốt nhất'}),el('th',{text:'Báo kỳ tới'}),el('th',{'class':'r',text:'Đã thử'}),el('th',{'class':'r',text:'Giai đoạn dò'}),el('th',{'class':'r',text:'Kiểm chứng'}),el('th',{'class':'r',text:'Mức may rủi'}),el('th',{text:'Kết luận'})])]),tb])]);
   ['x2','x3','d3','d4'].forEach(function(k){var s=X[k],r=s.best,ok=s.passed.indexOf(r)>=0;
@@ -2064,6 +2069,8 @@ function kdLabel(d){var t=kdToday();return d===t?'Hôm nay':d===addDays(t,-1)?'H
 function kdBall(x,hit,cnt){var b=el('span',{'class':'kb'+(hit?' hit':''),text:two(x)});if(hit&&cnt>1)b.appendChild(el('sup',{text:'×'+cnt}));return b;}
 
 var XG={job:0};
+function xg9(a,b){a=a||[];b=b||[];return xgPairs(a.concat(b)).p.filter(function(q){return !(a.indexOf(q[0])>=0&&a.indexOf(q[1])>=0);});}
+function xgChip(q,hit){return el('span',{'class':'kp'+(hit?' hit':''),text:two(q[0])+'-'+two(q[1])});}
 function xgPairs(a){var u=[];a.forEach(function(v){if(u.indexOf(v)<0)u.push(v);});var p=[];for(var i=0;i<u.length;i++)for(var k=i+1;k<u.length;k++)p.push([u[i],u[k]]);return {u:u,p:p};}
 function xgInit(){var s=$('xg-m');if(!s||s.options.length||!M.L)return;s.appendChild(el('option',{value:'30',text:'30 ngày gần nhất'}));[['y1','1 năm'],['y2','2 năm'],['y3','3 năm'],['y5','5 năm']].forEach(function(q){s.appendChild(el('option',{value:q[0],text:q[1]}));});
   var last=M.L[M.L.length-1].d,y=+last.slice(0,4),m=+last.slice(5,7);for(var k=0;k<12;k++){var mm=('0'+m).slice(-2);s.appendChild(el('option',{value:y+'-'+mm,text:'Tháng '+mm+'/'+y}));m--;if(!m){m=12;y--;}}
@@ -2122,6 +2129,7 @@ function kdRender(){
   c0.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:'Lô'})].concat([].map.call(curL,function(b){return kdBall(+b.textContent,false);})).concat([el('span',{'class':'tag wait',text:'Chờ kết quả'})])));
   [['fc-x2','Xiên 2'],['fc-x3','Xiên 3'],['fc-d3','3 càng'],['fc-d4','4 càng']].forEach(function(a){var bs=[].map.call(document.querySelectorAll('#'+a[0]+' .ball'),function(b){return b.textContent;});if(!bs.length)return;
     c0.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:a[1]}),el('span',{'class':'kdn',style:'font-family:var(--num);font-size:15px;color:var(--ink)',text:bs.join(' · ')}),el('span',{'class':'tag wait',text:'Chờ kết quả'})]));});
+  if(LM&&LM.X){var p9=xg9(LM.X.x2.best.next,LM.X.x3.best.next);if(p9.length)c0.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:'Ghép '+p9.length+' cặp'})].concat(p9.map(function(q){return xgChip(q,false);})).concat([el('span',{'class':'tag wait',text:'Chờ kết quả'})])));}
   box.appendChild(r0);
   var slots=days.map(function(x){var r=el('div',{'class':'kdrow'},[el('div',{'class':'kdd'},[el('b',{text:kdLabel(x.d)+' '+vnDate(x.d)}),el('span',{'class':'db5',text:x.de})]),el('div',null,[el('span',{'class':'kdn',text:'Đang tính lại dự báo…'})])]);box.appendChild(r);return r;});
   function fill(k){
@@ -2137,6 +2145,8 @@ function kdRender(){
     else c.appendChild(el('div',{'class':'kdn',text:'Lô: kỳ này chưa có đủ 27 giải nên chưa so được.'}));
     if(f.X&&x.dg){var s2=kdLoSet(x.dg);[['x2','Xiên 2'],['x3','Xiên 3']].forEach(function(a){var nx=f.X[a[0]],ok=nx.every(function(v){return s2[v];});
         c.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:a[1]})].concat(nx.map(function(v){return kdBall(v,!!s2[v]);})).concat([el('span',{'class':'tag '+(ok?'ok':'no'),text:ok?'Trúng cả bộ':'Trượt'})])));});
+      var p9=xg9(f.X.x2,f.X.x3);if(p9.length){var h9=p9.filter(function(q){return s2[q[0]]&&s2[q[1]];}).length;
+        c.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:'Ghép '+p9.length+' cặp'})].concat(p9.map(function(q){return xgChip(q,s2[q[0]]&&s2[q[1]]);})).concat([el('span',{'class':'tag '+(h9?'ok':'no'),text:h9?'Trúng '+h9+'/'+p9.length:'Trượt cả '+p9.length})])));}
       [['d3','3 càng',3],['d4','4 càng',4]].forEach(function(a){var real=x.de.slice(-a[2]),nx=f.X[a[0]].map(function(v){return String(v).padStart(a[2],'0');}),ok=nx.indexOf(real)>=0;
         c.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:a[1]}),el('span',{'class':'tag '+(ok?'ok':'no'),style:'font-family:var(--num);font-size:15px',text:nx.join(' · ')}),el('span',{'class':'kdn',text:ok?'Đúng':'Sai, về '+real})]));});}
     setTimeout(function(){fill(k+1);},10);
@@ -2144,15 +2154,16 @@ function kdRender(){
   $('kd-sum').textContent='Đang tính…';fill(0);
 }
 function kdSummary(days){
-  var nd=0,hd=0,nl=0,hl=0,p0=LM?LM.S.p0:0.238,xs={x2:[0,0],x3:[0,0],d3:[0,0],d4:[0,0]};
+  var nd=0,hd=0,nl=0,hl=0,p0=LM?LM.S.p0:0.238,xs={x2:[0,0],x3:[0,0],d3:[0,0],d4:[0,0],x9:[0,0]};
   days.forEach(function(x){var f=KD.cache[x.d];if(!f)return;nd++;if(f.de.indexOf(+x.de.slice(-2))>=0)hd++;
     if(x.dg&&f.lo.length){var s=kdLoSet(x.dg);nl+=f.lo.length;hl+=f.lo.filter(function(v){return s[v];}).length;}
     if(f.X&&x.dg){var s3=kdLoSet(x.dg);['x2','x3'].forEach(function(k){xs[k][1]++;if(f.X[k].every(function(v){return s3[v];}))xs[k][0]++;});
+      xg9(f.X.x2,f.X.x3).forEach(function(q){xs.x9[1]++;if(s3[q[0]]&&s3[q[1]])xs.x9[0]++;});
       [['d3',3],['d4',4]].forEach(function(a){xs[a[0]][1]++;if(f.X[a[0]].map(function(v){return String(v).padStart(a[1],'0');}).indexOf(x.de.slice(-a[1]))>=0)xs[a[0]][0]++;});}});
   var b=$('kd-sum');b.textContent='';
   b.appendChild(el('div',null,[el('b',{text:nd+' kỳ · Đề: '}),document.createTextNode('đúng '+hd+'/'+nd+' kỳ; nếu chọn bừa 3 số thì trung bình đúng '+fmt(nd*0.03,2)+' kỳ (3% mỗi kỳ).')]));
   if(nl)b.appendChild(el('div',null,[el('b',{text:'Lô: '}),document.createTextNode('trúng '+hl+'/'+nl+' số ('+pct(hl/nl)+'); chọn bừa thì mỗi số về khoảng '+pct(p0)+', tức trung bình '+fmt(nl*p0,1)+' số.')]));
-  if(xs.x2[1]&&LM&&LM.X){var XP=LM.X;b.appendChild(el('div',null,[el('b',{text:'Xiên, càng: '}),document.createTextNode('xiên 2 trúng '+xs.x2[0]+'/'+xs.x2[1]+' (bừa '+pctX(XP.x2.p0)+' mỗi kỳ), xiên 3 '+xs.x3[0]+'/'+xs.x3[1]+' (bừa '+pctX(XP.x3.p0)+'), 3 càng '+xs.d3[0]+'/'+xs.d3[1]+' (bừa 0,1%), 4 càng '+xs.d4[0]+'/'+xs.d4[1]+' (bừa 0,01%).')]));}
+  if(xs.x2[1]&&LM&&LM.X){var XP=LM.X;b.appendChild(el('div',null,[el('b',{text:'Xiên, càng: '}),document.createTextNode('xiên 2 trúng '+xs.x2[0]+'/'+xs.x2[1]+' (bừa '+pctX(XP.x2.p0)+' mỗi kỳ), xiên 3 '+xs.x3[0]+'/'+xs.x3[1]+' (bừa '+pctX(XP.x3.p0)+'), 3 càng '+xs.d3[0]+'/'+xs.d3[1]+' (bừa 0,1%), 4 càng '+xs.d4[0]+'/'+xs.d4[1]+' (bừa 0,01%).'+(xs.x9[1]?' Các cặp ghép trúng '+xs.x9[0]+'/'+xs.x9[1]+' cặp ('+pctX(xs.x9[0]/xs.x9[1])+', bừa '+pctX(XP.x2.p0)+').':''))]));}
   b.appendChild(el('div',{'class':'kdn',text:nd<30?'Số kỳ còn ít, chênh lệch với may rủi lúc này chỉ là dao động ngẫu nhiên. Màn “Chứng minh” kiểm trên hơn 1.000 kỳ.':'Chênh lệch nhỏ quanh mức may rủi là dao động ngẫu nhiên; màn “Chứng minh” kiểm trên hơn 1.000 kỳ.'}));
 }
 document.querySelectorAll('#g-kd [data-kd]').forEach(function(bt){bt.addEventListener('click',function(){KD.n=+bt.dataset.kd;document.querySelectorAll('#g-kd [data-kd]').forEach(function(x){x.setAttribute('aria-pressed',x===bt?'true':'false');});kdRender();});});
