@@ -523,6 +523,21 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div class="kpi k2"><span>Qua kiểm chứng (đã hiệu chỉnh)</span><b id="k-pass"></b><small>Cần p &lt; 0,05 ÷ số biến thể</small></div>
     <div class="kpi k3"><span>“Đạt” p &lt; 5% nếu không hiệu chỉnh</span><b id="k-raw"></b><small id="k-raw2"></small></div>
   </div>
+<section class="card" id="g-dd">
+    <h2>Đường đi đầu, đít của số đề</h2>
+    <p class="sub" style="margin:0 0 10px">Đầu là chữ số hàng chục, đít là chữ số cuối của giải đặc biệt. Nếu hoàn toàn ngẫu nhiên, đường đi dao động quanh mức trung bình (4,5 với đầu/đít, 49,5 với 2 số) và không có hướng nào lặp lại.</p>
+    <div class="seg" id="dd-v"><button type="button" data-v="dau" aria-pressed="true">Đầu</button><button type="button" data-v="dit" aria-pressed="false">Đít</button><button type="button" data-v="hai" aria-pressed="false">2 số cuối</button></div>
+    <div class="row" style="gap:10px;margin:10px 0;flex-wrap:wrap">
+      <label>Đơn vị <select id="dd-u"><option value="d">Ngày</option><option value="w">Tuần (trung bình)</option><option value="m">Tháng (trung bình)</option><option value="t">Thứ trong tuần</option><option value="n">Ngày trong tháng</option></select></label>
+      <label>Khoảng <select id="dd-r"><option value="30">30 ngày</option><option value="90">90 ngày</option><option value="365" selected>1 năm</option><option value="1095">3 năm</option><option value="0">Tất cả</option></select></label>
+    </div>
+    <div id="dd-chart" style="width:100%;overflow:hidden"></div>
+    <p class="note" id="dd-note"></p>
+    <h3 style="margin:14px 0 4px">Thử tìm quy luật từ đường đi</h3>
+    <p class="sub" style="margin:0 0 8px">8 cách đoán từ đường đi, chấm trên từng kỳ chỉ dùng dữ liệu trước kỳ đó. Kiểm chứng là các kỳ từ 29/08/2023. Đoán bừa: đầu hoặc đít đúng 10%, 2 số đúng 1%.</p>
+    <div class="tbl"><table style="min-width:720px"><thead><tr><th>Cách đoán</th><th>Báo kỳ tới</th><th class="r">Đầu đúng</th><th class="r">Đít đúng</th><th class="r">2 số đúng</th><th>Kết luận</th></tr></thead><tbody id="dd-tb"></tbody></table></div>
+    <p class="note" id="dd-sum"></p>
+  </section>
   <section class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-end;gap:12px">
       <div><h2>Cầu đề tốt nhất của từng loại</h2><p class="sub">Chọn theo thành tích ở giai đoạn dò, rồi đem kiểm chứng. 1,0× là đúng bằng may rủi.</p></div>
@@ -1448,7 +1463,7 @@ function recompute(){
   M={L:L,draws:draws,nTrain:nTrain,res:res,S:S,sh:null};
   var LL=L.filter(function(x){return x.dg;});M.LL=LL;
   loDirty=true;
-  renderData();renderScan();renderPicks();renderExtra();
+  renderData();renderScan();renderPicks();renderExtra();try{renderDd();}catch(e){console.error(e);}
   var cur=document.querySelector('.tab[aria-selected="true"]').dataset.tab;
   if(cur==='lo'||cur==='sug'||cur==='proof'||cur==='web')tick(runLo);else renderSug();
 }
@@ -2053,6 +2068,89 @@ document.querySelectorAll('#g-win [data-win]').forEach(function(b){b.addEventLis
 $('w-run').addEventListener('click',function(){if(LM)runWF();});
 window.__lds=function(){return {M:M,LM:LM,WIN:WIN};};
 
+
+
+// ================= ĐƯỜNG ĐI ĐẦU ĐÍT (v5.0)
+var DD={v:'dau',key:''};
+var DDT=['CN','T2','T3','T4','T5','T6','T7'];
+function ddVal(x,v){var a=+x.de.slice(-2,-1),b=+x.de.slice(-1);return v==='dau'?a:v==='dit'?b:a*10+b;}
+function ddWd(d){return new Date(d+'T00:00:00Z').getUTCDay();}
+function ddSvg(pts,opt){ /* pts: [{x:label,y:value,n}] */
+  var W=opt.W||720,H=250,l=30,r=10,tp=12,bt=30,max=opt.max,NS='http://www.w3.org/2000/svg';
+  function E(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+  var s=E('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':opt.title,style:'display:block;font-family:inherit'});
+  var X=function(i){return l+(pts.length<2?(W-l-r)/2:i*(W-l-r)/(pts.length-1));},Y=function(v){return tp+(1-v/max)*(H-tp-bt);};
+  var ticks=max===9?[0,3,6,9]:[0,25,50,75,99];
+  ticks.forEach(function(v){s.appendChild(E('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':1}));s.appendChild(E('text',{x:l-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'var(--muted)'},v));});
+  s.appendChild(E('line',{x1:l,x2:W-r,y1:Y(opt.mean),y2:Y(opt.mean),stroke:'var(--red)','stroke-width':1.5,'stroke-dasharray':'6 5'}));
+  if(opt.bar){var bw=(W-l-r)/pts.length*0.6;pts.forEach(function(p,i){var cx=l+(i+0.5)*(W-l-r)/pts.length;
+      var rc=E('rect',{x:cx-bw/2,y:Y(p.y),width:bw,height:Math.max(1,Y(0)-Y(p.y)),rx:3,fill:'var(--blue)'});rc.appendChild(E('title',null,p.x+': trung bình '+fmt(p.y,2)+' ('+p.n+' kỳ)'));s.appendChild(rc);
+      s.appendChild(E('text',{x:cx,y:Y(p.y)-4,'text-anchor':'middle','font-size':12,fill:'var(--ink)'},fmt(p.y,1)));
+      if(pts.length<=12||i%3===0)s.appendChild(E('text',{x:cx,y:H-10,'text-anchor':'middle','font-size':12,fill:'var(--muted)'},p.x));});
+    return s;}
+  var d='';pts.forEach(function(p,i){d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1);});
+  s.appendChild(E('path',{d:d,fill:'none',stroke:'var(--blue)','stroke-width':pts.length>200?1:2,'stroke-linejoin':'round'}));
+  if(pts.length<=120)pts.forEach(function(p,i){var c=E('circle',{cx:X(i),cy:Y(p.y),r:pts.length>60?2.5:3.5,fill:'var(--blue)'});c.appendChild(E('title',null,p.x+': '+(opt.int?p.y:fmt(p.y,2))));s.appendChild(c);});
+  var lab=[0,Math.floor((pts.length-1)/2),pts.length-1];lab.forEach(function(i,k){if(pts[i])s.appendChild(E('text',{x:X(i),y:H-10,'text-anchor':k===0?'start':k===2?'end':'middle','font-size':12,fill:'var(--muted)'},pts[i].x));});
+  return s;}
+function renderDd(){
+  if(!$('g-dd')||!M.L)return;var L=M.L,v=DD.v,u=$('dd-u').value,R=+$('dd-r').value,max=v==='hai'?99:9,mean=v==='hai'?49.5:4.5;
+  var last=L[L.length-1].d,from=R?addDays(last,-R):'0000',A=L.filter(function(x){return x.d>from&&/^\d{2,}$/.test(x.de);}),pts=[],g={},ord=[];
+  function grp(k,lab,y){if(!g[k]){g[k]={x:lab,s:0,n:0};ord.push(k);}g[k].s+=y;g[k].n++;}
+  A.forEach(function(x){var y=ddVal(x,v);
+    if(u==='d')pts.push({x:x.d.slice(8)+'/'+x.d.slice(5,7)+(R>365||!R?'/'+x.d.slice(2,4):''),y:y});
+    else if(u==='w'){var wd=(ddWd(x.d)+6)%7,mo=addDays(x.d,-wd);grp(mo,mo.slice(8)+'/'+mo.slice(5,7)+'/'+mo.slice(2,4),y);}
+    else if(u==='m')grp(x.d.slice(0,7),x.d.slice(5,7)+'/'+x.d.slice(2,4),y);
+    else if(u==='t')grp(ddWd(x.d),DDT[ddWd(x.d)],y);
+    else grp(+x.d.slice(8),x.d.slice(8),y);});
+  if(u==='t'){ord=[1,2,3,4,5,6,0].filter(function(k){return g[k];});}
+  if(u==='n')ord.sort(function(a,b){return a-b;});
+  if(u!=='d')pts=ord.map(function(k){return {x:g[k].x,y:g[k].s/g[k].n,n:g[k].n};});
+  var c=$('dd-chart');c.textContent='';if(!pts.length){c.textContent='Chưa có dữ liệu.';return;}
+  c.appendChild(ddSvg(pts,{W:Math.max(300,Math.min(720,c.clientWidth||720)),max:max,mean:mean,bar:u==='t'||u==='n',int:u==='d',title:'Đường đi '+v}));
+  var name=v==='dau'?'đầu':v==='dit'?'đít':'2 số cuối',sd=v==='hai'?28.87:2.87;
+  var nt='Đường đỏ đứt là mức trung bình nếu ngẫu nhiên ('+fmt(mean,1)+'). ';
+  if(u!=='d'){var lo=1e9,hi=-1,lk,hk;pts.forEach(function(p){if(p.y<lo){lo=p.y;lk=p.x;}if(p.y>hi){hi=p.y;hk=p.x;}});var nn=Math.round(A.length/pts.length);
+    nt+='Cao nhất '+hk+' ('+fmt(hi,2)+'), thấp nhất '+lk+' ('+fmt(lo,2)+'). Với khoảng '+nn+' kỳ mỗi nhóm, chỉ do may rủi trung bình nhóm đã lệch khoảng ±'+fmt(1.96*sd/Math.sqrt(Math.max(nn,1)),2)+' quanh '+fmt(mean,1)+', nên chênh lệch trong mức đó chưa nói lên điều gì'+(pts.length>10?'; có nhiều nhóm thì cứ khoảng 20 nhóm sẽ có 1 nhóm vượt mức này chỉ do may rủi.':'.');}
+  else nt+='Mỗi điểm là '+name+' của 1 kỳ. Đường đi lên xuống không theo hướng nào; muốn biết có quy luật hay không, xem bảng chấm bên dưới.';
+  $('dd-note').textContent=nt;
+  ddRules();}
+var DDR=[
+ ['Lặp lại kỳ trước',function(h){return h[h.length-1];}],
+ ['Theo đà (kỳ trước + bước vừa đi)',function(h){var a=h[h.length-1],b=h[h.length-2];return ((2*a-b)%10+10)%10;}],
+ ['Đảo chiều (9 trừ kỳ trước)',function(h){return 9-h[h.length-1];}],
+ ['Trung bình 7 kỳ',function(h){var s=0;for(var i=1;i<=7;i++)s+=h[h.length-i];return Math.round(s/7)%10;}],
+ ['Về nhiều nhất 30 kỳ',function(h){var c=new Array(10).fill(0);for(var i=1;i<=30;i++)c[h[h.length-i]]++;return c.indexOf(Math.max.apply(null,c));}],
+ ['Lâu chưa về nhất (gan)',function(h){var seen=[],i=h.length-1;while(i>=0&&seen.length<10){if(seen.indexOf(h[i])<0)seen.push(h[i]);i--;}for(var k=0;k<10;k++)if(seen.indexOf(k)<0)return k;return seen[9];}],
+ ['Hay về nhất theo thứ',null],
+ ['Hay về nhất theo ngày trong tháng',null]];
+function ddRules(){
+  var L=M.L.filter(function(x){return /^\d{2,}$/.test(x.de);}),key=L.length+'|'+L[L.length-1].d;if(DD.key===key)return;DD.key=key;
+  var n=L.length,D=L.map(function(x){return +x.de.slice(-2,-1);}),T=L.map(function(x){return +x.de.slice(-1);});
+  var WD=L.map(function(x){return ddWd(x.d);}),DM=L.map(function(x){return +x.d.slice(8);});
+  var nT=0;while(nT<n&&L[nT].d<CUT)nT++;
+  var cw={dau:{},dit:{}};function cnt(o,k,v){var a=o[k]||(o[k]=new Array(10).fill(0));a[v]++;}
+  function md(o,k){var a=o[k];if(!a)return 0;return a.indexOf(Math.max.apply(null,a));}
+  var res=DDR.map(function(r){return {name:r[0],a:[0,0,0],b:[0,0,0],m:[0,0,0],nx:null};});
+  for(var t=30;t<=n;t++){
+    var hd=D.slice(t-30,t),ht=T.slice(t-30,t),wd=t<n?WD[t]:(WD[n-1]+1)%7,dm=t<n?DM[t]:+addDays(L[n-1].d,1).slice(8);
+    res.forEach(function(r,i){var pd,pt;
+      if(i===6){pd=md(cw.dau,'w'+wd);pt=md(cw.dit,'w'+wd);}else if(i===7){pd=md(cw.dau,'d'+dm);pt=md(cw.dit,'d'+dm);}
+      else{pd=DDR[i][1](hd);pt=DDR[i][1](ht);}
+      if(t===n){r.nx=[pd,pt];return;}
+      var A=t<nT?r.a:r.b;A[0]+=pd===D[t]?1:0;A[1]+=pt===T[t]?1:0;A[2]+=(pd===D[t]&&pt===T[t])?1:0;if(t>=nT)r.m[0]++;else r.m[1]++;});
+    if(t<n){cnt(cw.dau,'w'+WD[t],D[t]);cnt(cw.dit,'w'+WD[t],T[t]);cnt(cw.dau,'d'+DM[t],D[t]);cnt(cw.dit,'d'+DM[t],T[t]);}
+  }
+  var tb=$('dd-tb');tb.textContent='';var NT=res.length*3,pass=0,best=null;
+  res.forEach(function(r){var N=r.m[0],cells=[[r.b[0],0.1],[r.b[1],0.1],[r.b[2],0.01]],ok=false;
+    var tds=cells.map(function(c){var p=LO.binTail(c[0],N,c[1]),sig=p<0.05/NT;if(sig)ok=true;var z=(c[0]-N*c[1])/Math.sqrt(N*c[1]*(1-c[1]));if(!best||z>best.z)best={z:z,name:r.name};
+      return el('td',{'class':'r',title:'p = '+fmt(p,3),text:pctX(c[0]/Math.max(N,1))+' ('+c[0]+'/'+N+')'});});
+    if(ok)pass++;
+    tb.appendChild(el('tr',null,[el('td',{text:r.name}),el('td',{style:'font-family:var(--num);font-weight:700;font-size:17px',text:'đầu '+r.nx[0]+' · đít '+r.nx[1]+' → '+r.nx[0]+r.nx[1]})].concat(tds).concat([el('td',null,[el('span',{'class':'badge '+(ok?'yes':'no'),text:ok?'Có quy luật':'Không hơn may rủi'})])])));});
+  $('dd-sum').textContent='Kiểm chứng '+num(res[0].m[0])+' kỳ. '+(pass?pass+' cách vượt ngưỡng đã hiệu chỉnh cho '+NT+' phép thử.':'Không cách nào vượt mức may rủi sau khi hiệu chỉnh cho '+NT+' phép thử (ngưỡng p < 0,05 ÷ '+NT+'). Tỷ lệ đúng của mọi cách đều quanh 10% với đầu, đít và 1% với 2 số: đường đi của số đề không có quy luật để đoán.')+' Rê chuột lên ô để xem p.';
+}
+document.querySelectorAll('#dd-v button').forEach(function(b){b.addEventListener('click',function(){DD.v=b.dataset.v;document.querySelectorAll('#dd-v button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});renderDd();});});
+['dd-u','dd-r'].forEach(function(id){$(id).addEventListener('change',renderDd);});
 
 // ================= KIỂM ĐOÁN
 var KD={key:'',cache:{},n:2,job:0};
