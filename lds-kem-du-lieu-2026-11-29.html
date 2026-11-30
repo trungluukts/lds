@@ -218,7 +218,7 @@ th{background:var(--soft);color:var(--muted);font-size:12px;text-transform:upper
 .tn.hot{background:var(--red);border-color:var(--red)}.tn.hot b{color:#fff}.tn.hot small{color:#FFD9DF}
 /* điện thoại: thanh điều hướng dưới đáy */
 @media (max-width:760px){
- nav{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:0;gap:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:0;gap:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);
   padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
  .tab{flex-direction:column;gap:3px;min-height:54px;padding:6px 2px;font-size:11.5px;color:var(--muted);border-radius:10px}
  .tab svg{width:22px;height:22px}
@@ -303,7 +303,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
  .brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
  .theme{top:8px;transform:none;width:40px;height:40px}
  nav{position:static;width:100%;flex:1 0 100%;margin:0;border:0;box-shadow:none;background:rgba(0,0,0,.22);border-radius:12px;padding:3px;gap:2px;
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
  .tab{color:#FFE3E7;min-height:48px;padding:5px 0;gap:2px;font-size:10.5px}
  .tab svg{width:19px;height:19px}
  .tab[aria-selected="true"]{background:var(--gold);color:var(--gold-ink)}
@@ -325,6 +325,87 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
 #g-win .wfn{flex-basis:100%;font-size:13px;color:var(--muted)}
 #g-win .wfc{font-weight:600;margin:6px 0 0}
 @media (max-width:560px){#g-win .wfrow{grid-template-columns:1fr}}
+
+#g-kd .seg{display:flex;flex-wrap:wrap;gap:8px}
+#g-kd .seg .btn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+#g-kd .kdrow{display:grid;grid-template-columns:minmax(120px,150px) 1fr;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line)}
+#g-kd .kdd b{display:block;font-size:16px;color:var(--navy)}
+#g-kd .kdd span{font-size:13px;color:var(--muted)}
+#g-kd .kdd .db5{font-family:var(--num);font-size:20px;font-weight:700;color:var(--red-t,#B3102A);letter-spacing:1px}
+#g-kd .kdl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0}
+#g-kd .kdl .k{min-width:30px;font-weight:700;font-size:14px}
+#g-kd .kb{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:50%;font-family:var(--num);font-weight:700;font-size:17px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+#g-kd .kb.hit{background:#1F9D55;border-color:#1F9D55;color:#fff}
+#g-kd .kb sup{font-size:10px;margin-left:1px}
+#g-kd .tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+#g-kd .tag.ok{background:#DDF5E6;color:#14653A}
+#g-kd .tag.no{background:var(--stop-bg,#FFF0F2);color:var(--red-t,#B3102A)}
+#g-kd .tag.wait{background:rgba(127,127,127,.15);color:var(--muted)}
+#g-kd .kdn{font-size:13px;color:var(--muted)}
+@media (max-width:560px){#g-kd .kdrow{grid-template-columns:1fr}}
+
+.seg2{display:flex;flex-wrap:wrap;gap:8px}
+.seg2 .btn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.h3s{font-size:16px;margin:10px 0 0;color:var(--navy)}
+.gbar{height:10px;border-radius:5px;background:var(--gold);display:block;min-width:2px}
+.gbar.ex{background:transparent;border:1px dashed var(--muted);height:8px}
+.gcell{position:relative;min-width:120px}
+.gcell .gbar{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.wk td{text-align:center;font-family:var(--num);font-size:15px;white-space:nowrap}
+.wk td b{color:var(--red-t,#B3102A);font-size:17px}
+.wk td.na{color:var(--muted);font-family:inherit;font-size:12px}
+.ny{display:flex;flex-wrap:wrap;gap:8px}
+.ny span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px}
+.ny span b{font-family:var(--num);font-size:16px;color:var(--red-t,#B3102A)}
+.ldt{width:100%;border-collapse:collapse}
+.ldt td{border-top:1px solid var(--line);padding:6px 8px;font-family:var(--num);font-size:17px}
+.ldt td:first-child{width:64px;font-family:inherit;font-size:13px;font-weight:700;color:var(--muted)}
+.ldt tr.mute td{background:var(--stop-bg,#FFF0F2)}
+.ldt tr.mute td:last-child{font-family:inherit;font-size:13px;color:var(--red-t,#B3102A)}
+.simt{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
+.simt div{border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:center}
+.simt small{display:block;font-size:11px;color:var(--muted)}
+.simt b{font-family:var(--num);font-size:17px}
+.simt b i{font-style:normal;color:var(--red-t,#B3102A)}
+
+#g-web td small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+#g-web .neg{color:var(--red-t,#B3102A);font-weight:700}
+#g-web .kh{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:6px 14px}
+#g-web .kh b.big{font-family:var(--num);font-size:22px}
+@media (max-width:560px){#g-web .kh{grid-template-columns:1fr}}
+@media (max-width:640px){
+#web-out table{min-width:0!important}
+#web-out thead{display:none}
+#web-out table,#web-out tbody,#web-out tr,#web-out td{display:block;width:auto}
+#web-out tr{border-top:1px solid var(--line);padding:10px 2px}
+#web-out td{border:0!important;padding:2px 0!important;text-align:left!important}
+#web-out td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400;font-size:13px}
+}
+
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.gl div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.45}
+.gl b{color:var(--navy)}
+.catg{font-size:17px;margin:14px 0 4px;color:var(--navy)}
+.cat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;display:grid;grid-template-columns:1fr minmax(220px,300px);gap:8px 16px}
+.cat h3{margin:0;font-size:16px}
+.cat .how{font-size:14px;line-height:1.5;margin:2px 0 0}
+.cat .rule{font-size:13px;color:var(--muted);margin:4px 0 0}
+.cat .res{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13.5px;align-content:start;background:var(--zebra,rgba(0,0,0,.03));border-radius:10px;padding:8px 10px}
+.cat .res b{font-family:var(--num);font-size:17px;text-align:right}
+.cat .res .neg{color:var(--red-t,#B3102A)}
+.cat .res .vd{grid-column:1/-1;font-weight:700;font-size:13px;margin-top:2px}
+.cat.nonum{grid-template-columns:1fr}
+@media (max-width:640px){.cat{grid-template-columns:1fr}}
+
+.site{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.site h3{margin:0 0 4px;font-size:17px}
+.site h3 a{color:var(--navy)}
+.site .lk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.site .lk a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--ink)}
+.site .lk a:hover{border-color:var(--gold)}
+.site p{margin:4px 0;font-size:14px;line-height:1.5}
+.site .ck{background:var(--zebra,rgba(0,0,0,.03));border-radius:10px;padding:8px 10px;font-size:14px}
+.site .ck b{color:var(--navy)}
 </style>
 </head>
 <body>
@@ -333,6 +414,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
   <button type="button" class="theme" id="theme-btn" aria-label="Đổi giao diện ngày đêm"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span id="theme-t">Đêm</span></button>
   <nav role="tablist" aria-label="Các màn hình">
     <button class="tab" role="tab" data-tab="proof" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>Chứng minh</span></button>
+    <button class="tab" role="tab" data-tab="web" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.6 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 9.1 8.4 12s1 5.9 3.6 8.5"/></svg><span>Trang mạng</span></button>
     <button class="tab" role="tab" data-tab="sug" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span>Kỳ tới</span></button>
     <button class="tab" role="tab" data-tab="scan" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Đề</span></button>
     <button class="tab" role="tab" data-tab="lo" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16M15 4v16"/></svg><span>Lô</span></button>
@@ -363,9 +445,10 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
         <label class="f">27 giải để tính lô (không bắt buộc): dán theo thứ tự ĐB, G1, G2 (2), G3 (6), G4 (4), G5 (6), G6 (3), G7 (4)
           <textarea id="a-27" placeholder="24191 47633 98830 60692 50892 83460 …"></textarea></label>
         <div class="row" style="gap:12px;align-items:center"><button class="btn teal" type="submit" id="a-btn">Thêm vào dữ liệu</button>
-          <button class="btn ghost" type="button" id="f-btn">Lấy kết quả mới từ bộ dữ liệu mở</button></div>
+          <button class="btn ghost" type="button" id="f-btn">Lấy kết quả mới (tự động)</button></div>
       </form>
       <div class="msg" id="a-msg" role="status"></div>
+      <p class="note">Mỗi lần mở trang, app tự tìm kỳ mới (sau 18:40 giờ VN). Đường lấy: tải thẳng bộ dữ liệu mở trên GitHub; nếu bị chặn (như trong claude.ai) thì đọc qua Google Sheet “Luận Đoán Số Học – dữ liệu XSMB” của bạn, trang Nguon_moi, Sheet này tự lấy từ GitHub. Nguồn thường có kết quả sau 19h–21h.</p>
       <p class="note">Nguồn chính thức để đối chiếu: <a href="http://xosothudo.com.vn/" target="_blank" rel="noopener">xosothudo.com.vn</a> (Công ty XSKT Thủ đô, quay khoảng 18:10). Kỳ mới luôn vào giai đoạn kiểm chứng. Ngày chỉ có giải đặc biệt vẫn dùng được cho phần Đề; phần Lô cần đủ 27 giải.</p>
     </section>
     <section class="card side">
@@ -420,6 +503,21 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div id="sh-run" hidden><div class="prog"><div id="sh-bar"></div></div><p class="note" id="sh-txt"></p></div>
     <div id="sh-res" hidden style="display:flex;flex-direction:column;gap:12px"></div>
   </section>
+  <section class="card" id="g-grp">
+    <h2>Thống kê đề theo nhóm</h2>
+    <p class="sub" style="margin:0">Các trang thống kê hay có bảng đầu, đuôi, tổng, chạm, chẵn lẻ, to nhỏ. Ở đây mỗi nhóm có thêm cột <b>kỳ vọng</b> (số lần về nếu hoàn toàn ngẫu nhiên) và <b>khả năng may rủi</b> để biết chênh lệch có đáng kể không.</p>
+    <div class="seg2" role="group" id="grp-k"><button type="button" class="btn ghost sm" data-v="dau" aria-pressed="true">Đầu</button><button type="button" class="btn ghost sm" data-v="duoi" aria-pressed="false">Đuôi</button><button type="button" class="btn ghost sm" data-v="tong" aria-pressed="false">Tổng</button><button type="button" class="btn ghost sm" data-v="cham" aria-pressed="false">Chạm</button><button type="button" class="btn ghost sm" data-v="cl" aria-pressed="false">Chẵn lẻ</button><button type="button" class="btn ghost sm" data-v="tn" aria-pressed="false">To nhỏ</button></div>
+    <div class="seg2" role="group" id="grp-w"><button type="button" class="btn ghost sm" data-v="100" aria-pressed="false">100 kỳ</button><button type="button" class="btn ghost sm" data-v="365" aria-pressed="true">365 kỳ</button><button type="button" class="btn ghost sm" data-v="all" aria-pressed="false">Tất cả</button></div>
+    <div id="grp-out"></div>
+  </section>
+  <section class="card" id="g-wk">
+    <h2>Bảng giải đặc biệt theo tuần</h2>
+    <p class="sub" style="margin:0">Mỗi hàng là 1 tuần, từ thứ Hai đến Chủ nhật. 2 số cuối (số đề) in đậm.</p>
+    <div class="seg2" role="group" id="wk-n"><button type="button" class="btn ghost sm" data-v="8" aria-pressed="true">8 tuần</button><button type="button" class="btn ghost sm" data-v="26" aria-pressed="false">26 tuần</button><button type="button" class="btn ghost sm" data-v="52" aria-pressed="false">52 tuần</button></div>
+    <div class="tbl" id="wk-out"></div>
+    <h3 class="h3s" id="ny-t">Ngày này các năm trước</h3>
+    <div id="ny-out"></div>
+  </section>
 </main>
 
 <!-- ================= LÔ ================= -->
@@ -459,6 +557,15 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     </div>
     <div id="lsh-run" hidden><div class="prog"><div id="lsh-bar"></div></div><p class="note" id="lsh-txt"></p></div>
     <div id="lsh-res" hidden style="display:flex;flex-direction:column;gap:12px"></div>
+  </section>
+  <section class="card" id="g-ld">
+    <h2>Bảng lô theo đầu, đầu câm, đuôi câm</h2>
+    <p class="sub" style="margin:0">Bảng lô quen thuộc của 1 kỳ: 27 số lô xếp theo chữ số đầu. “Đầu câm” là đầu không có số nào về trong kỳ đó. Kỳ nào cũng thường có 1–2 đầu câm, đó là chuyện bình thường của may rủi.</p>
+    <label class="f" style="max-width:220px">Kỳ <input type="date" id="ld-date"></label>
+    <div id="ld-out"></div>
+    <h3 class="h3s">Đầu và đuôi lô trong nhiều kỳ</h3>
+    <div class="seg2" role="group" id="ld-w"><button type="button" class="btn ghost sm" data-v="30" aria-pressed="false">30 kỳ</button><button type="button" class="btn ghost sm" data-v="100" aria-pressed="true">100 kỳ</button><button type="button" class="btn ghost sm" data-v="365" aria-pressed="false">365 kỳ</button></div>
+    <div id="ld-stat"></div>
   </section>
 </main>
 
@@ -545,6 +652,11 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
       </ul>
     </section>
   </div>
+  <section class="card" style="border-left:6px solid var(--gold)">
+    <h2>Kiểm tra các phương pháp trên các trang mạng</h2>
+    <p class="sub" style="margin:0">Danh mục đầy đủ các cách soi cầu, dàn đề, dàn lô, nuôi khung… mà các trang đang dùng, kèm giải thích và kết quả chấm trên kỳ thật, nằm ở màn riêng <b>Trang mạng</b> (nút thứ 2 trên thanh nút).</p>
+    <button type="button" class="btn gold" id="go-web" style="align-self:flex-start">Mở màn Trang mạng</button>
+  </section>
   <section class="card lawcard" id="law">
     <h2>6. Cảnh báo pháp luật: đánh bạc là vi phạm, có thể bị phạt tù</h2>
     <p class="sub" style="margin:0">Ở Việt Nam, lô đề và mọi hình thức cá cược ăn tiền ngoài xổ số được Nhà nước cấp phép đều là đánh bạc trái phép. Mức xử lý tăng dần theo số tiền và vai trò.</p>
@@ -561,8 +673,61 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <p class="note">Ghi đề, chơi đề qua mạng xã hội hay ứng dụng (Zalo, Facebook…) có thể bị coi là dùng mạng máy tính, mạng viễn thông để phạm tội, thuộc khung nặng hơn. Nghị định 282/2025/NĐ-CP có hiệu lực từ 15/12/2025, thay Nghị định 144/2021/NĐ-CP. Thông tin để cảnh báo, tóm tắt từ văn bản luật và trang phổ biến pháp luật; khi cần trích dẫn chính xác hãy tra văn bản gốc. Nguồn: <a href="https://luatvietnam.vn/hinh-su/bo-luat-hinh-su-2015-so-100-2015-qh13-101324-d1.html" target="_blank" rel="noopener">Bộ luật Hình sự 2015</a>, <a href="https://thuvienphapluat.vn/van-ban/Vi-pham-hanh-chinh/Nghi-dinh-282-2025-ND-CP-xu-phat-vi-pham-hanh-chinh-linh-vuc-an-ninh-trat-tu-an-toan-xa-hoi-679658.aspx" target="_blank" rel="noopener">Nghị định 282/2025/NĐ-CP</a>, <a href="http://congan.nghean.gov.vn/pho-bien-phap-luat/202512/hanh-vi-to-chuc-danh-lo-de-se-bi-phat-the-nao-tu-ngay-15122025-1053202/" target="_blank" rel="noopener">Công an Nghệ An</a>.</p>
   </section>
   <p class="note">Khoa học Luận đoán Số học (LĐS) nghiên cứu quy luật ngẫu nhiên. Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức.</p>
+  <section class="card" id="g-sim">
+    <h2>Quay thử: máy quay ngẫu nhiên</h2>
+    <p class="sub" style="margin:0">Nhiều trang có mục “quay thử”. Ở đây máy quay thử dùng bộ sinh số ngẫu nhiên của trình duyệt, mỗi chữ số 0–9 như nhau. Nếu kết quả thật có quy luật, nó phải khác máy quay này. Bấm để tự so.</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><button type="button" class="btn gold" id="sim-one">Quay thử 1 kỳ</button><button type="button" class="btn ghost" id="sim-k">So 1.000 kỳ thật với 1.000 kỳ quay thử</button></div>
+    <div id="sim-out"></div>
+    <div class="tbl" id="sim-cmp"></div>
+    <p class="note" id="sim-note"></p>
+  </section>
 </main>
 <!-- ================= GỢI Ý ================= -->
+<main id="p-web" hidden>
+  <div><h1>Kiểm tra các phương pháp trên các trang mạng</h1>
+  <p class="sub">Mọi cách “soi cầu”, “dàn đề”, “dàn lô”, “nuôi khung” phổ biến trên các trang. Mỗi cách có: các trang làm thế nào, quy tắc app dùng để chấm, kết quả thật trên các kỳ từ 29/08/2023, so với chọn bừa cùng số con, và tiền lãi lỗ. Không cách nào ở đây là gợi ý để chơi.</p></div>
+  <section class="banner no" id="cat-ban"><h2>Đang chấm các phương pháp…</h2></section>
+  <section class="card" id="g-site">
+    <h2>Các trang đang làm thế nào</h2>
+    <p class="sub" style="margin:0">Tổng hợp từ menu và trang “soi cầu”, “dự đoán” của 7 trang kết quả xổ số lớn, đọc ngày 30/11/2026. Mỗi trang ghi: các mục họ có (bấm để mở trang gốc), cách họ mô tả việc tính, và chỗ app chấm cách đó. Các trang có thể đổi nội dung sau ngày đọc.</p>
+    <div id="site-out"></div>
+    <p class="note" style="margin:0">Đường dẫn chỉ để đối chiếu, không khuyến khích truy cập. Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức.</p>
+  </section>
+  <section class="card">
+    <h2>Các từ hay gặp trên trang soi cầu</h2>
+    <div class="gl" id="cat-gl"></div>
+  </section>
+  <section class="card" id="g-cat">
+    <h2>Danh mục phương pháp và kết quả chấm</h2>
+    <div class="seg2" role="group" id="cat-f"><button type="button" class="btn ghost sm" data-v="all" aria-pressed="true">Tất cả</button><button type="button" class="btn ghost sm" data-v="de" aria-pressed="false">Đề</button><button type="button" class="btn ghost sm" data-v="lo" aria-pressed="false">Lô</button><button type="button" class="btn ghost sm" data-v="xc" aria-pressed="false">Xiên, càng, đầu đuôi</button><button type="button" class="btn ghost sm" data-v="no" aria-pressed="false">Không chấm được bằng số</button></div>
+    <div id="cat-out"><p class="sub">Đang tính…</p></div>
+  </section>
+  <section class="card" id="g-web">
+    <h2>Tỷ lệ trả thưởng, nuôi khung gấp thếp và nguồn tham khảo</h2>
+    <p class="sub" style="margin:0">Các trang soi cầu hay giới thiệu dàn đề, dàn lô, song thủ, bạch thủ, “nuôi khung” gấp thếp, kèm lời hứa “tỷ lệ trúng cao”. Ở đây app làm lại đúng quy tắc phổ biến của từng cách, rồi chấm trên <b>các kỳ thật từ 29/08/2023 đến nay</b>, so với chọn bừa và tính tiền lãi lỗ theo tỷ lệ trả thưởng ở mục 4.</p>
+    <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
+      <label class="f" style="max-width:120px">Đầu/đuôi đề: 1 ăn<input type="text" id="pw-dd" inputmode="decimal" value="9"></label>
+      <label class="f" style="max-width:120px">Xiên 2: 1 ăn<input type="text" id="pw-x2" inputmode="decimal" value="10"></label>
+      <label class="f" style="max-width:120px">Xiên 3: 1 ăn<input type="text" id="pw-x3" inputmode="decimal" value="40"></label>
+      <label class="f" style="max-width:120px">3 càng: 1 ăn<input type="text" id="pw-d3" inputmode="decimal" value="400"></label>
+      <label class="f" style="max-width:120px">4 càng: 1 ăn<input type="text" id="pw-d4" inputmode="decimal" value="4000"></label>
+    </div>
+    <p class="note" style="margin:0">Tỷ lệ trả thưởng là ví dụ, bạn tự sửa. Đề và lô dùng tỷ lệ ở mục 4.</p>
+    <div class="tbl" id="web-out" hidden><p class="sub">Đang tính…</p></div>
+    <div id="web-khung"></div>
+    <div class="wbox" id="web-sum" style="background:var(--stop-bg,#FFF0F2)"></div>
+    <p class="note">Quy tắc được dựng lại theo cách các trang thường mô tả, không chép của riêng trang nào. Ví dụ các trang có mục soi cầu, dàn đề, nuôi khung:
+      <a href="https://xoso.com.vn/" target="_blank" rel="noopener nofollow">xoso.com.vn</a>,
+      <a href="https://www.minhngoc.net.vn/" target="_blank" rel="noopener nofollow">minhngoc.net.vn</a>,
+      <a href="https://xosodaiphat.com/" target="_blank" rel="noopener nofollow">xosodaiphat.com</a>,
+      <a href="https://xskt.com.vn/" target="_blank" rel="noopener nofollow">xskt.com.vn</a>,
+      <a href="https://xoso.me/" target="_blank" rel="noopener nofollow">xoso.me</a>,
+      <a href="https://rongbachkim.com/" target="_blank" rel="noopener nofollow">rongbachkim.com</a>,
+      <a href="https://az24.vn/" target="_blank" rel="noopener nofollow">az24.vn</a>.
+      Đường dẫn chỉ để đối chiếu, không khuyến khích truy cập. App không đưa ra số để chơi từ các cách này.</p>
+    <p class="fc-law" style="margin:0"><b>Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức.</b> Mục này tồn tại để chứng minh các cách trên không thắng được may rủi và luôn làm người chơi mất tiền.</p>
+  </section>
+</main>
 <main id="p-sug" hidden>
   <section class="hero" id="g-hero">
     <div class="h-last"><span class="eyebrow" id="g-sub"></span><div class="db" id="g-db"></div><span class="h-note">Giải đặc biệt kỳ gần nhất</span></div>
@@ -581,6 +746,18 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <p class="fc-law"><b>Chỉ dùng cho nghiên cứu.</b> Dùng các số này để mua lô đề là vi phạm pháp luật: phạt tiền 200.000 – 500.000 đồng, và là tội đánh bạc (phạt tù đến 7 năm) khi số tiền từ 5 triệu đồng.</p>
   </section>
   <section class="banner no" id="g-banner"></section>
+  <section class="card" id="g-kd">
+    <h2>Kiểm đoán: dự báo các kỳ trước đúng hay sai</h2>
+    <p class="sub" style="margin:0">Với mỗi kỳ đã có kết quả, app tính lại “Dự báo ngày …” y như lúc đó, chỉ dùng các kỳ trước ngày ấy, rồi so với kết quả thật. Số tô xanh là số đã về.</p>
+    <div class="seg" role="group" aria-label="Số kỳ kiểm đoán">
+      <button type="button" class="btn ghost sm" data-kd="2" aria-pressed="true">Hôm trước và hôm nay</button>
+      <button type="button" class="btn ghost sm" data-kd="7" aria-pressed="false">7 kỳ</button>
+      <button type="button" class="btn ghost sm" data-kd="30" aria-pressed="false">30 kỳ</button>
+    </div>
+    <div id="kd-list"></div>
+    <div class="wbox" id="kd-sum" style="background:var(--zebra,rgba(0,0,0,.03))"></div>
+    <p class="fc-law" style="margin:0"><b>Chỉ dùng cho nghiên cứu.</b> Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức. Trúng hay trượt vài kỳ không chứng minh được gì; chỉ so trên nhiều kỳ với mức may rủi mới có ý nghĩa.</p>
+  </section>
   <section class="card" id="g-xien">
     <h2>Lô xiên và đề 3 càng, 4 càng</h2>
     <p class="sub" style="margin:0">Mỗi loại thử nhiều cách dò phổ biến. Bảng ghi cách tốt nhất ở giai đoạn dò và kết quả khi kiểm chứng. Bấm “Xem tất cả” để xem từng cách.</p>
@@ -1189,9 +1366,9 @@ function tick(f){setTimeout(f,20);}
 // ---------- tabs
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
-  ['data','scan','lo','chk','sug','proof'].forEach(function(t){$('p-'+t).hidden=(t!==b.dataset.tab);});
+  ['data','scan','lo','chk','sug','proof','web'].forEach(function(t){$('p-'+t).hidden=(t!==b.dataset.tab);});
   try{localStorage.setItem('kc-tab3',b.dataset.tab);}catch(e){}
-  if((b.dataset.tab==='lo'||b.dataset.tab==='sug'||b.dataset.tab==='proof')&&loDirty)tick(runLo);
+  if((b.dataset.tab==='lo'||b.dataset.tab==='sug'||b.dataset.tab==='proof'||b.dataset.tab==='web')&&loDirty)tick(runLo);
 });});
 
 // ---------- merge data
@@ -1213,9 +1390,9 @@ function recompute(){
   M={L:L,draws:draws,nTrain:nTrain,res:res,S:S,sh:null};
   var LL=L.filter(function(x){return x.dg;});M.LL=LL;
   loDirty=true;
-  renderData();renderScan();renderPicks();
+  renderData();renderScan();renderPicks();renderExtra();
   var cur=document.querySelector('.tab[aria-selected="true"]').dataset.tab;
-  if(cur==='lo'||cur==='sug'||cur==='proof')tick(runLo);else renderSug();
+  if(cur==='lo'||cur==='sug'||cur==='proof'||cur==='web')tick(runLo);else renderSug();
 }
 function runLo(){
   if(!loDirty)return;
@@ -1310,18 +1487,59 @@ $('addf').addEventListener('submit',function(e){
   saveDraw($('a-date').value,$('a-val').value.trim(),p,false,m).then(function(ok){if(ok){$('a-val').value='';$('a-27').value='';$('a-date').dataset.auto='1';}});
 });
 $('a-date').addEventListener('input',function(){this.dataset.auto='0';});
-$('f-btn').addEventListener('click',function(){
-  var m=$('a-msg');setMsg(m,'Đang tải bộ dữ liệu mở…',true);
-  fetch('https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/refs/heads/main/data/xsmb.csv').then(function(r){if(!r.ok)throw {code:'http_'+r.status};return r.text();}).then(function(txt){
-    var lines=txt.trim().split(/\r?\n/),last=M.L[M.L.length-1].d,L=[];LO.PRIZES.forEach(function(p){L.push(p.len);});
-    var news=[];
-    lines.slice(1).forEach(function(line){var c=line.split(',');if(c.length!==28||!/^\d{4}-\d{2}-\d{2}$/.test(c[0])||c[0]<=last)return;
-      var s='';for(var i=0;i<27;i++){if(!/^\d+$/.test(c[i+1]))return;s+=c[i+1].padStart(L[i],'0');}if(s.length===107)news.push([c[0],s]);});
-    if(!news.length){setMsg(m,'Không có kỳ nào mới hơn '+vnDate(last)+' trong bộ dữ liệu mở.',true);return;}
+var SRC_CSV='https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/refs/heads/main/data/xsmb.csv';
+var SHEET_ID='17mqtL-NghmwqDTcON1DNmM89WOikcuNksMCZHdgN05Q',SHEET_RANGE='Nguon_moi!A1:AB46';
+function rowTo107(c){ /* c: [ngày, 27 số] -> [yyyy-mm-dd, 107 chữ số] hoặc null */
+  var d=String(c[0]||'').trim(),m;
+  if((m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(d)))d=m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
+  else if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d)))d=m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
+  else if(/^\d{5}(\.\d+)?$/.test(d))d=new Date(Date.UTC(1899,11,30)+Math.floor(+d)*864e5).toISOString().slice(0,10);
+  else return null;
+  var s='';for(var i=0;i<27;i++){var v=String(c[i+1]==null?'':c[i+1]).replace(/[^0-9]/g,'');if(!v||v.length>LO.PRIZES[i].len)return null;s+=v.padStart(LO.PRIZES[i].len,'0');}
+  return s.length===107?[d,s]:null;
+}
+function srcGithub(){
+  return fetch(SRC_CSV,{cache:'no-store'}).then(function(r){if(!r.ok)throw {code:'http_'+r.status};return r.text();}).then(function(txt){
+    return txt.trim().split(/\r?\n/).slice(1).map(function(l){return l.split(',');}).filter(function(c){return c.length===28;});});
+}
+function srcSheet(){
+  return claude.use('mcp').then(function(mcp){
+    if(!mcp)throw {code:'no_mcp'};
+    return mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:SHEET_RANGE},{cache:false});
+  }).then(function(res){
+    var p=res&&res.payload;if(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}
+    var v=p&&(p.values||(p.content&&p.content.values));if(!Array.isArray(v))throw {code:'sheet_empty'};
+    if(v.length&&/^#/.test(String(v[0][0])))throw {code:'sheet_ref'};
+    return v.slice(1);
+  });
+}
+function srcLabel(k){return k==='gh'?'bộ dữ liệu mở (GitHub)':'Google Sheet tự cập nhật';}
+function errText(e){var c=e&&(e.code||e.message)||'bị chặn';
+  if(c==='sheet_ref')return 'Google Sheet chưa được cho phép lấy dữ liệu từ ngoài: mở Sheet trên máy tính, bấm ô A1 của trang Nguon_moi rồi chọn "Cho phép truy cập" (làm 1 lần)';
+  if(c==='server_not_connected')return 'chưa kết nối Google Sheets trong claude.ai (Cài đặt → Trình kết nối)';
+  if(c==='needs_reauth')return 'cần đăng nhập lại Google Sheets trong claude.ai';
+  if(c==='not_in_manifest'||c==='approval_required'||c==='consent_required')return 'bạn chưa cho phép trang dùng Google Sheets (bấm lại nút và chọn Cho phép)';
+  if(c==='no_mcp')return 'trang này không dùng được trình kết nối';
+  return String(c);}
+function expectedLast(){var n=new Date(Date.now()+7*3600e3),mins=n.getUTCHours()*60+n.getUTCMinutes();if(mins<18*60+40)n=new Date(n.getTime()-864e5);return n.toISOString().slice(0,10);}
+var fetching=false;
+function fetchNew(quiet){
+  if(fetching)return Promise.resolve();fetching=true;
+  var m=$('a-msg'),last=M.L[M.L.length-1].d,errs=[];
+  if(!quiet)setMsg(m,'Đang lấy kết quả mới…',true);
+  function tryOne(k){return (k==='gh'?srcGithub():srcSheet()).then(function(rows){return {k:k,rows:rows};},function(e){errs.push(srcLabel(k)+': '+errText(e));return null;});}
+  return tryOne('gh').then(function(r){return r||tryOne('sheet');}).then(function(r){
+    if(!r){if(!quiet||errs.some(function(x){return /Cho phép truy cập|chưa kết nối|đăng nhập lại/.test(x);}))setMsg(m,'Chưa lấy được kết quả mới. '+errs.join(' · ')+'. Bạn vẫn nhập tay được ở trên.',false);return;}
+    var news=[],seen={};r.rows.forEach(function(c){var x=rowTo107(c);if(x&&x[0]>last&&!seen[x[0]]){seen[x[0]]=1;news.push(x);}});
+    news.sort(function(a,b){return a[0]<b[0]?-1:1;});
+    if(!news.length){if(!quiet)setMsg(m,'Chưa có kỳ nào mới hơn '+vnDate(last)+' ('+srcLabel(r.k)+'). Nguồn thường cập nhật sau 19h–21h.',true);return;}
     var chain=Promise.resolve(true);news.forEach(function(nw){chain=chain.then(function(){return saveDraw(nw[0],nw[1].slice(0,5),nw[1],false,m);});});
-    return chain.then(function(){setMsg(m,'Đã thêm '+news.length+' kỳ mới từ bộ dữ liệu mở: '+news.map(function(x){return vnDate(x[0]);}).join(', ')+'. Nhớ đối chiếu với xosothudo.com.vn.',true);});
-  }).catch(function(e){setMsg(m,'Không tải được bộ dữ liệu mở ở đây ('+(e&&e.code||e&&e.message||'bị chặn')+'). Hãy nhập tay, hoặc dùng bản HTML độc lập.',false);});
-});
+    return chain.then(function(){setMsg(m,'Đã tự thêm '+news.length+' kỳ mới từ '+srcLabel(r.k)+': '+news.map(function(x){return vnDate(x[0])+' ('+x[1].slice(0,5)+')';}).join(', ')+'. Nên đối chiếu với xosothudo.com.vn.',true);});
+  }).then(function(){fetching=false;},function(){fetching=false;});
+}
+$('f-btn').addEventListener('click',function(){fetchNew(false);});
+var autoDone=false;
+function autoFetch(){if(autoDone||!db||!canWrite)return;autoDone=true;if(M.L[M.L.length-1].d>=expectedLast())return;setTimeout(function(){fetchNew(true);},800);}
 
 // exports
 function doSave(name,data){
@@ -1574,6 +1792,7 @@ function renderSug(){
     tp.appendChild(el('div',{'class':'tn'+(votes[x].length>=3?' hot':''),title:votes[x].join(', ')},[el('b',{text:two(x)}),el('small',{text:votes[x].length+' cầu'})]));});
   renderCalc();renderXien();renderProof();
   if(WIN.M!==M||WIN.LM!==LM){WIN.cache={};WIN.wf={};WIN.M=M;WIN.LM=LM;}if(LM)renderWin();
+  if(LM){kdRender();try{renderWeb();}catch(e){console.error(e);}try{renderSites();}catch(e){console.error(e);}try{renderCatalog();}catch(e){console.error(e);}}
 }
 
 
@@ -1768,6 +1987,412 @@ document.querySelectorAll('#g-win [data-win]').forEach(function(b){b.addEventLis
 $('w-run').addEventListener('click',function(){if(LM)runWF();});
 window.__lds=function(){return {M:M,LM:LM,WIN:WIN};};
 
+
+// ================= KIỂM ĐOÁN
+var KD={key:'',cache:{},n:2,job:0};
+function kdTop(v,k){return Object.keys(v).map(Number).sort(function(a,b){return v[b]-v[a]||a-b;}).slice(0,k);}
+function kdLoSet(dg){var s={},o=0;LO.PRIZES.forEach(function(p){var x=+dg.substr(o,p.len).slice(-2);o+=p.len;s[x]=(s[x]||0)+1;});return s;}
+function kdForecast(d){ /* dự báo cho ngày d, chỉ dùng các kỳ trước d */
+  var L=M.L,i=0;while(i<L.length&&L[i].d<d)i++;
+  var S=KC.summarize(KC.scan(M.draws.slice(0,i),M.nTrain,true)),dv={};
+  KC.FAM_ORDER.forEach(function(f){var r=S.best[f];if(r)r.next.forEach(function(x){dv[x]=(dv[x]||0)+1;});});
+  var LL=M.LL,j=0;while(j<LL.length&&LL[j].d<d)j++;var nT=0;while(nT<LL.length&&LL[nT].d<CUT)nT++;
+  var lv={};if(j>nT+30){var LS=LO.summarize(LO.scan(LL.slice(0,j).map(function(x){return x.dg;}),nT,true));
+    LO.FAM_ORDER.forEach(function(f){var r=LS.best[f];if(r)r.next.slice(0,10).forEach(function(x){lv[x]=(lv[x]||0)+1;});});}
+  var X=null;if(LM&&j>nT+30){try{var XX=XI.scan(LL.slice(0,j).map(function(x){return x.dg;}),nT,LO);X={x2:XX.x2.best.next,x3:XX.x3.best.next,d3:XX.d3.best.next,d4:XX.d4.best.next};}catch(e){}}
+  return {de:kdTop(dv,3),lo:kdTop(lv,3),X:X};
+}
+function kdToday(){return new Date(Date.now()+7*3600e3).toISOString().slice(0,10);}
+function kdLabel(d){var t=kdToday();return d===t?'Hôm nay':d===addDays(t,-1)?'Hôm qua':d===addDays(t,1)?'Ngày mai':'Ngày';}
+function kdBall(x,hit,cnt){var b=el('span',{'class':'kb'+(hit?' hit':''),text:two(x)});if(hit&&cnt>1)b.appendChild(el('sup',{text:'×'+cnt}));return b;}
+function kdRender(){
+  var box=$('kd-list');if(!box||!M.L)return;
+  var L=M.L,key=L.length+'|'+L[L.length-1].d+'|'+M.LL.length+'|'+(LM?1:0);
+  if(key!==KD.key){KD.key=key;KD.cache={};}
+  var days=L.slice(-KD.n).map(function(x){return x;}).reverse(),job=++KD.job;
+  box.textContent='';
+  /* kỳ tới: dự báo hiện tại, chờ kết quả */
+  var nx=addDays(L[L.length-1].d,1),cur=document.querySelectorAll('#fc-de .ball'),curL=document.querySelectorAll('#fc-lo .ball');
+  var r0=el('div',{'class':'kdrow'},[el('div',{'class':'kdd'},[el('b',{text:kdLabel(nx)+' '+vnDate(nx)}),el('span',{text:'Chưa có kết quả'})]),el('div')]);
+  var c0=r0.lastChild;
+  c0.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:'Đề'})].concat([].map.call(cur,function(b){return kdBall(+b.textContent,false);})).concat([el('span',{'class':'tag wait',text:'Chờ kết quả'})])));
+  c0.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:'Lô'})].concat([].map.call(curL,function(b){return kdBall(+b.textContent,false);})).concat([el('span',{'class':'tag wait',text:'Chờ kết quả'})])));
+  [['fc-x2','Xiên 2'],['fc-x3','Xiên 3'],['fc-d3','3 càng'],['fc-d4','4 càng']].forEach(function(a){var bs=[].map.call(document.querySelectorAll('#'+a[0]+' .ball'),function(b){return b.textContent;});if(!bs.length)return;
+    c0.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:a[1]}),el('span',{'class':'kdn',style:'font-family:var(--num);font-size:15px;color:var(--ink)',text:bs.join(' · ')}),el('span',{'class':'tag wait',text:'Chờ kết quả'})]));});
+  box.appendChild(r0);
+  var slots=days.map(function(x){var r=el('div',{'class':'kdrow'},[el('div',{'class':'kdd'},[el('b',{text:kdLabel(x.d)+' '+vnDate(x.d)}),el('span',{'class':'db5',text:x.de})]),el('div',null,[el('span',{'class':'kdn',text:'Đang tính lại dự báo…'})])]);box.appendChild(r);return r;});
+  function fill(k){
+    if(job!==KD.job)return;
+    if(k>=days.length){kdSummary(days);return;}
+    var x=days[k],f=KD.cache[x.d];
+    if(!f){setTimeout(function(){if(job!==KD.job)return;KD.cache[x.d]=kdForecast(x.d);fill(k);},30);return;}
+    var c=slots[k].lastChild;c.textContent='';
+    var de=+x.de.slice(-2),dh=f.de.indexOf(de)>=0;
+    c.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:'Đề'})].concat(f.de.map(function(v){return kdBall(v,v===de);})).concat([el('span',{'class':'tag '+(dh?'ok':'no'),text:dh?'Đúng':'Sai, về '+two(de)})])));
+    if(x.dg&&f.lo.length){var s=kdLoSet(x.dg),h=f.lo.filter(function(v){return s[v];}).length;
+      c.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:'Lô'})].concat(f.lo.map(function(v){return kdBall(v,!!s[v],s[v]);})).concat([el('span',{'class':'tag '+(h?'ok':'no'),text:'Trúng '+h+'/3'})])));}
+    else c.appendChild(el('div',{'class':'kdn',text:'Lô: kỳ này chưa có đủ 27 giải nên chưa so được.'}));
+    if(f.X&&x.dg){var s2=kdLoSet(x.dg);[['x2','Xiên 2'],['x3','Xiên 3']].forEach(function(a){var nx=f.X[a[0]],ok=nx.every(function(v){return s2[v];});
+        c.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:a[1]})].concat(nx.map(function(v){return kdBall(v,!!s2[v]);})).concat([el('span',{'class':'tag '+(ok?'ok':'no'),text:ok?'Trúng cả bộ':'Trượt'})])));});
+      [['d3','3 càng',3],['d4','4 càng',4]].forEach(function(a){var real=x.de.slice(-a[2]),nx=f.X[a[0]].map(function(v){return String(v).padStart(a[2],'0');}),ok=nx.indexOf(real)>=0;
+        c.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'k',text:a[1]}),el('span',{'class':'tag '+(ok?'ok':'no'),style:'font-family:var(--num);font-size:15px',text:nx.join(' · ')}),el('span',{'class':'kdn',text:ok?'Đúng':'Sai, về '+real})]));});}
+    setTimeout(function(){fill(k+1);},10);
+  }
+  $('kd-sum').textContent='Đang tính…';fill(0);
+}
+function kdSummary(days){
+  var nd=0,hd=0,nl=0,hl=0,p0=LM?LM.S.p0:0.238,xs={x2:[0,0],x3:[0,0],d3:[0,0],d4:[0,0]};
+  days.forEach(function(x){var f=KD.cache[x.d];if(!f)return;nd++;if(f.de.indexOf(+x.de.slice(-2))>=0)hd++;
+    if(x.dg&&f.lo.length){var s=kdLoSet(x.dg);nl+=f.lo.length;hl+=f.lo.filter(function(v){return s[v];}).length;}
+    if(f.X&&x.dg){var s3=kdLoSet(x.dg);['x2','x3'].forEach(function(k){xs[k][1]++;if(f.X[k].every(function(v){return s3[v];}))xs[k][0]++;});
+      [['d3',3],['d4',4]].forEach(function(a){xs[a[0]][1]++;if(f.X[a[0]].map(function(v){return String(v).padStart(a[1],'0');}).indexOf(x.de.slice(-a[1]))>=0)xs[a[0]][0]++;});}});
+  var b=$('kd-sum');b.textContent='';
+  b.appendChild(el('div',null,[el('b',{text:nd+' kỳ · Đề: '}),document.createTextNode('đúng '+hd+'/'+nd+' kỳ; nếu chọn bừa 3 số thì trung bình đúng '+fmt(nd*0.03,2)+' kỳ (3% mỗi kỳ).')]));
+  if(nl)b.appendChild(el('div',null,[el('b',{text:'Lô: '}),document.createTextNode('trúng '+hl+'/'+nl+' số ('+pct(hl/nl)+'); chọn bừa thì mỗi số về khoảng '+pct(p0)+', tức trung bình '+fmt(nl*p0,1)+' số.')]));
+  if(xs.x2[1]&&LM&&LM.X){var XP=LM.X;b.appendChild(el('div',null,[el('b',{text:'Xiên, càng: '}),document.createTextNode('xiên 2 trúng '+xs.x2[0]+'/'+xs.x2[1]+' (bừa '+pctX(XP.x2.p0)+' mỗi kỳ), xiên 3 '+xs.x3[0]+'/'+xs.x3[1]+' (bừa '+pctX(XP.x3.p0)+'), 3 càng '+xs.d3[0]+'/'+xs.d3[1]+' (bừa 0,1%), 4 càng '+xs.d4[0]+'/'+xs.d4[1]+' (bừa 0,01%).')]));}
+  b.appendChild(el('div',{'class':'kdn',text:nd<30?'Số kỳ còn ít, chênh lệch với may rủi lúc này chỉ là dao động ngẫu nhiên. Màn “Chứng minh” kiểm trên hơn 1.000 kỳ.':'Chênh lệch nhỏ quanh mức may rủi là dao động ngẫu nhiên; màn “Chứng minh” kiểm trên hơn 1.000 kỳ.'}));
+}
+document.querySelectorAll('#g-kd [data-kd]').forEach(function(bt){bt.addEventListener('click',function(){KD.n=+bt.dataset.kd;document.querySelectorAll('#g-kd [data-kd]').forEach(function(x){x.setAttribute('aria-pressed',x===bt?'true':'false');});kdRender();});});
+
+
+// ================= THỐNG KÊ THÊM (v4.2)
+function gammq(a,x){ /* Q(a,x) chính quy, Numerical Recipes */
+  if(x<=0)return 1;var gln=lgam(a);
+  if(x<a+1){var ap=a,sum=1/a,del=sum;for(var n=0;n<500;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-12)break;}return 1-sum*Math.exp(-x+a*Math.log(x)-gln);}
+  var b=x+1-a,c=1e300,d=1/b,h=d;for(var i=1;i<500;i++){var an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;var de=d*c;h*=de;if(Math.abs(de-1)<1e-12)break;}
+  return Math.exp(-x+a*Math.log(x)-gln)*h;}
+function lgam(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tm=x+5.5;tm-=(x+0.5)*Math.log(tm);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -tm+Math.log(2.5066282746310005*s/x);}
+function chi2p(obs,exp){var c=0;for(var i=0;i<obs.length;i++)c+=(obs[i]-exp[i])*(obs[i]-exp[i])/exp[i];return {chi:c,p:gammq((obs.length-1)/2,c/2)};}
+function segInit(id,fn){var g=$(id);if(!g)return;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});fn();});});}
+function segVal(id){var b=document.querySelector('#'+id+' [aria-pressed="true"]');return b?b.dataset.v:null;}
+function pLabel(p){return p<0.001?'< 0,1%':pct(p,1);}
+function verdict(p,k){var thr=0.05/(k||1);return p<thr?'Chênh lệch đáng chú ý (p dưới '+pct(thr,2)+'), nên theo dõi thêm trên kỳ mới.':'Chênh lệch này may rủi tự tạo ra thường xuyên. Không có nhóm nào “đang lên” hay “sắp về”.';}
+var GRP={
+  dau:{n:'Đầu',cats:['0','1','2','3','4','5','6','7','8','9'],f:function(v){return [Math.floor(v/10)];},p:[.1,.1,.1,.1,.1,.1,.1,.1,.1,.1]},
+  duoi:{n:'Đuôi',cats:['0','1','2','3','4','5','6','7','8','9'],f:function(v){return [v%10];},p:[.1,.1,.1,.1,.1,.1,.1,.1,.1,.1]},
+  tong:{n:'Tổng',cats:['0','1','2','3','4','5','6','7','8','9'],f:function(v){return [(Math.floor(v/10)+v%10)%10];},p:[.1,.1,.1,.1,.1,.1,.1,.1,.1,.1]},
+  cham:{n:'Chạm',cats:['0','1','2','3','4','5','6','7','8','9'],f:function(v){var a=Math.floor(v/10),b=v%10;return a===b?[a]:[a,b];},p:[.19,.19,.19,.19,.19,.19,.19,.19,.19,.19],multi:true},
+  cl:{n:'Chẵn lẻ',cats:['Chẵn chẵn','Chẵn lẻ','Lẻ chẵn','Lẻ lẻ'],f:function(v){return [(Math.floor(v/10)%2)*2+(v%2)];},p:[.25,.25,.25,.25]},
+  tn:{n:'To nhỏ',cats:['Nhỏ nhỏ','Nhỏ to','To nhỏ','To to'],f:function(v){return [(Math.floor(v/10)>=5?2:0)+(v%10>=5?1:0)];},p:[.25,.25,.25,.25]}
+};
+function renderGrp(){
+  var out=$('grp-out');if(!out||!M.L)return;out.textContent='';
+  var k=segVal('grp-k')||'dau',w=segVal('grp-w')||'365',G=GRP[k],L=M.L,rows=w==='all'?L:L.slice(-(+w)),n=rows.length;
+  var cnt=G.cats.map(function(){return 0;}),last=G.cats.map(function(){return -1;});
+  rows.forEach(function(x,i){G.f(+x.de.slice(-2)).forEach(function(c){cnt[c]++;last[c]=i;});});
+  var gan=G.cats.map(function(_,c){var g=0;for(var i=L.length-1;i>=0;i--){if(G.f(+L[i].de.slice(-2)).indexOf(c)>=0)break;g++;}return g;});
+  var exp=G.p.map(function(p){return p*n;}),mx=Math.max.apply(null,cnt.concat(exp));
+  var tb=el('tbody');G.cats.forEach(function(c,i){var z=(cnt[i]-exp[i])/Math.sqrt(exp[i]*(1-G.p[i]));
+    tb.appendChild(el('tr',null,[el('td',null,[el('b',{text:c})]),el('td',{'class':'r',text:num(cnt[i])}),el('td',{'class':'r',text:fmt(exp[i],1)}),
+      el('td',{'class':'r',text:(cnt[i]>=exp[i]?'+':'')+fmt(cnt[i]-exp[i],1),style:Math.abs(z)>=2?'font-weight:700':''}),
+      el('td',{'class':'gcell'},[el('span',{'class':'gbar',style:'width:'+(cnt[i]/mx*100)+'%'}),el('span',{'class':'gbar ex',style:'width:'+(exp[i]/mx*100)+'%'})]),
+      el('td',{'class':'r',text:gan[i]+' kỳ'})]));});
+  out.appendChild(el('div',{'class':'tbl'},[el('table',null,[el('thead',null,[el('tr',null,[el('th',{text:G.n}),el('th',{'class':'r',text:'Số lần về'}),el('th',{'class':'r',text:'Kỳ vọng'}),el('th',{'class':'r',text:'Chênh'}),el('th',{text:'Thật (vàng) / kỳ vọng (viền)'}),el('th',{'class':'r',text:'Gan hiện tại'})])]),tb])]));
+  var msg;
+  if(G.multi){var zs=cnt.map(function(c,i){return Math.abs((c-exp[i])/Math.sqrt(exp[i]*(1-G.p[i])));}),zm=Math.max.apply(null,zs),pm=Math.min(1,10*2*(1-ncdf(zm)));
+    msg='Trong '+num(n)+' kỳ. Chạm lệch xa nhất: khả năng may rủi '+pLabel(pm)+' (đã tính cho 10 chữ số). '+verdict(pm,1);}
+  else{var r=chi2p(cnt,exp);msg='Trong '+num(n)+' kỳ. Kiểm định khi bình phương: khả năng may rủi tạo ra mức chênh này là '+pLabel(r.p)+'. '+verdict(r.p,1);}
+  out.appendChild(el('p',{'class':'note',text:msg}));
+  out.appendChild(el('p',{'class':'note',text:'“Gan hiện tại”: số kỳ liên tiếp nhóm đó chưa về tính tới kỳ gần nhất. Nhóm gan lâu không vì thế mà dễ về hơn ở kỳ sau.'}));
+}
+function ncdf(z){var t=1/(1+0.2316419*z),d=0.3989423*Math.exp(-z*z/2);return 1-d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));}
+function renderWeeks(){
+  var out=$('wk-out');if(!out||!M.L)return;out.textContent='';
+  var nW=+(segVal('wk-n')||8),L=M.L,map={};L.forEach(function(x){map[x.d]=x.de;});
+  var last=L[L.length-1].d,dt=new Date(last+'T00:00:00Z'),dow=(dt.getUTCDay()+6)%7,mon=addDays(last,-dow);
+  var tb=el('tbody');for(var w=0;w<nW;w++){var st=addDays(mon,-7*w),cells=[el('td',{'class':'na',text:vnDate(st).slice(0,5)})];
+    for(var d=0;d<7;d++){var day=addDays(st,d),v=map[day];cells.push(v?el('td',null,[document.createTextNode(v.slice(0,3)),el('b',{text:v.slice(3)})]):el('td',{'class':'na',text:day>last?'':'–'}));}
+    tb.appendChild(el('tr',null,cells));}
+  out.appendChild(el('table',{'class':'wk'},[el('thead',null,[el('tr',null,['Tuần từ','T2','T3','T4','T5','T6','T7','CN'].map(function(h){return el('th',{text:h});}))]),tb]));
+  var nx=addDays(last,1),md=nx.slice(5),ny=$('ny-out');ny.textContent='';$('ny-t').textContent='Ngày '+vnDate(nx).slice(0,5)+' các năm trước';
+  var list=L.filter(function(x){return x.d.slice(5)===md;}).reverse();var box=el('div',{'class':'ny'});
+  list.forEach(function(x){box.appendChild(el('span',null,[document.createTextNode(x.d.slice(0,4)+': '+x.de.slice(0,3)),el('b',{text:x.de.slice(3)})]));});
+  ny.appendChild(list.length?box:el('p',{'class':'note',text:'Chưa có kỳ nào trùng ngày.'}));
+  ny.appendChild(el('p',{'class':'note',text:'Chỉ để xem cho biết: kết quả cùng ngày các năm trước không liên quan gì tới kỳ tới.'}));
+}
+function loList(dg){var a=[],o=0;LO.PRIZES.forEach(function(p){a.push(+dg.substr(o,p.len).slice(-2));o+=p.len;});return a;}
+function renderLoDau(){
+  var out=$('ld-out');if(!out||!M.LL||!M.LL.length)return;out.textContent='';
+  var LL=M.LL,inp=$('ld-date');if(!inp.value||inp.dataset.auto!=='0'){inp.value=LL[LL.length-1].d;inp.dataset.auto='1';}
+  inp.max=LL[LL.length-1].d;inp.min=LL[0].d;
+  var x=null;for(var i=LL.length-1;i>=0;i--){if(LL[i].d<=inp.value){x=LL[i];break;}}
+  if(!x){out.appendChild(el('p',{'class':'note',text:'Không có kỳ đủ 27 giải vào ngày này.'}));return;}
+  var lo=loList(x.dg),by=[];for(var h=0;h<10;h++)by.push([]);lo.forEach(function(v){by[Math.floor(v/10)].push(v);});
+  var tails={};lo.forEach(function(v){tails[v%10]=1;});
+  var tb=el('tbody');by.forEach(function(a,h){a.sort(function(p,q){return p-q;});tb.appendChild(el('tr',{'class':a.length?'':'mute'},[el('td',{text:'Đầu '+h}),el('td',{text:a.length?a.map(two).join('  '):'Đầu câm'})]));});
+  var dc=by.map(function(a,h){return a.length?null:h;}).filter(function(v){return v!==null;}),tc=[];for(var q=0;q<10;q++)if(!tails[q])tc.push(q);
+  out.appendChild(el('p',{'class':'note',text:'Kỳ '+vnDate(x.d)+' · giải đặc biệt '+x.dg.slice(0,5)+(x.d!==inp.value?' (ngày đã chọn không có đủ 27 giải, đang hiện kỳ gần nhất trước đó)':'')}));
+  out.appendChild(el('div',{'class':'tbl'},[el('table',{'class':'ldt'},[tb])]));
+  out.appendChild(el('p',{'class':'note',text:'Đầu câm: '+(dc.length?dc.join(', '):'không có')+' · Đuôi câm: '+(tc.length?tc.join(', '):'không có')+'. Nếu ngẫu nhiên, mỗi kỳ trung bình có khoảng '+fmt(10*Math.pow(0.9,27),2)+' đầu câm, và khoảng '+pct(1-Math.pow(1-Math.pow(0.9,27),10),0)+' số kỳ có ít nhất 1 đầu câm.'}));
+  /* đầu/đuôi nhiều kỳ */
+  var st=$('ld-stat');st.textContent='';var w=+(segVal('ld-w')||100),rows=LL.slice(-w),cd=[0,0,0,0,0,0,0,0,0,0],ct=[0,0,0,0,0,0,0,0,0,0],mute=0;
+  rows.forEach(function(r){var l=loList(r.dg),hs={};l.forEach(function(v){cd[Math.floor(v/10)]++;ct[v%10]++;hs[Math.floor(v/10)]=1;});mute+=10-Object.keys(hs).length;});
+  var e=rows.length*27/10,ex=[e,e,e,e,e,e,e,e,e,e],rd=chi2p(cd,ex),rt=chi2p(ct,ex),tb2=el('tbody');
+  for(var k=0;k<10;k++)tb2.appendChild(el('tr',null,[el('td',null,[el('b',{text:String(k)})]),el('td',{'class':'r',text:num(cd[k])}),el('td',{'class':'r',text:num(ct[k])}),el('td',{'class':'r',text:fmt(e,1)})]));
+  st.appendChild(el('div',{'class':'tbl'},[el('table',null,[el('thead',null,[el('tr',null,[el('th',{text:'Chữ số'}),el('th',{'class':'r',text:'Lô theo đầu'}),el('th',{'class':'r',text:'Lô theo đuôi'}),el('th',{'class':'r',text:'Kỳ vọng'})])]),tb2])]));
+  st.appendChild(el('p',{'class':'note',text:num(rows.length)+' kỳ, '+num(rows.length*27)+' số lô. Khả năng may rủi: đầu '+pLabel(rd.p)+', đuôi '+pLabel(rt.p)+'. Đầu câm trung bình '+fmt(mute/rows.length,2)+' mỗi kỳ (ngẫu nhiên: '+fmt(10*Math.pow(0.9,27),2)+'). '+verdict(Math.min(rd.p,rt.p),2)}));
+}
+function rndDigits(n){var a=new Uint8Array(n*2),out='',i=0;crypto.getRandomValues(a);while(out.length<n){if(i>=a.length){crypto.getRandomValues(a);i=0;}var b=a[i++];if(b<250)out+=String(b%10);}return out;}
+function simDraw(){return rndDigits(107);}
+function simOne(){
+  var dg=simDraw(),o=0,box=el('div',{'class':'simt'});
+  LO.PRIZES.forEach(function(p){var v=dg.substr(o,p.len);o+=p.len;box.appendChild(el('div',null,[el('small',{text:p.name}),el('b',null,[document.createTextNode(v.slice(0,-2)),el('i',{text:v.slice(-2)})])]));});
+  var out=$('sim-out');out.textContent='';out.appendChild(box);
+  out.appendChild(el('p',{'class':'note',text:'Đề quay thử: '+dg.slice(3,5)+'. Đây là số ngẫu nhiên, không phải dự đoán.'}));
+}
+function metrics(rows){ /* rows: 107-digit strings */
+  var n=rows.length,cnt=new Array(100).fill(0),lastSeen=new Array(100).fill(-1),maxGap=0,rep=0,kep=0,prevDe=-1,mute=0;
+  rows.forEach(function(dg,i){var l=loList(dg),seen={},hs={};l.forEach(function(v){cnt[v]++;seen[v]=1;hs[Math.floor(v/10)]=1;if(Math.floor(v/10)===v%10)kep++;});
+    Object.keys(seen).forEach(function(v){var g=i-lastSeen[v]-1;if(lastSeen[v]>=0&&g>maxGap)maxGap=g;lastSeen[v]=i;});
+    var de=+dg.substr(3,2);if(de===prevDe)rep++;prevDe=de;mute+=10-Object.keys(hs).length;});
+  for(var v=0;v<100;v++){var g=lastSeen[v]<0?n:n-1-lastSeen[v];if(g>maxGap)maxGap=g;}
+  var mean=n*27/100,sd=Math.sqrt(cnt.reduce(function(s,c){return s+(c-mean)*(c-mean);},0)/100);
+  var ganNow=lastSeen.filter(function(ls){return n-1-ls>=15;}).length;
+  return {sd:sd,maxGap:maxGap,ganNow:ganNow,rep:rep,kep:kep/n,mute:mute/n,top:Math.max.apply(null,cnt),bot:Math.min.apply(null,cnt)};
+}
+function simCompare(){
+  var LL=M.LL;if(!LL||LL.length<1000)return;var N=1000;
+  var real=metrics(LL.slice(-N).map(function(x){return x.dg;})),sims=[];for(var r=0;r<20;r++){var rs=[];for(var i=0;i<N;i++)rs.push(simDraw());sims.push(metrics(rs));}
+  function rng(k){var a=sims.map(function(s){return s[k];}).sort(function(p,q){return p-q;});return [a[1],a[a.length-2]];}
+  var spec=[['sd','Độ lệch tần suất giữa các số lô',1,'nháy'],['top','Số lô về nhiều nhất',0,'nháy'],['bot','Số lô về ít nhất',0,'nháy'],['maxGap','Lô gan dài nhất',0,'kỳ'],['ganNow','Số con lô đang gan ≥ 15 kỳ',0,'con'],['mute','Đầu câm trung bình mỗi kỳ',2,''],['kep','Lô kép trung bình mỗi kỳ',2,''],['rep','Số lần đề về lại đúng số kỳ trước',0,'lần']];
+  var tb=el('tbody'),inside=0;spec.forEach(function(s){var r=rng(s[0]),v=real[s[0]],ok=v>=r[0]-1e-9&&v<=r[1]+1e-9;if(ok)inside++;
+    tb.appendChild(el('tr',null,[el('td',{text:s[1]}),el('td',{'class':'r',text:fmt(v,s[2])+' '+s[3],style:'font-weight:700'}),el('td',{'class':'r',text:fmt(r[0],s[2])+' – '+fmt(r[1],s[2])}),el('td',null,[el('span',{'class':'badge '+(ok?'no':'yes'),text:ok?'Giống ngẫu nhiên':'Khác thường'})])]));});
+  var t=$('sim-cmp');t.textContent='';t.appendChild(el('table',null,[el('thead',null,[el('tr',null,[el('th',{text:'Chỉ số (1.000 kỳ)'}),el('th',{'class':'r',text:'Kết quả thật'}),el('th',{'class':'r',text:'20 lần quay thử (khoảng 90%)'}),el('th',{text:''})])]),tb]));
+  $('sim-note').textContent='1.000 kỳ thật gần nhất ('+vnDate(LL[LL.length-N].d)+' – '+vnDate(LL[LL.length-1].d)+') so với 20 bộ 1.000 kỳ quay thử. '+inside+'/'+spec.length+' chỉ số của kết quả thật nằm trong khoảng của máy quay ngẫu nhiên. Lô gan dài, số về nhiều, số về ít, đầu câm… đều có đủ ở máy quay ngẫu nhiên: chúng là dấu vết bình thường của may rủi, không phải tín hiệu.';
+}
+segInit('grp-k',renderGrp);segInit('grp-w',renderGrp);segInit('wk-n',renderWeeks);segInit('ld-w',renderLoDau);
+$('ld-date').addEventListener('change',function(){this.dataset.auto='0';renderLoDau();});
+$('sim-one').addEventListener('click',simOne);
+$('sim-k').addEventListener('click',function(){var b=this;b.disabled=true;$('sim-note').textContent='Đang quay thử 20.000 kỳ…';setTimeout(function(){try{simCompare();}finally{b.disabled=false;}},30);});
+function renderExtra(){try{renderGrp();renderWeeks();renderLoDau();}catch(e){console.error(e);}try{renderWeb();}catch(e){console.error(e);}}
+
+
+// ================= KIỂM TRA CÁC TRANG MẠNG (v4.3)
+function numIn(id,d){var v=parseFloat(String(($(id)||{}).value||'').replace(',','.'));return isFinite(v)&&v>0?v:d;}
+function binP(h,n,p){if(!n)return 1;var z=(h-n*p)/Math.sqrt(n*p*(1-p));return 1-ncdf(Math.max(z,0))+(z<0?0:0);}
+function renderWeb(){
+  var out=$('web-out');if(!out||!M.L||!M.LL||!M.LL.length)return;
+  var L=M.L,LL=M.LL,R=numIn('pf-r',70),LC=numIn('pf-lc',23),LW=numIn('pf-lw',80),p0=LM?LM.S.p0:0.239;
+  var de=L.map(function(x){return +x.de.slice(-2);}),i0=0;while(i0<L.length&&L[i0].d<CUT)i0++;
+  var lo=LL.map(function(x){var c=new Array(100).fill(0);loList(x.dg).forEach(function(v){c[v]++;});return c;}),j0=0;while(j0<LL.length&&LL[j0].d<CUT)j0++;
+  function rev(v){return (v%10)*10+Math.floor(v/10);}
+  var DE=[
+    {n:'Dàn đề 64 số loại chạm',r:'Bỏ mọi số chứa 1 trong 2 chữ số của đề hôm trước, đánh các số còn lại.',f:function(i){var a=Math.floor(de[i-1]/10),b=de[i-1]%10,s=[];for(var v=0;v<100;v++){var x=Math.floor(v/10),y=v%10;if(x!==a&&x!==b&&y!==a&&y!==b)s.push(v);}return s;}},
+    {n:'Dàn đề bỏ số đã về 30 kỳ',r:'Đánh mọi số chưa về làm đề trong 30 kỳ gần nhất (“số lâu chưa ra sắp ra”).',f:function(i){var o={};for(var k=Math.max(0,i-30);k<i;k++)o[de[k]]=1;var s=[];for(var v=0;v<100;v++)if(!o[v])s.push(v);return s;}},
+    {n:'Dàn đề chạm đuôi 19 số',r:'Đánh 19 số có chứa chữ số cuối của đề hôm trước.',f:function(i){var c=de[i-1]%10,s=[];for(var v=0;v<100;v++)if(Math.floor(v/10)===c||v%10===c)s.push(v);return s;}},
+    {n:'Dàn đề theo tổng 10 số',r:'Đánh 10 số có tổng (mod 10) bằng tổng đề hôm trước.',f:function(i){var tg=(Math.floor(de[i-1]/10)+de[i-1]%10)%10,s=[];for(var v=0;v<100;v++)if((Math.floor(v/10)+v%10)%10===tg)s.push(v);return s;}},
+    {n:'Bạch thủ đề lộn',r:'Đánh 1 số: đảo 2 chữ số của đề hôm trước.',f:function(i){return [rev(de[i-1])];}}
+  ];
+  var LOM=[
+    {n:'Dàn lô 10 số hay về',r:'10 số lô về nhiều nhất trong 30 kỳ (“lô đang nóng”).',f:function(j){var c=new Array(100).fill(0);for(var k=Math.max(0,j-30);k<j;k++)for(var v=0;v<100;v++)c[v]+=lo[k][v];return c.map(function(x,v){return [x,v];}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1];}).slice(0,10).map(function(a){return a[1];});}},
+    {n:'Song thủ lô rơi từ đề',r:'2 số: đề hôm trước và số lộn của nó.',f:function(j){var d=+LL[j-1].dg.substr(3,2),r=rev(d);return d===r?[d]:[d,r];}},
+    {n:'Bạch thủ lô gan nhất',r:'1 số: con lô lâu chưa về nhất (“gan sắp nổ”).',f:function(j){var best=0,bg=-1;for(var v=0;v<100;v++){var g=0;for(var k=j-1;k>=0&&!lo[k][v];k--)g++;if(g>bg){bg=g;best=v;}}return [best];}},
+    {n:'Bạch thủ lô kép',r:'1 số: lô kép về nhiều nhất 30 kỳ.',f:function(j){var b=0,bc=-1;for(var v=0;v<100;v+=11){var c=0;for(var k=Math.max(0,j-30);k<j;k++)c+=lo[k][v];if(c>bc){bc=c;b=v;}}return [b];}}
+  ];
+  var tb=el('tbody'),allLoss=true,rows=[];
+  DE.forEach(function(m){var n=0,h=0,K=0;for(var i=Math.max(i0,31);i<L.length;i++){var s=m.f(i);n++;K+=s.length;if(s.indexOf(de[i])>=0)h++;}
+    var pe=K/n/100,roi=(R*h-K)/K;rows.push([m,'Đề',n,h/n,pe,roi,'kỳ trúng',Math.round(K/n)]);});
+  LOM.forEach(function(m){var n=0,any=0,K=0,nh=0,hitN=0;for(var j=Math.max(j0,31);j<LL.length;j++){var s=m.f(j),g=0;n++;K+=s.length;s.forEach(function(v){nh+=lo[j][v];if(lo[j][v])hitN++;g+=lo[j][v]?1:0;});if(g)any++;}
+    var k=K/n,pe=1-Math.pow(1-p0,k),roi=(LW*nh-LC*K)/(LC*K);rows.push([m,'Lô',n,any/n,pe,roi,'kỳ có ít nhất 1 con về',Math.round(k*10)/10,hitN/K]);});
+  /* đầu / đuôi đề */
+  var PD=numIn('pw-dd',9);
+  [{n:'Đánh đầu đề bệt',r:'Đánh chữ số đầu của đề hôm trước (“đầu đang bệt”).',g:function(v){return Math.floor(v/10);},s:function(i){return Math.floor(de[i-1]/10);}},
+   {n:'Đánh đuôi đề lộn',r:'Đánh chữ số đầu của đề hôm trước làm đuôi.',g:function(v){return v%10;},s:function(i){return Math.floor(de[i-1]/10);}}].forEach(function(m){
+    var n=0,h=0;for(var i=Math.max(i0,1);i<L.length;i++){n++;if(m.g(de[i])===m.s(i))h++;}
+    rows.push([{n:m.n,r:m.r},'Đầu/đuôi',n,h/n,0.1,(PD*h-n)/n,'',1]);});
+  /* xiên, càng: cách tốt nhất (chọn ở giai đoạn dò) của từng loại, chấm trên kiểm chứng */
+  if(LM&&LM.X){var PX={x2:numIn('pw-x2',10),x3:numIn('pw-x3',40),d3:numIn('pw-d3',400),d4:numIn('pw-d4',4000)},NM={x2:'Xiên 2',x3:'Xiên 3',d3:'3 càng',d4:'4 càng'};
+    ['x2','x3','d3','d4'].forEach(function(k){var s=LM.X[k],b=s.best,n=b.te[1],h=b.te[0];if(!n)return;
+      rows.push([{n:NM[k]+': '+b.d,r:'Cách tốt nhất trong '+s.N+' cách '+NM[k].toLowerCase()+' phổ biến, chọn theo giai đoạn dò.'},NM[k],n,h/n,s.p0,(PX[k]*h-n)/n,'',k[0]==='x'?(k==='x2'?2:3):1]);});}
+  rows.forEach(function(r){var m=r[0];if(r[5]>=0)allLoss=false;
+    tb.appendChild(el('tr',null,[el('td',null,[el('b',{text:m.n}),el('small',{text:m.r})]),el('td',{'class':'r',text:r[1]+(r[1]==='Xiên 2'||r[1]==='Xiên 3'?' · 1 bộ':' · '+r[7]+(r[1]==='Đầu/đuôi'?' chữ số':' số'))}),el('td',{'class':'r','data-l':'Số kỳ chấm',text:num(r[2])}),
+      el('td',{'class':'r','data-l':'Trúng thật',style:'font-weight:700',text:pctX(r[3])}),el('td',{'class':'r','data-l':'Chọn bừa',text:pctX(r[4])}),
+      el('td',{'class':'r '+(r[5]<0?'neg':''),'data-l':'Lãi/lỗ mỗi 100 đ',text:(r[5]>=0?'+':'')+fmt(r[5]*100,1)+' đ'}),
+      el('td',null,[el('span',{'class':'badge no',text:r[5]<0?'Lỗ, như may rủi':'Lời nhờ may (vài lần trúng)'})])]));});
+  out.textContent='';
+  out.appendChild(el('table',{style:'min-width:760px'},[el('thead',null,[el('tr',null,[el('th',{text:'Cách trên mạng'}),el('th',{'class':'r',text:'Loại · số con'}),el('th',{'class':'r',text:'Số kỳ chấm'}),el('th',{'class':'r',text:'Trúng thật'}),el('th',{'class':'r',text:'Chọn bừa cùng số con'}),el('th',{'class':'r',text:'Lãi/lỗ mỗi 100 đ'}),el('th',{text:''})])]),tb]));
+  out.appendChild(el('p',{'class':'note',text:'Đề: “trúng” là số kỳ có đề nằm trong dàn. Lô: “trúng” là số kỳ có ít nhất 1 con về; tỷ lệ này trông rất cao với dàn nhiều số (dàn lô 10 số: khoảng 93% ngày “trúng”) nhưng tiền vẫn lỗ vì phải trả cho cả 10 con. Lãi/lỗ tính với đề 1 ăn '+fmt(R,0)+', lô '+fmt(LC,0)+' ăn '+fmt(LW,0)+'.'}));
+  /* nuôi khung gấp thếp */
+  var kh=$('web-khung');kh.textContent='';kh.appendChild(el('h3',{'class':'h3s',text:'Nuôi khung gấp thếp: thua thì gấp tiền kỳ sau'}));
+  function khung(name,rule,days,mult,pick,isDe){
+    var nK=0,win=0,stakeTot=0,ret=0,bank=0,minBank=0,i=isDe?Math.max(i0,1):Math.max(j0,1),end=isDe?L.length:LL.length,worst=0,lossRun=0;
+    while(i<end){var v=pick(i),s=1,won=false;nK++;
+      for(var d=0;d<days&&i<end;d++,i++){var cost=isDe?s:s*LC,g=isDe?(de[i]===v?R*s:0):lo[i][v]*LW*s;stakeTot+=cost;ret+=g;bank+=g-cost;if(bank<minBank)minBank=bank;if(g>0){won=true;i++;break;}s*=mult;}
+      if(won){win++;lossRun=0;}else{lossRun++;if(lossRun>worst)worst=lossRun;}}
+    var roi=(ret-stakeTot)/stakeTot;
+    kh.appendChild(el('div',{'class':'kh'},[el('div',null,[el('b',{text:name}),el('small',{style:'display:block;color:var(--muted);font-size:12px',text:rule})]),
+      el('div',null,[el('div',null,[document.createTextNode('Khung thắng '),el('b',{text:num(win)+'/'+num(nK)+' ('+pct(win/nK,0)+')'}),document.createTextNode(' · thua liền nhiều nhất '),el('b',{text:worst+' khung'})]),
+        el('div',null,[document.createTextNode('Lãi/lỗ cả giai đoạn: '),el('b',{'class':'big '+(bank<0?'neg':''),text:(bank>=0?'+':'')+num(Math.round(bank))+' '+(isDe?'điểm':'nghìn đ')}),document.createTextNode(' ('+(roi>=0?'+':'')+fmt(roi*100,1)+' đ mỗi 100 đ)')]),
+        el('div',{'class':'kdn',style:'font-size:13px;color:var(--muted)',text:'Có lúc âm tới '+num(Math.round(-minBank))+' '+(isDe?'điểm':'nghìn đ')+' (số vốn phải có để không “cháy”).'})])]));
+    return bank;}
+  var b1=khung('Nuôi đề khung 5 ngày','Bạch thủ đề lộn của đề hôm đầu khung, mỗi ngày gấp đôi (1, 2, 4, 8, 16 điểm).',5,2,function(i){return rev(de[i-1]);},true);
+  var b2=khung('Nuôi bạch thủ lô khung 3 ngày','Lô rơi từ đề hôm đầu khung, gấp 3 mỗi ngày (1, 3, 9 điểm).',3,3,function(j){return +LL[j-1].dg.substr(3,2);},false);
+  if(b1>=0||b2>=0)allLoss=false;
+  var sum=$('web-sum');sum.textContent='';
+  sum.appendChild(el('b',{text:allLoss?'Kết luận: mọi cách đều lỗ, đúng như tính toán may rủi.':'Kết luận: tỷ lệ trúng của các cách không khác chọn bừa.'}));
+  sum.appendChild(el('div',{style:'margin-top:4px',text:'Tỷ lệ trúng thật của từng cách nằm sát cột “chọn bừa”. Với 3 càng, 4 càng, số lần trúng quá ít nên một hai lần trúng có thể làm con số lời lỗ nhảy lớn, nhưng tỷ lệ trúng vẫn ngang may rủi. Gấp thếp không đổi được xác suất: nó chỉ dồn nhiều lần thắng nhỏ vào một lần thua rất lớn, và cần vốn rất dày. Lời hứa “trúng 90%” thường đến từ dàn nhiều số, trúng ít nhất 1 con thì dễ nhưng tiền vẫn lỗ. Nếu một kỳ ngắn nào đó có lời, đó là may và về lâu dài sẽ mất.'}));
+}
+['pf-r','pf-lc','pf-lw','pw-dd','pw-x2','pw-x3','pw-d3','pw-d4'].forEach(function(id){var e=$(id);if(e)e.addEventListener('input',function(){try{renderWeb();renderCatalog();}catch(x){}});});
+
+
+// ================= DANH MỤC PHƯƠNG PHÁP TRANG MẠNG (v4.5)
+var GLOSS=[['Bạch thủ','Đánh đúng 1 số.'],['Song thủ','Đánh 2 số, thường là 1 số và số lộn của nó (12 và 21).'],['Dàn','Đánh nhiều số cùng lúc, ví dụ dàn đề 36 số, dàn lô 10 số.'],
+ ['Lộn','Đảo 2 chữ số: 12 lộn thành 21.'],['Kép bằng','Hai chữ số giống nhau: 00, 11, …, 99.'],['Kép lệch','Một chữ số và bóng của nó: 05, 16, 27, 38, 49 và lộn lại.'],
+ ['Bóng dương','Cặp chữ số cách nhau 5: 0↔5, 1↔6, 2↔7, 3↔8, 4↔9.'],['Bóng âm','Cặp theo quy ước: 0↔7, 1↔4, 2↔9, 3↔6, 5↔8.'],['Bộ số','Một số cùng các số tạo bởi bóng của từng chữ số và số lộn, thường 4 hoặc 8 số.'],
+ ['Chạm','Số có chứa một chữ số nào đó (chạm 3: 03, 13, 30, 31…).'],['Tổng','Tổng 2 chữ số, lấy hàng đơn vị (47 có tổng 1).'],['Lô rơi','Số đã về hôm trước về lại hôm nay. “Rơi từ đề”: số đề hôm trước về lô hôm nay.'],
+ ['Lô gan','Số lâu chưa về. Người chơi tin là “sắp nổ”.'],['Đầu câm','Chữ số đầu không có số lô nào về trong kỳ.'],['Nháy','Số lần một số lô về trong 27 giải.'],
+ ['Cầu Pascal','Viết các chữ số của giải đặc biệt và giải nhất, cộng 2 chữ số kề nhau lấy hàng đơn vị, lặp lại tới khi còn 2 chữ số.'],
+ ['Bạc nhớ','Ghi lại “hôm trước về X thì hôm sau hay về Y” rồi đánh Y.'],['Nuôi khung','Theo 1 số trong vài ngày liền; gấp thếp là thua thì tăng tiền kỳ sau.'],
+ ['Xiên','Ghép 2, 3, 4 số lô; phải về đủ cả bộ mới thắng.'],['3 càng','Đánh 3 số cuối giải đặc biệt.']];
+function bongD(d){return (d+5)%10;}
+function pascal(s){var a=s.split('').map(Number);while(a.length>2){var b=[];for(var i=0;i+1<a.length;i++)b.push((a[i]+a[i+1])%10);a=b;}return a[0]*10+a[1];}
+
+var SITES=[
+ ['xskt.com.vn','https://xskt.com.vn/',[['Soi cầu XSMB','https://xskt.com.vn/soi-cau/mien-bac-xsmb'],['Cầu bạch thủ XSMB','https://xskt.com.vn/cau-bach-thu/mien-bac-xsmb'],['Dự đoán XSMB','https://xskt.com.vn/du-doan/mien-bac-xsmb'],['Thống kê tần suất lô tô','https://xskt.com.vn/thong-ke-tan-suat-loto/mien-bac-xsmb.html']],
+  'Cầu bạch thủ: ghép 2 chữ số ở 2 vị trí bất kỳ trong bảng 27 giải; nếu số ghép được về lô hôm sau, và cứ thế liên tục nhiều ngày, thì gọi là cầu chạy 3, 4, 5, 6 ngày (“cầu lật liên tục”). Ngày 30/11/2026 trang báo: cầu 6 ngày ra 67, 72; cầu 5 ngày ra 39, 77, 84, 87; cầu 4 ngày ra 15 số; cầu 3 ngày ra 28 số. Mục Dự đoán ghi dựa trên “lô xiên, Pascale, thống kê bạch thủ” và tự ghi “đây không phải là một dự đoán”.',
+  'Các thẻ “Cầu lô chạy liên tục ≥ 3 / ≥ 5 / ≥ 6 ngày” (làm lại đúng cách này), “Cầu Pascal”, “Xiên 2, Xiên 3”, “Bạch thủ lô gan”.'],
+ ['xoso.me','https://xoso.me/',[['Dự đoán XSMB','https://xoso.me/du-doan-ket-qua-xo-so-mien-bac-xsmb-c228.html'],['Cầu lô tô bạch thủ','https://xoso.me/soi-cau-bach-thu-lo-to-xsmb-hom-nay.html'],['Cầu lô tô đặc biệt','https://xoso.me/soi-cau-giai-dac-biet-mien-bac.html'],['Cầu lô trượt','https://xoso.me/soi-cau-lo-truot-mien-bac.html'],['Cầu lô hai nháy','https://xoso.me/soi-cau-2-nhay-cau-lo-to-2-nhay-xsmb.html'],['Cầu lô theo thứ','https://xoso.me/soi-cau-lo-to-theo-thu-trong-tuan.html'],['Lô rơi','https://xoso.me/lo-roi.html'],['Lô gan','https://xoso.me/thong-ke-lo-gan-xo-so-mien-bac-xsmb.html'],['Lô xiên','https://xoso.me/lo-xien.html']],
+  'Đánh số 107 vị trí (0–106) trong bảng kết quả, ghép từng cặp vị trí; người dùng chọn “biên ngày cầu chạy” 1–20 (mặc định 4) và trang liệt kê các cặp đang chạy. Có thêm cầu đặc biệt (ghép ra đề, tính cả số lộn), cầu theo thứ, cầu hai nháy, lô rơi (“có thể chạy 5–10 ngày”), sổ mơ. Mục Dự đoán là các bài “cao thủ” mỗi ngày với: soi 1 số, lô bạch thủ, xiên 2, xiên 3, 3 càng, đầu đuôi đặc biệt, tổng/chạm.',
+  'Các thẻ “Cầu lô chạy liên tục”, “Cầu đặc biệt chạy ≥ 3 ngày”, “Lô theo thứ”, “Dàn lô 2 nháy hôm trước”, “Bạch thủ lô rơi”, “Xiên 2, Xiên 3, 3 càng”, “Đầu/đuôi đề”, “Dàn đề chạm, tổng”, “Số cố định (sổ mơ)”.'],
+ ['rongbachkim.com','https://rongbachkim.com/',[['Soi cầu','https://rongbachkim.com/soicau.html'],['Công cụ phân tích','https://rongbachkim.com/tools.html'],['Chốt số','https://rongbachkim.com/chot.html'],['Thống kê','https://rongbachkim.com/thongke.html'],['Lô top','https://rongbachkim.com/lotop.html']],
+  'Soi cầu vị trí: chọn độ dài cầu 1–12 ngày, số nháy, có tính lộn hay không. Ngày 30/11/2026 trang báo “tìm được 87 cầu dài ≥ 5 ngày”, số có nhiều cầu nhất là 24, 42 (6 cầu), rồi 12, 21 và 16, 61 (5 cầu). “Cầu đẹp nhất” do hệ thống chọn theo “một số tiêu chí” không công bố. “Chốt số” là số thành viên tự chốt, không có quy tắc.',
+  'Các thẻ “Cầu lô chạy liên tục ≥ 5 ngày”, “Số có nhiều cầu ≥ 5 ngày nhất”; phần “Chốt số VIP” ở mục Không chấm được bằng số.'],
+ ['xoso.com.vn','https://xoso.com.vn/',[['Thống kê lô gan','https://xoso.com.vn/thong-ke-lo-gan.html'],['Cặp lô cùng về','https://xoso.com.vn/lo-xien-xsmb.html'],['Lô kép','https://xoso.com.vn/lo-kep-xsmb.html'],['Phân tích','https://xoso.com.vn/phan-tich-kqxs-c407-p1.html']],
+  'Chỉ có bảng thống kê: lô gan (ngày 30/11/2026: 38 và 72 đã 14 kỳ chưa về), cặp lô cùng về, lô kép, đầu đuôi, tần suất, giải đặc biệt ngày mai. Ghi “chỉ mang tính chất tham khảo”. Người chơi thường dùng các bảng này để đánh lô gan, lô kép, xiên theo cặp hay về.',
+  'Các thẻ “Bạch thủ lô gan”, “Dàn lô 10 số lạnh/nóng”, “Bạch thủ lô kép”, “Dàn lô kép”, “Xiên 2”.'],
+ ['xosodaiphat.com','https://xosodaiphat.com/',[['Lô gan','https://xosodaiphat.com/thong-ke-lo-gan.html'],['Cặp lô cùng về','https://xosodaiphat.com/thong-ke-lo-xien.html'],['Thống kê chu kỳ','https://xosodaiphat.com/thong-ke-theo-chu-ky.html']],
+  'Bảng thống kê lô gan, cặp lô cùng về, lô kép, đầu, đuôi, tần suất, chu kỳ 00–99 trong 100 kỳ gần nhất. Không nêu cách dự đoán.',
+  'Các thẻ “Bạch thủ lô gan”, “Dàn lô 10 số nóng/lạnh”, “Xiên 2”; màn Đề mục “Thống kê đề theo nhóm”.'],
+ ['az24.vn','https://az24.vn/',[['Lô gan','https://az24.vn/lo-gan-mb.html'],['Lô kép','https://az24.vn/thong-ke-lo-kep-xsmb.html'],['Thống kê XSMB','https://az24.vn/thong-ke-xsmb-c229.html']],
+  'Bảng thống kê lô gan, lô kép, tần suất, đầu đuôi, giải đặc biệt theo tuần, theo tháng (30 lần quay). Ghi chỉ để tham khảo.',
+  'Các thẻ “Bạch thủ lô gan”, “Bạch thủ lô kép”, “Đề theo thứ”; màn Đề mục “Bảng giải đặc biệt theo tuần”.'],
+ ['minhngoc.net.vn','https://www.minhngoc.net.vn/',[['Thống kê lô','https://www.minhngoc.net.vn/thong-ke-xo-so/lo-to-tinh.html'],['Gan cực đại','https://www.minhngoc.net.vn/thong-ke-xo-so/gan-cuc-dai-tinh.html'],['Tần suất','https://www.minhngoc.net.vn/thong-ke-xo-so/tan-suat-tinh.html']],
+  'Bảng thống kê lô, gan cực đại, tần suất, sớ đầu đuôi. Không có mục soi cầu hay dự đoán có tên.',
+  'Thẻ “Bạch thủ lô gan”; màn Chứng minh mục “Quay thử” (lô gan dài ở máy quay ngẫu nhiên cũng y như thật).']
+];
+function renderSites(){var o=$('site-out');if(!o||o.childNodes.length)return;
+  SITES.forEach(function(s){o.appendChild(el('div',{'class':'site'},[
+    el('h3',null,[el('a',{href:s[1],target:'_blank',rel:'noopener nofollow',text:s[0]})]),
+    el('div',{'class':'lk'},s[2].map(function(x){return el('a',{href:x[1],target:'_blank',rel:'noopener nofollow',text:x[0]});})),
+    el('p',null,[el('b',{text:'Cách họ làm: '}),document.createTextNode(s[3])]),
+    el('div',{'class':'ck'},[el('b',{text:'App chấm ở: '}),document.createTextNode(s[4])])]));});}
+/* cầu vị trí chạy liên tục N ngày, như xskt.com.vn, xoso.me, rongbachkim.com */
+var RUNC=null;
+function cauRun(LL,LOC,DE,j0){
+  if(RUNC&&RUNC.n===LL.length)return RUNC;
+  var N=LL.length,P=[],a,b;for(a=0;a<107;a++)for(b=0;b<107;b++)if(a!==b)P.push(a*107+b);
+  var NP=P.length,sl=new Int16Array(NP),sd=new Int16Array(NP),D=LL.map(function(x){var r=new Uint8Array(107);for(var i=0;i<107;i++)r[i]=x.dg.charCodeAt(i)-48;return r;});
+  var out={n:N,lo3:[],lo5:[],lo6:[],most:[],de3:[]},st=Math.max(1,j0-80);
+  for(var j=st;j<N;j++){var d=D[j-1],L=LOC[j],e=DE[j];
+    if(j>=j0){var s3={},s5={},s6={},cnt=new Array(100).fill(0),dd={};
+      for(var p=0;p<NP;p++){var q=P[p],v=d[(q/107)|0]*10+d[q%107];
+        if(sl[p]>=3){s3[v]=1;if(sl[p]>=5){s5[v]=1;cnt[v]++;if(sl[p]>=6)s6[v]=1;}}
+        if(sd[p]>=3){dd[v]=1;dd[(v%10)*10+((v/10)|0)]=1;}}
+      var mx=0,mv=-1;for(var v2=0;v2<100;v2++)if(cnt[v2]>mx){mx=cnt[v2];mv=v2;}
+      out.lo3[j]=Object.keys(s3).map(Number);out.lo5[j]=Object.keys(s5).map(Number);out.lo6[j]=Object.keys(s6).map(Number);out.most[j]=mv>=0?[mv]:[];out.de3[j]=Object.keys(dd).map(Number);}
+    for(var p2=0;p2<NP;p2++){var q2=P[p2],w=d[(q2/107)|0]*10+d[q2%107];
+      sl[p2]=L[w]?sl[p2]+1:0;
+      sd[p2]=(w===e||((w%10)*10+((w/10)|0))===e)?sd[p2]+1:0;}}
+  RUNC=out;return out;}
+function renderCatalog(){
+  var out=$('cat-out');if(!out||!M.LL||M.LL.length<400)return;
+  var LL=M.LL,N=LL.length,R=numIn('pf-r',70),LC=numIn('pf-lc',23),LW=numIn('pf-lw',80),PD=numIn('pw-dd',9),p0=LM?LM.S.p0:0.239;
+  var DE=LL.map(function(x){return +x.dg.substr(3,2);}),DB=LL.map(function(x){return x.dg.slice(0,5);}),G1=LL.map(function(x){return x.dg.slice(5,10);});
+  var LOC=LL.map(function(x){var c=new Array(100).fill(0);loList(x.dg).forEach(function(v){c[v]++;});return c;});
+  var G7=LL.map(function(x){return loList(x.dg).slice(23,27);}),WD=LL.map(function(x){return new Date(x.d+'T00:00:00Z').getUTCDay();});
+  var j0=0;while(j0<N&&LL[j0].d<CUT)j0++;j0=Math.max(j0,60);
+  function rev(v){return (v%10)*10+Math.floor(v/10);}
+  function uniq(a){var o={},r=[];a.forEach(function(v){if(!o[v]){o[v]=1;r.push(v);}});return r;}
+  function topBy(cnt,k,low){return cnt.map(function(c,v){return [c,v];}).sort(function(a,b){return low?(a[0]-b[0]||a[1]-b[1]):(b[0]-a[0]||a[1]-b[1]);}).slice(0,k).map(function(a){return a[1];});}
+  function loWin(j,w){var c=new Array(100).fill(0);for(var k=Math.max(0,j-w);k<j;k++)for(var v=0;v<100;v++)c[v]+=LOC[k][v];return c;}
+  /* bạc nhớ đề: tính dần */
+  var BN=[],tr=[];for(var v=0;v<100;v++)tr.push(new Array(100).fill(0));
+  for(var j=1;j<N;j++){var row=tr[DE[j-1]],bv=0,bc=-1;for(var q=0;q<100;q++)if(row[q]>bc){bc=row[q];bv=q;}BN[j]=bc>0?bv:DE[j-1];tr[DE[j-1]][DE[j]]++;}
+  function sameDay(j,arrFn){var c=new Array(100).fill(0),n=0;for(var k=j-1;k>=0&&n<52;k--)if(WD[k]===WD[j]){arrFn(k,c);n++;}return c;}
+  var RC=cauRun(LL,LOC,DE,j0);
+  var C=[
+   /* ---- ĐỀ */
+   {g:'de',n:'Cầu đặc biệt chạy ≥ 3 ngày',how:'Như mục “Cầu lô tô đặc biệt” của xoso.me: ghép 2 vị trí trong bảng kết quả; nếu số ghép được (hoặc số lộn) đã ra đề 3 ngày liền thì đánh đề theo cầu đó.',rule:'Mọi số (và số lộn) của các cầu vị trí đã ra đề ≥ 3 kỳ liền; bỏ qua ngày không có cầu.',f:function(j){return RC.de3[j]||[];}},
+   {g:'de',n:'Bạch thủ đề theo giải nhất',how:'Lấy 2 số cuối giải nhất hôm trước làm đề hôm nay. Nhiều trang gọi là “cầu giải nhất”.',rule:'1 số: 2 số cuối giải nhất kỳ trước.',f:function(j){return [+G1[j-1].slice(3)];}},
+   {g:'de',n:'Bạch thủ đề lộn',how:'Đảo 2 chữ số của đề hôm trước (đề về 12 thì hôm sau đánh 21).',rule:'1 số: số lộn của đề kỳ trước.',f:function(j){return [rev(DE[j-1])];}},
+   {g:'de',n:'Cầu Pascal (đề)',how:'Viết 10 chữ số của giải đặc biệt và giải nhất, cộng từng cặp kề nhau lấy hàng đơn vị, lặp lại tới khi còn 2 chữ số.',rule:'1 số: kết quả Pascal của ĐB + G1 kỳ trước.',f:function(j){return [pascal(DB[j-1]+G1[j-1])];}},
+   {g:'de',n:'Bạc nhớ đề',how:'Tra sổ: mỗi khi đề về X thì hôm sau đề nào hay về nhất, rồi đánh số đó.',rule:'1 số: số hay về nhất ngay sau đề kỳ trước, đếm trên mọi kỳ trước đó.',f:function(j){return [BN[j]];}},
+   {g:'de',n:'Đề theo thứ',how:'Xem thứ trong tuần (thứ Hai, thứ Ba…) và đánh số đề về nhiều nhất vào thứ đó.',rule:'1 số: đề về nhiều nhất trong 52 kỳ cùng thứ gần nhất.',f:function(j){return topBy(sameDay(j,function(k,c){c[DE[k]]++;}),1);}},
+   {g:'de',n:'Số cố định (sổ mơ, ngày sinh, biển số)',how:'Đánh mãi 1 số “hợp” với mình: số theo giấc mơ trong sổ mơ, ngày sinh, biển số xe, số “lộc phát” 68…',rule:'1 số cố định: 68.',f:function(){return [68];}},
+   {g:'de',n:'Bộ đề theo bóng',how:'Từ đề hôm trước, thay từng chữ số bằng bóng dương của nó và đảo lộn, được một “bộ” khoảng 8 số.',rule:'Các số ghép từ {a, bóng a} và {b, bóng b} của đề kỳ trước, cả số lộn.',f:function(j){var a=Math.floor(DE[j-1]/10),b=DE[j-1]%10,r=[];[a,bongD(a)].forEach(function(x){[b,bongD(b)].forEach(function(y){r.push(x*10+y,y*10+x);});});return uniq(r);}},
+   {g:'de',n:'Dàn đề kép bằng 10 số',how:'Đánh cả 10 số kép 00, 11, …, 99, nhất là khi “kép lâu chưa về”.',rule:'10 số kép bằng, ngày nào cũng đánh.',f:function(){return [0,11,22,33,44,55,66,77,88,99];}},
+   {g:'de',n:'Dàn đề kép lệch 10 số',how:'Đánh 10 số kép lệch (05, 50, 16, 61, …).',rule:'10 số kép lệch, ngày nào cũng đánh.',f:function(){return [5,50,16,61,27,72,38,83,49,94];}},
+   {g:'de',n:'Dàn đề đầu hôm trước 10 số',how:'Đánh cả 10 số có cùng chữ số đầu với đề hôm trước (“đầu đang bệt”).',rule:'10 số có đầu = đầu đề kỳ trước.',f:function(j){var a=Math.floor(DE[j-1]/10),r=[];for(var y=0;y<10;y++)r.push(a*10+y);return r;}},
+   {g:'de',n:'Dàn đề chạm 19 số',how:'Chọn 1 chữ số “chạm” rồi đánh mọi số có chữ số đó.',rule:'19 số chứa chữ số cuối của đề kỳ trước.',f:function(j){var c=DE[j-1]%10,r=[];for(var v=0;v<100;v++)if(Math.floor(v/10)===c||v%10===c)r.push(v);return r;}},
+   {g:'de',n:'Dàn đề tổng 10 số',how:'Chọn 1 tổng rồi đánh 10 số có tổng đó.',rule:'10 số có tổng bằng tổng đề kỳ trước.',f:function(j){var tg=(Math.floor(DE[j-1]/10)+DE[j-1]%10)%10,r=[];for(var v=0;v<100;v++)if((Math.floor(v/10)+v%10)%10===tg)r.push(v);return r;}},
+   {g:'de',n:'Dàn đề giải 7 (4 số)',how:'Lấy 4 số của giải 7 hôm trước làm dàn đề.',rule:'4 số giải 7 kỳ trước.',f:function(j){return uniq(G7[j-1]);}},
+   {g:'de',n:'Dàn đề chẵn lẻ 25 số',how:'Đánh 25 số cùng kiểu chẵn/lẻ với đề hôm trước (ví dụ chẵn lẻ).',rule:'25 số cùng kiểu chẵn lẻ với đề kỳ trước.',f:function(j){var a=Math.floor(DE[j-1]/10)%2,b=DE[j-1]%2,r=[];for(var v=0;v<100;v++)if(Math.floor(v/10)%2===a&&v%2===b)r.push(v);return r;}},
+   {g:'de',n:'Dàn đề 36 số (6 đầu × 6 đuôi)',how:'Chọn 6 chữ số “đẹp” rồi ghép đầu, đuôi thành 36 số. Các trang hay chọn chữ số về nhiều gần đây.',rule:'6 chữ số xuất hiện nhiều nhất trong đề 30 kỳ trước; ghép thành 36 số.',f:function(j){var c=new Array(10).fill(0);for(var k=Math.max(0,j-30);k<j;k++){c[Math.floor(DE[k]/10)]++;c[DE[k]%10]++;}var ds=c.map(function(x,d){return [x,d];}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1];}).slice(0,6).map(function(a){return a[1];}),r=[];ds.forEach(function(x){ds.forEach(function(y){r.push(x*10+y);});});return r;}},
+   {g:'de',n:'Dàn đề 64 số loại chạm',how:'Loại các số chứa chữ số “xấu” rồi đánh phần còn lại, thường 50–64 số.',rule:'Bỏ mọi số chứa 1 trong 2 chữ số của đề kỳ trước.',f:function(j){var a=Math.floor(DE[j-1]/10),b=DE[j-1]%10,r=[];for(var v=0;v<100;v++){var x=Math.floor(v/10),y=v%10;if(x!==a&&x!==b&&y!==a&&y!==b)r.push(v);}return r;}},
+   {g:'de',n:'Dàn đề bỏ số đã về',how:'Cho rằng số vừa ra sẽ không ra lại, nên bỏ chúng và đánh các số còn lại.',rule:'Mọi số chưa về làm đề trong 30 kỳ trước (khoảng 74 số).',f:function(j){var o={};for(var k=Math.max(0,j-30);k<j;k++)o[DE[k]]=1;var r=[];for(var v=0;v<100;v++)if(!o[v])r.push(v);return r;}},
+   /* ---- LÔ */
+   {g:'lo',n:'Cầu lô chạy liên tục ≥ 3 ngày',how:'Cách của mục “Cầu bạch thủ” xskt.com.vn và “Cầu lô tô bạch thủ” xoso.me: ghép 2 chữ số ở 2 vị trí bất kỳ trong 107 chữ số của bảng kết quả (11.342 cặp vị trí). Cầu nào ghép ra số đã về lô 3 ngày liền thì đánh số nó ghép ra hôm nay.',rule:'Mọi số của các cầu vị trí đã trúng lô ≥ 3 kỳ liền.',f:function(j){return RC.lo3[j]||[];}},
+   {g:'lo',n:'Cầu lô chạy liên tục ≥ 5 ngày',how:'Như trên nhưng chỉ lấy cầu “đẹp”, đã chạy từ 5 ngày (rongbachkim.com mặc định lọc cầu ≥ 5 ngày; xskt.com.vn xếp nhóm 5 ngày).',rule:'Mọi số của các cầu vị trí đã trúng lô ≥ 5 kỳ liền; bỏ qua ngày không có.',f:function(j){return RC.lo5[j]||[];}},
+   {g:'lo',n:'Cầu lô chạy liên tục ≥ 6 ngày',how:'Chỉ lấy cầu dài nhất mà xskt.com.vn hiện ở đầu bảng (nhóm 6 ngày).',rule:'Mọi số của các cầu vị trí đã trúng lô ≥ 6 kỳ liền; bỏ qua ngày không có.',f:function(j){return RC.lo6[j]||[];}},
+   {g:'lo',n:'Số có nhiều cầu ≥ 5 ngày nhất',how:'Như rongbachkim.com: đếm xem số nào có nhiều cầu dài ≥ 5 ngày cùng báo nhất, rồi đánh bạch thủ số đó.',rule:'1 số: số được nhiều cầu vị trí ≥ 5 kỳ liền cùng báo nhất.',f:function(j){return RC.most[j]||[];}},
+   {g:'lo',n:'Bạch thủ lô rơi',how:'Đánh lại số về nhiều nháy nhất hôm trước (“lô rơi”).',rule:'1 số: số nhiều nháy nhất kỳ trước.',f:function(j){return topBy(LOC[j-1],1);}},
+   {g:'lo',n:'Song thủ lô rơi từ đề',how:'Lấy đề hôm trước và số lộn của nó, đánh lô hôm nay.',rule:'2 số: đề kỳ trước và số lộn.',f:function(j){return uniq([DE[j-1],rev(DE[j-1])]);}},
+   {g:'lo',n:'Bạch thủ lô gan',how:'Đánh số lâu chưa về nhất vì tin “gan sắp nổ”.',rule:'1 số: con lô đang gan lâu nhất.',f:function(j){var best=0,bg=-1;for(var v=0;v<100;v++){var g=0;for(var k=j-1;k>=0&&!LOC[k][v];k--)g++;if(g>bg){bg=g;best=v;}}return [best];}},
+   {g:'lo',n:'Bạch thủ lô bóng đề',how:'Lấy bóng dương của đề hôm trước (đề 27 → lô 72 hoặc 72 bóng thành 27…). Ở đây đổi cả 2 chữ số sang bóng.',rule:'1 số: đổi cả 2 chữ số của đề kỳ trước sang bóng dương.',f:function(j){return [bongD(Math.floor(DE[j-1]/10))*10+bongD(DE[j-1]%10)];}},
+   {g:'lo',n:'Cầu Pascal (lô)',how:'Như cầu Pascal đề nhưng đánh lô.',rule:'1 số: kết quả Pascal của ĐB + G1 kỳ trước.',f:function(j){return [pascal(DB[j-1]+G1[j-1])];}},
+   {g:'lo',n:'Lô theo thứ',how:'Đánh số lô về nhiều nhất vào cùng thứ trong tuần.',rule:'1 số: lô nhiều nháy nhất trong 52 kỳ cùng thứ gần nhất.',f:function(j){return topBy(sameDay(j,function(k,c){for(var v=0;v<100;v++)c[v]+=LOC[k][v];}),1);}},
+   {g:'lo',n:'Bạch thủ lô kép',how:'Chọn 1 số kép đang “nóng”.',rule:'1 số: kép về nhiều nhất 30 kỳ.',f:function(j){var c=loWin(j,30),b=0,bc=-1;for(var v=0;v<100;v+=11)if(c[v]>bc){bc=c[v];b=v;}return [b];}},
+   {g:'lo',n:'Dàn lô kép 10 số',how:'Đánh cả 10 số kép bằng.',rule:'10 số kép bằng, ngày nào cũng đánh.',f:function(){return [0,11,22,33,44,55,66,77,88,99];}},
+   {g:'lo',n:'Dàn lô 2 nháy hôm trước',how:'Số về 2 nháy trở lên hôm trước được coi là “đang lên”.',rule:'Các số về ≥ 2 nháy kỳ trước (bỏ qua ngày không có).',f:function(j){var r=[];for(var v=0;v<100;v++)if(LOC[j-1][v]>=2)r.push(v);return r;}},
+   {g:'lo',n:'Dàn lô đầu câm',how:'Đầu nào hôm trước không có số về thì hôm nay đánh cả 10 số của đầu đó.',rule:'10 số của đầu câm đầu tiên kỳ trước (bỏ qua ngày không có đầu câm).',f:function(j){for(var h=0;h<10;h++){var any=false;for(var y=0;y<10;y++)if(LOC[j-1][h*10+y])any=true;if(!any){var r=[];for(y=0;y<10;y++)r.push(h*10+y);return r;}}return [];}},
+   {g:'lo',n:'Dàn lô giải 7 (4 số)',how:'Đánh lô 4 số giải 7 hôm trước.',rule:'4 số giải 7 kỳ trước.',f:function(j){return uniq(G7[j-1]);}},
+   {g:'lo',n:'Dàn lô ăn thông',how:'Số về 2 ngày liền được coi là “ăn thông”, đánh tiếp ngày thứ 3.',rule:'Các số về cả 2 kỳ trước (bỏ qua ngày không có).',f:function(j){var r=[];for(var v=0;v<100;v++)if(LOC[j-1][v]&&LOC[j-2][v])r.push(v);return r;}},
+   {g:'lo',n:'Dàn lô 10 số nóng',how:'Đánh 10 số về nhiều nhất gần đây.',rule:'10 số nhiều nháy nhất 30 kỳ.',f:function(j){return topBy(loWin(j,30),10);}},
+   {g:'lo',n:'Dàn lô 10 số lạnh',how:'Ngược lại: đánh 10 số về ít nhất vì cho rằng sắp đến lượt.',rule:'10 số ít nháy nhất 30 kỳ.',f:function(j){return topBy(loWin(j,30),10,true);}}
+  ];
+  var res=[];
+  C.forEach(function(m){var n=0,K=0,h=0,any=0,nh=0;for(var j=j0;j<N;j++){var s=m.f(j);if(!s.length)continue;n++;K+=s.length;
+      if(m.g==='de'){if(s.indexOf(DE[j])>=0)h++;}else{var g=0;s.forEach(function(v){nh+=LOC[j][v];if(LOC[j][v])g++;});if(g)any++;h+=g;}}
+    if(!n)return;var k=K/n,r;
+    if(m.g==='de'){var pe=k/100;r={hit:h/n,exp:pe,roi:(R*h-K)/K,p:1-ncdf((h-n*pe)/Math.sqrt(n*pe*(1-pe)))};}
+    else{var pn=h/K;r={hit:any/n,exp:1-Math.pow(1-p0,k),per:pn,roi:(LW*nh-LC*K)/(LC*K),p:1-ncdf((pn-p0)/Math.sqrt(p0*(1-p0)/K))};}
+    r.n=n;r.k=k;res.push([m,r]);});
+  /* xiên, càng, đầu đuôi */
+  var XC=[];
+  [{n:'Đánh đầu đề bệt',how:'Đánh “đầu” (chữ số hàng chục của đề), chọn đúng đầu của đề hôm trước.',rule:'Đầu = đầu đề kỳ trước.',g:function(v){return Math.floor(v/10);},s:function(j){return Math.floor(DE[j-1]/10);}},
+   {n:'Đánh đuôi đề lộn',how:'Đánh “đuôi” (chữ số hàng đơn vị của đề), lấy đầu hôm trước làm đuôi.',rule:'Đuôi = đầu đề kỳ trước.',g:function(v){return v%10;},s:function(j){return Math.floor(DE[j-1]/10);}}].forEach(function(m){
+    var n=0,h=0;for(var j=j0;j<N;j++){n++;if(m.g(DE[j])===m.s(j))h++;}XC.push([m,{n:n,k:1,hit:h/n,exp:0.1,roi:(PD*h-n)/n,p:1-ncdf((h-n*0.1)/Math.sqrt(n*0.09)),unit:'chữ số'}]);});
+  if(LM&&LM.X){var PX={x2:numIn('pw-x2',10),x3:numIn('pw-x3',40),d3:numIn('pw-d3',400),d4:numIn('pw-d4',4000)},NM={x2:'Xiên 2',x3:'Xiên 3',d3:'3 càng',d4:'4 càng'},
+    HOW={x2:'Ghép 2 số lô thành 1 bộ, phải về đủ cả 2 mới thắng. Các trang ghép theo lô nóng, lô rơi, lô gan, cặp hay về cùng nhau…',x3:'Ghép 3 số lô thành 1 bộ, phải về đủ cả 3.',d3:'Đánh 3 số cuối giải đặc biệt. Các trang soi theo chu kỳ, bạc nhớ, giải nhất, ghép càng với đề…',d4:'Đánh 4 số cuối giải đặc biệt.'};
+    ['x2','x3','d3','d4'].forEach(function(k){var s=LM.X[k],b=s.best,n=b.te[1],h=b.te[0];if(!n)return;
+      XC.push([{n:NM[k],how:HOW[k],rule:'App thử '+s.N+' cách phổ biến, lấy cách tốt nhất ở giai đoạn dò: '+b.d+'.'},{n:n,k:k[0]==='x'?(k==='x2'?2:3):(k==='d3'?3:4),hit:h/n,exp:s.p0,roi:(PX[k]*h-n)/n,p:1-ncdf((h-n*s.p0)/Math.sqrt(n*s.p0*(1-s.p0))),unit:k[0]==='x'?'số trong bộ':'chữ số'}]);});}
+  var NONUM=[
+    ['Chốt số VIP, soi cầu có trả phí','Trang hoặc nhóm bán “số chốt” qua tin nhắn, Zalo, Telegram, hứa “trúng 90%”.','Không có quy tắc công khai để chấm. “Trúng 90%” thường là dàn nhiều số (xem “Dàn lô 10 số nóng”: trúng ít nhất 1 con 95% số ngày mà vẫn lỗ), hoặc chỉ khoe những hôm trúng. Không ai bán số nếu số đó thật sự thắng được nhà cái.'],
+    ['Sổ mơ, giải mộng, con giáp, phong thủy','Đổi giấc mơ, ngày âm lịch, con giáp, biển số… thành số để đánh.','Mọi cách đổi cố định đều giống đánh 1 số bất kỳ: xem dòng “Số cố định” trong phần Đề.'],
+    ['Cầu vị trí, cầu chạy dài, “cầu đẹp hôm nay”','Ghép 2 chữ số ở 2 vị trí bất kỳ trong bảng kết quả; cầu nào “chạy” được nhiều ngày liền thì khoe là cầu đẹp.','Đã chấm ở màn Đề (520 cách) và màn Lô (11.388 cách ghép vị trí): 0 cách qua kiểm chứng. Cầu “chạy dài” là do chọn ra từ hàng nghìn cách sau khi đã biết kết quả.'],
+    ['Thống kê tần suất, lô gan, lô câm','Bảng số về nhiều, số lâu chưa về, đầu câm, đuôi câm.','Có ở màn Lô và màn Đề, kèm kỳ vọng ngẫu nhiên. Màn Chứng minh mục “Quay thử”: các bảng này ở máy quay ngẫu nhiên trông y như thật.'],
+    ['Nuôi khung, gấp thếp','Theo 1 số trong 3–5 ngày, thua thì tăng tiền để “gỡ”.','Chấm ở cuối màn này: không đổi được xác suất, chỉ dồn lỗ vào những lần thua lớn.']];
+  var allNeg=true,total=0,pass=0,thr=0.05/(res.length+XC.length);
+  function card(m,r,unit){total++;if(r.roi>=0)allNeg=false;var sig=r.p<thr;if(sig)pass++;
+    var bx=el('div',{'class':'res'},[el('span',{text:'Số kỳ chấm'}),el('b',{text:num(r.n)}),el('span',{text:'Mỗi kỳ đánh'}),el('b',{text:(Math.round(r.k*10)/10+'').replace('.',',')+' '+(unit||'số')}),
+      el('span',{text:m.g==='lo'?'Có ít nhất 1 con về':'Trúng thật'}),el('b',{text:pctX(r.hit)}),el('span',{text:'Chọn bừa cùng số con'}),el('b',{text:pctX(r.exp)}),
+      el('span',{text:'Lãi/lỗ mỗi 100 đ'}),el('b',{'class':r.roi<0?'neg':'',text:(r.roi>=0?'+':'')+fmt(r.roi*100,1)+' đ'}),
+      el('span',{'class':'vd',text:sig?'Trúng nhiều hơn chọn bừa rõ rệt, cần theo dõi thêm':(r.roi<0?'Ngang may rủi, lỗ tiền':'Ngang may rủi; có lời nhờ vài lần trúng, về lâu dài sẽ lỗ')})]);
+    if(m.g==='lo'&&r.per!=null){bx.insertBefore(el('b',{text:pctX(r.per)}),bx.children[8]);bx.insertBefore(el('span',{text:'Mỗi số về (bừa '+pct(p0,1)+')'}),bx.children[8]);}
+    return el('div',{'class':'cat'},[el('div',null,[el('h3',{text:m.n}),el('p',{'class':'how',text:m.how}),el('p',{'class':'rule',text:'Quy tắc app dùng để chấm: '+m.rule})]),bx]);}
+  out.textContent='';var f=segVal('cat-f')||'all';
+  var G=[['de','Đề',res.filter(function(x){return x[0].g==='de';})],['lo','Lô',res.filter(function(x){return x[0].g==='lo';})],['xc','Xiên, càng, đầu đuôi',XC]];
+  G.forEach(function(g){var box=el('div',{'data-g':g[0]},[el('h3',{'class':'catg',text:g[1]+' ('+g[2].length+' cách)'})]);g[2].forEach(function(x){box.appendChild(card(x[0],x[1],x[1].unit));});if(f!=='all'&&f!==g[0])box.hidden=true;out.appendChild(box);});
+  var nb=el('div',{'data-g':'no'},[el('h3',{'class':'catg',text:'Không chấm được bằng số'})]);NONUM.forEach(function(x){nb.appendChild(el('div',{'class':'cat nonum'},[el('div',null,[el('h3',{text:x[0]}),el('p',{'class':'how',text:x[1]}),el('p',{'class':'how',style:'font-weight:600',text:x[2]})])]));});
+  if(f!=='all'&&f!=='no')nb.hidden=true;out.appendChild(nb);
+  var bn=$('cat-ban');bn.textContent='';bn.className='banner no';
+  bn.appendChild(el('h2',{text:total+' cách đã chấm trên '+num(N-j0)+' kỳ thật: '+(pass?pass+' cách trúng nhiều hơn chọn bừa rõ rệt':'không cách nào trúng nhiều hơn chọn bừa')+(allNeg?', và cách nào cũng lỗ tiền.':'.')}));
+  bn.appendChild(el('p',{text:'Ngưỡng “rõ rệt” đã tính cho việc thử nhiều cách cùng lúc (p < '+pct(thr,3)+'). Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức.'}));
+  var gl=$('cat-gl');if(gl&&!gl.childNodes.length)GLOSS.forEach(function(x){gl.appendChild(el('div',null,[el('b',{text:x[0]+': '}),document.createTextNode(x[1])]));});
+}
+segInit('cat-f',function(){var f=segVal('cat-f');document.querySelectorAll('#cat-out [data-g]').forEach(function(b){b.hidden=!(f==='all'||f===b.dataset.g);});});
+$('go-web').addEventListener('click',function(){var b=document.querySelector('.tab[data-tab="web"]');if(b){b.click();scrollTo(0,0);}});
+
 // ================= start
 recompute();
 try{var lt=localStorage.getItem('kc-tab3');if(lt){var tb=document.querySelector('.tab[data-tab="'+lt+'"]');if(tb)tb.click();}}catch(e){}
@@ -1778,7 +2403,7 @@ claude.use('db').then(function(d){
     clearTimeout(tm);var nx={};
     RAW.draws={};snap.docs.forEach(function(doc){var x=doc.data();if(x)RAW.draws[doc.id]=x;if(x&&/^\d{4}-\d{2}-\d{2}$/.test(doc.id)&&/^\d{5}$/.test(String(x.value)))nx[doc.id]={v:String(x.value),fix:!!x.fix,p:/^\d{107}$/.test(String(x.prizes||''))?String(x.prizes):null};});
     added=nx;$('d-sync').textContent='Lưu trong trình duyệt · '+snap.size+' kỳ bổ sung/sửa'||'Đã đồng bộ · '+snap.size+' kỳ bổ sung/sửa';$('d-sync').style.cssText='background:var(--teal-bg);color:var(--teal-ink);border:1px solid var(--teal-line)';
-    recompute();
+    recompute();autoFetch();
   },function(e){clearTimeout(tm);$('d-sync').textContent='Lỗi kho dữ liệu ('+(e&&e.code||'?')+')';});
   db.collection('picks').onSnapshot(function(snap){var nx={};RAW.picks={};snap.docs.forEach(function(doc){var x=doc.data();if(x)RAW.picks[doc.id]=x;if(x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))&&(x.type==='de'||x.type==='lo')&&Array.isArray(x.nums))nx[doc.id]={date:String(x.date),type:x.type,nums:x.nums.map(Number).filter(function(v){return v>=0&&v<100;})};});picks=nx;renderPicks();});
 });
