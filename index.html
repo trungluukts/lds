@@ -374,6 +374,12 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
 #g-web .kh b.big{font-family:var(--num);font-size:22px}
 @media (max-width:560px){#g-web .kh{grid-template-columns:1fr}}
 @media (max-width:640px){
+#xg-out table{min-width:0!important}
+#xg-out thead{display:none}
+#xg-out table,#xg-out tbody,#xg-out tr,#xg-out td{display:block;width:auto}
+#xg-out tr{border-top:1px solid var(--line);padding:10px 2px}
+#xg-out td{border:0!important;padding:2px 0!important;text-align:left!important}
+#xg-out td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400;font-size:13px}
 #dbt-out table{min-width:0!important}
 #dbt-out thead{display:none}
 #dbt-out table,#dbt-out tbody,#dbt-out tr,#dbt-out td{display:block;width:auto}
@@ -788,6 +794,18 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div id="kd-list"></div>
     <div class="wbox" id="kd-sum" style="background:var(--zebra,rgba(0,0,0,.03))"></div>
     <p class="fc-law" style="margin:0"><b>Chỉ dùng cho nghiên cứu.</b> Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức. Trúng hay trượt vài kỳ không chứng minh được gì; chỉ so trên nhiều kỳ với mức may rủi mới có ý nghĩa.</p>
+  </section>
+  <section class="card" id="g-xg">
+    <h2>Ghép xiên 2 từ số xiên 2 và xiên 3: kiểm chứng</h2>
+    <p class="sub" style="margin:0">Lấy các số lô trong dự báo xiên 2 và xiên 3 của app, ghép mọi cặp 2 số (5 số ra 10 cặp). App chấm lại từng ngày đã qua, chỉ dùng dữ liệu trước ngày đó, và tính lãi lỗ mô phỏng. Đây là mô phỏng kiểm chứng, về lâu dài tiền kỳ vọng luôn âm. Nghiêm cấm áp dụng cho cờ bạc.</p>
+    <div id="xg-now"></div>
+    <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
+      <label class="f" style="max-width:170px">Khoảng thời gian<select id="xg-m"></select></label>
+      <label class="f" style="max-width:150px">Tiền mỗi cặp (nghìn đ)<input type="text" id="xg-tien" inputmode="decimal" value="100"></label>
+      <button type="button" class="btn gold" id="xg-run">Tính</button>
+    </div>
+    <p class="note" style="margin:0">Xiên 2 trả 1 ăn <span id="xg-px">10</span> (sửa ở màn Trang mạng, ô tỷ lệ trả thưởng). Trên điện thoại, 30 ngày mất khoảng 1–2 phút.</p>
+    <div id="xg-out"></div>
   </section>
   <section class="card" id="g-xien">
     <h2>Lô xiên và đề 3 càng, 4 càng</h2>
@@ -1830,7 +1848,7 @@ function renderSug(){
     tp.appendChild(el('div',{'class':'tn'+(votes[x].length>=3?' hot':''),title:votes[x].join(', ')},[el('b',{text:two(x)}),el('small',{text:votes[x].length+' cầu'})]));});
   renderCalc();renderXien();renderProof();
   if(WIN.M!==M||WIN.LM!==LM){WIN.cache={};WIN.wf={};WIN.M=M;WIN.LM=LM;}if(LM)renderWin();
-  if(LM){kdRender();try{renderWeb();}catch(e){console.error(e);}try{renderSites();}catch(e){console.error(e);}try{renderDbt();}catch(e){console.error(e);}try{renderCatalog();}catch(e){console.error(e);}}
+  if(LM){kdRender();try{xgNow();}catch(e){console.error(e);}try{renderWeb();}catch(e){console.error(e);}try{renderSites();}catch(e){console.error(e);}try{renderDbt();}catch(e){console.error(e);}try{renderCatalog();}catch(e){console.error(e);}}
 }
 
 
@@ -2043,6 +2061,42 @@ function kdForecast(d){ /* dự báo cho ngày d, chỉ dùng các kỳ trước
 function kdToday(){return new Date(Date.now()+7*3600e3).toISOString().slice(0,10);}
 function kdLabel(d){var t=kdToday();return d===t?'Hôm nay':d===addDays(t,-1)?'Hôm qua':d===addDays(t,1)?'Ngày mai':'Ngày';}
 function kdBall(x,hit,cnt){var b=el('span',{'class':'kb'+(hit?' hit':''),text:two(x)});if(hit&&cnt>1)b.appendChild(el('sup',{text:'×'+cnt}));return b;}
+
+var XG={job:0};
+function xgPairs(a){var u=[];a.forEach(function(v){if(u.indexOf(v)<0)u.push(v);});var p=[];for(var i=0;i<u.length;i++)for(var k=i+1;k<u.length;k++)p.push([u[i],u[k]]);return {u:u,p:p};}
+function xgInit(){var s=$('xg-m');if(!s||s.options.length||!M.L)return;s.appendChild(el('option',{value:'30',text:'30 ngày gần nhất'}));
+  var last=M.L[M.L.length-1].d,y=+last.slice(0,4),m=+last.slice(5,7);for(var k=0;k<12;k++){var mm=('0'+m).slice(-2);s.appendChild(el('option',{value:y+'-'+mm,text:'Tháng '+mm+'/'+y}));m--;if(!m){m=12;y--;}}
+  $('xg-run').addEventListener('click',xgRun);}
+function xgNow(){var o=$('xg-now');if(!o)return;xgInit();$('xg-px').textContent=fmt(numIn('pw-x2',10),0);
+  var a=[].map.call(document.querySelectorAll('#fc-x2 .ball, #fc-x3 .ball'),function(b){return +b.textContent;}),P=xgPairs(a);o.textContent='';if(!P.p.length)return;
+  var p0=LM&&LM.X?LM.X.x2.p0:0.055;
+  o.appendChild(el('div',{'class':'kdn',text:'Kỳ tới, '+P.u.length+' số ('+P.u.map(two).join(' ')+') ghép được '+P.p.length+' cặp; mỗi cặp có khả năng về đủ ≈ '+pctX(p0)+'. Chờ kết quả, không phải gợi ý.'}));
+  o.appendChild(el('div',{'class':'kdl',style:'display:flex;flex-wrap:wrap;gap:6px'},P.p.map(function(q){return el('span',{'class':'tag wait',style:'font-family:var(--num);font-size:15px',text:two(q[0])+'-'+two(q[1])});})));}
+function xgRun(){xgInit();var o=$('xg-out'),v=$('xg-m').value,L=M.L,days;
+  if(v==='30')days=L.slice(-30);else days=L.filter(function(x){return x.d.slice(0,7)===v;});
+  days=days.filter(function(x){return x.dg;});if(!days.length){o.textContent='Không có kỳ nào đủ 27 giải trong khoảng này.';return;}
+  var key=L.length+'|'+L[L.length-1].d+'|'+M.LL.length+'|'+(LM?1:0);if(key!==KD.key){KD.key=key;KD.cache={};}
+  var job=++XG.job,res=[],k=0,st=numIn('xg-tien',100),PX=numIn('pw-x2',10);
+  function step(){if(job!==XG.job)return;if(k>=days.length){xgShow(res,st,PX);return;}
+    o.textContent='Đang tính '+(k+1)+'/'+days.length+'…';var x=days[k],f=KD.cache[x.d];
+    if(!f){f=KD.cache[x.d]=kdForecast(x.d);}
+    if(f&&f.X){var P=xgPairs(f.X.x2.concat(f.X.x3)),s=kdLoSet(x.dg),h=P.p.filter(function(q){return s[q[0]]&&s[q[1]];});res.push({d:x.d,u:P.u,n:P.p.length,h:h,s:s});}
+    k++;setTimeout(step,20);}
+  step();}
+function xgShow(res,st,PX){var o=$('xg-out');o.textContent='';if(!res.length){o.textContent='Chưa đủ dữ liệu.';return;}
+  var p0=LM&&LM.X?LM.X.x2.p0:0.055,cum=0,N=0,H=0,dh=0,rows=[];
+  res.forEach(function(r){var pl=st*(PX*r.h.length-r.n);cum+=pl;N+=r.n;H+=r.h.length;if(r.h.length)dh++;rows.push([r,pl,cum]);});
+  var l7=res.slice(-7),pl7=l7.reduce(function(a,r){return a+st*(PX*r.h.length-r.n);},0);
+  var b=el('div',{'class':'banner '+(cum<0?'no':'ok')},[el('h2',{text:res.length+' kỳ: '+H+'/'+N+' cặp trúng ('+pctX(H/N)+', may rủi '+pctX(p0)+'); '+dh+' kỳ có cặp trúng.'}),
+    el('p',{text:'Tiền đặt '+fmt(st*N,0)+'k, lãi/lỗ cả khoảng '+(cum>=0?'+':'')+fmt(cum,0)+'k; 7 kỳ cuối '+(pl7>=0?'+':'')+fmt(pl7,0)+'k. Kỳ vọng dài hạn mỗi cặp: '+fmt(st*(PX*p0-1),1)+'k (âm). Các cặp dùng chung số nên trúng hay dồn vào vài ngày: 1 ngày 4 số về là trúng 6 cặp. 30 kỳ quá ít để kết luận; xem nhiều tháng sẽ thấy về lại mức may rủi.'})]);
+  o.appendChild(b);
+  var tb=el('div',{'class':'tbl'}),T=el('table',null,[el('thead',null,[el('tr',null,['Ngày','Số ghép','Cặp trúng','Lãi/lỗ','Cộng dồn'].map(function(h){return el('th',{text:h});}))])]),bd=el('tbody');
+  rows.reverse().forEach(function(a){var r=a[0];bd.appendChild(el('tr',null,[el('td',{'data-l':'Ngày',text:vnDate(r.d)}),
+    el('td',{'data-l':'Số ghép',text:r.u.map(two).join(' ')+' ('+r.n+' cặp)'}),
+    el('td',{'data-l':'Cặp trúng',text:r.h.length?r.h.map(function(q){return two(q[0])+'-'+two(q[1]);}).join(', '):'0'}),
+    el('td',{'class':'r '+(a[1]<0?'neg':''),'data-l':'Lãi/lỗ',text:(a[1]>=0?'+':'')+fmt(a[1],0)+'k'}),
+    el('td',{'class':'r '+(a[2]<0?'neg':''),'data-l':'Cộng dồn',text:(a[2]>=0?'+':'')+fmt(a[2],0)+'k'})]));});
+  T.appendChild(bd);tb.appendChild(T);o.appendChild(tb);}
 function kdRender(){
   var box=$('kd-list');if(!box||!M.L)return;
   var L=M.L,key=L.length+'|'+L[L.length-1].d+'|'+M.LL.length+'|'+(LM?1:0);
