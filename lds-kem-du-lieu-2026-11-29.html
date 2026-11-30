@@ -1535,6 +1535,10 @@ function fetchNew(quiet){
     if(!r){if(!quiet||errs.some(function(x){return /Cho phép truy cập|chưa kết nối|đăng nhập lại/.test(x);}))setMsg(m,'Chưa lấy được kết quả mới. '+errs.join(' · ')+'. Bạn vẫn nhập tay được ở trên.',false);return;}
     var news=[],seen={};r.rows.forEach(function(c){var x=rowTo107(c);if(x&&x[0]>last&&!seen[x[0]]){seen[x[0]]=1;news.push(x);}});
     news.sort(function(a,b){return a[0]<b[0]?-1:1;});
+    /* sửa kỳ gần đây nếu nguồn đã được đối chiếu lại và khác bản đang lưu (chỉ 3 ngày cuối) */
+    var lim=addDays(last,-3),fx=[],fs={};r.rows.forEach(function(c){var x=rowTo107(c);if(!x||x[0]>last||x[0]<=lim||fs[x[0]])return;fs[x[0]]=1;var o=M.LL.filter(function(y){return y.d===x[0];})[0];if(o&&o.dg&&o.dg!==x[1])fx.push(x);});
+    if(fx.length){var ch0=Promise.resolve(true);fx.forEach(function(nw){ch0=ch0.then(function(){return saveDraw(nw[0],nw[1].slice(0,5),nw[1],true,m);});});
+      return ch0.then(function(){setMsg(m,'Đã sửa lại theo nguồn đối chiếu: '+fx.map(function(x){return vnDate(x[0])+' ('+x[1].slice(0,5)+')';}).join(', ')+'.',true);});}
     if(!news.length){if(!quiet)setMsg(m,'Chưa có kỳ nào mới hơn '+vnDate(last)+' ('+srcLabel(r.k)+'). Kết quả tối nay thường được tự thêm vào khoảng 19h30–22h; bộ dữ liệu mở trên GitHub có vào trưa hôm sau.',true);return;}
     var chain=Promise.resolve(true);news.forEach(function(nw){chain=chain.then(function(){return saveDraw(nw[0],nw[1].slice(0,5),nw[1],false,m);});});
     return chain.then(function(){setMsg(m,'Đã tự thêm '+news.length+' kỳ mới từ '+srcLabel(r.k)+': '+news.map(function(x){return vnDate(x[0])+' ('+x[1].slice(0,5)+')';}).join(', ')+'. Nên đối chiếu với xosothudo.com.vn.',true);});
