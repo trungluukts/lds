@@ -804,7 +804,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
       <label class="f" style="max-width:150px">Tiền mỗi cặp (nghìn đ)<input type="text" id="xg-tien" inputmode="decimal" value="100"></label>
       <button type="button" class="btn gold" id="xg-run">Tính</button>
     </div>
-    <p class="note" style="margin:0">Xiên 2 trả 1 ăn <span id="xg-px">17</span> (sửa ở màn Trang mạng, ô tỷ lệ trả thưởng). Trên điện thoại, 30 ngày mất khoảng 1–2 phút.</p>
+    <p class="note" style="margin:0">Xiên 2 trả 1 ăn <span id="xg-px">17</span> (sửa ở màn Trang mạng, ô tỷ lệ trả thưởng). Khoảng dài hiện bảng theo tháng.</p>
     <div id="xg-out"></div>
   </section>
   <section class="card" id="g-xien">
@@ -1340,6 +1340,7 @@ var XI = (function () {
       if (t >= WARM) {
         var pr = preds(t);
         [2, 3].forEach(function (k) { out[k].forEach(function (o) { var s = pr[o.id].slice(0, k);
+          (o.hist || (o.hist = []))[t] = s;
           if (t === n) { o.next = s; return; }
           if (s.length < k) return;
           var hit = s.every(function (x) { return P[t * 100 + x] > 0; }) ? 1 : 0, A = t < nTrain ? o.tr : o.te; A[0] += hit; A[1]++; }); });
@@ -2064,7 +2065,7 @@ function kdBall(x,hit,cnt){var b=el('span',{'class':'kb'+(hit?' hit':''),text:tw
 
 var XG={job:0};
 function xgPairs(a){var u=[];a.forEach(function(v){if(u.indexOf(v)<0)u.push(v);});var p=[];for(var i=0;i<u.length;i++)for(var k=i+1;k<u.length;k++)p.push([u[i],u[k]]);return {u:u,p:p};}
-function xgInit(){var s=$('xg-m');if(!s||s.options.length||!M.L)return;s.appendChild(el('option',{value:'30',text:'30 ngày gần nhất'}));
+function xgInit(){var s=$('xg-m');if(!s||s.options.length||!M.L)return;s.appendChild(el('option',{value:'30',text:'30 ngày gần nhất'}));[['y1','1 năm'],['y2','2 năm'],['y3','3 năm'],['y5','5 năm']].forEach(function(q){s.appendChild(el('option',{value:q[0],text:q[1]}));});
   var last=M.L[M.L.length-1].d,y=+last.slice(0,4),m=+last.slice(5,7);for(var k=0;k<12;k++){var mm=('0'+m).slice(-2);s.appendChild(el('option',{value:y+'-'+mm,text:'Tháng '+mm+'/'+y}));m--;if(!m){m=12;y--;}}
   $('xg-run').addEventListener('click',xgRun);}
 function xgNow(){var o=$('xg-now');if(!o)return;xgInit();$('xg-px').textContent=fmt(numIn('pw-x2',17),0);
@@ -2072,24 +2073,34 @@ function xgNow(){var o=$('xg-now');if(!o)return;xgInit();$('xg-px').textContent=
   var p0=LM&&LM.X?LM.X.x2.p0:0.055;
   o.appendChild(el('div',{'class':'kdn',text:'Kỳ tới, '+P.u.length+' số ('+P.u.map(two).join(' ')+') ghép được '+P.p.length+' cặp; mỗi cặp có khả năng về đủ ≈ '+pctX(p0)+'. Chờ kết quả, không phải gợi ý.'}));
   o.appendChild(el('div',{'class':'kdl',style:'display:flex;flex-wrap:wrap;gap:6px'},P.p.map(function(q){return el('span',{'class':'tag wait',style:'font-family:var(--num);font-size:15px',text:two(q[0])+'-'+two(q[1])});})));}
-function xgRun(){xgInit();var o=$('xg-out'),v=$('xg-m').value,L=M.L,days;
-  if(v==='30')days=L.slice(-30);else days=L.filter(function(x){return x.d.slice(0,7)===v;});
-  days=days.filter(function(x){return x.dg;});if(!days.length){o.textContent='Không có kỳ nào đủ 27 giải trong khoảng này.';return;}
-  var key=L.length+'|'+L[L.length-1].d+'|'+M.LL.length+'|'+(LM?1:0);if(key!==KD.key){KD.key=key;KD.cache={};}
-  var job=++XG.job,res=[],k=0,st=numIn('xg-tien',100),PX=numIn('pw-x2',17);
-  function step(){if(job!==XG.job)return;if(k>=days.length){xgShow(res,st,PX);return;}
-    o.textContent='Đang tính '+(k+1)+'/'+days.length+'…';var x=days[k],f=KD.cache[x.d];
-    if(!f){f=KD.cache[x.d]=kdForecast(x.d);}
-    if(f&&f.X){var P=xgPairs(f.X.x2.concat(f.X.x3)),s=kdLoSet(x.dg),h=P.p.filter(function(q){return s[q[0]]&&s[q[1]];});res.push({d:x.d,u:P.u,n:P.p.length,h:h,s:s});}
-    k++;setTimeout(step,20);}
-  step();}
-function xgShow(res,st,PX){var o=$('xg-out');o.textContent='';if(!res.length){o.textContent='Chưa đủ dữ liệu.';return;}
+function xgHist(){var LL=M.LL,key=LL.length+'|'+LL[LL.length-1].d;if(XG.key===key&&XG.H)return XG.H;
+  var nT=0;while(nT<LL.length&&LL[nT].d<CUT)nT++;var XX=XI.scan(LL.map(function(x){return x.dg;}),nT,LO);
+  XG.key=key;XG.H={b2:XX.x2.best,b3:XX.x3.best,nT:nT};return XG.H;}
+function xgRun(){xgInit();var o=$('xg-out'),v=$('xg-m').value,LL=M.LL,last=LL[LL.length-1].d,lo;
+  o.textContent='Đang tính…';
+  setTimeout(function(){var H=xgHist(),st=numIn('xg-tien',100),PX=numIn('pw-x2',17),res=[];
+    if(v==='30')lo=LL.length-30;else if(/^y/.test(v)){var cut=addDays(last,-365*(+v.slice(1)));lo=0;while(lo<LL.length&&LL[lo].d<=cut)lo++;}else lo=0;
+    for(var t=Math.max(lo,1);t<LL.length;t++){var x=LL[t];if(!/^y|^30$/.test(v)&&x.d.slice(0,7)!==v)continue;
+      var a=(H.b2.hist&&H.b2.hist[t])||[],c=(H.b3.hist&&H.b3.hist[t])||[];if(a.length<2&&c.length<3)continue;
+      var P=xgPairs(a.concat(c)),s=kdLoSet(x.dg),h=P.p.filter(function(q){return s[q[0]]&&s[q[1]];});res.push({d:x.d,u:P.u,n:P.p.length,h:h,ins:t<H.nT});}
+    xgShow(res,st,PX,H);},30);}
+function xgShow(res,st,PX,H){var o=$('xg-out');o.textContent='';if(!res.length){o.textContent='Chưa đủ dữ liệu.';return;}
   var p0=LM&&LM.X?LM.X.x2.p0:0.055,cum=0,N=0,H=0,dh=0,rows=[];
   res.forEach(function(r){var pl=st*(PX*r.h.length-r.n);cum+=pl;N+=r.n;H+=r.h.length;if(r.h.length)dh++;rows.push([r,pl,cum]);});
   var l7=res.slice(-7),pl7=l7.reduce(function(a,r){return a+st*(PX*r.h.length-r.n);},0);
   var b=el('div',{'class':'banner '+(cum<0?'no':'ok')},[el('h2',{text:res.length+' kỳ: '+H+'/'+N+' cặp trúng ('+pctX(H/N)+', may rủi '+pctX(p0)+'); '+dh+' kỳ có cặp trúng.'}),
-    el('p',{text:'Tiền đặt '+fmt(st*N,0)+'k, lãi/lỗ cả khoảng '+(cum>=0?'+':'')+fmt(cum,0)+'k; 7 kỳ cuối '+(pl7>=0?'+':'')+fmt(pl7,0)+'k. Kỳ vọng dài hạn mỗi cặp: '+fmt(st*(PX*p0-1),1)+'k (âm). Các cặp dùng chung số nên trúng hay dồn vào vài ngày: 1 ngày 4 số về là trúng 6 cặp. 30 kỳ quá ít để kết luận; xem nhiều tháng sẽ thấy về lại mức may rủi.'})]);
+    el('p',{text:'Tiền đặt '+fmt(st*N,0)+'k, lãi/lỗ cả khoảng '+(cum>=0?'+':'')+fmt(cum,0)+'k; 7 kỳ cuối '+(pl7>=0?'+':'')+fmt(pl7,0)+'k. Kỳ vọng dài hạn mỗi cặp: '+fmt(st*(PX*p0-1),1)+'k (âm). Các cặp dùng chung số nên trúng hay dồn vào vài ngày: 1 ngày 4 số về là trúng 6 cặp. '+(res.length<100?'Khoảng ngắn quá ít để kết luận; chọn 3 hoặc 5 năm sẽ thấy về lại mức may rủi.':'')})]);
   o.appendChild(b);
+  var ins=res.filter(function(r){return r.ins;});if(ins.length){var oos=res.filter(function(r){return !r.ins;});
+    function sm(a){var n=0,h=0;a.forEach(function(r){n+=r.n;h+=r.h.length;});return {n:n,h:h,pl:st*(PX*h-n)};}
+    var A=sm(ins),B=sm(oos);
+    o.appendChild(el('p',{'class':'note',text:'Trước 29/08/2023 là giai đoạn dò: app chọn cách xiên tốt nhất bằng chính các kỳ đó nên kết quả được lợi. Giai đoạn dò '+ins.length+' kỳ: '+pctX(A.h/Math.max(A.n,1))+' cặp trúng, '+(A.pl>=0?'+':'')+fmt(A.pl,0)+'k. Kiểm chứng thật (từ 29/08/2023) '+oos.length+' kỳ: '+pctX(B.h/Math.max(B.n,1))+' cặp trúng (may rủi '+pctX(p0)+'), '+(B.pl>=0?'+':'')+fmt(B.pl,0)+'k.'}));}
+  if(res.length>62){var mo={},ord=[],cm=0;rows.forEach(function(a){var r=a[0],k=r.d.slice(0,7);if(!mo[k]){mo[k]={k:k,n:0,c:0,h:0,pl:0};ord.push(k);}var q=mo[k];q.n++;q.c+=r.n;q.h+=r.h.length;q.pl+=a[1];});
+    var tbm=el('div',{'class':'tbl'}),TM=el('table',null,[el('thead',null,[el('tr',null,['Tháng','Số kỳ','Cặp trúng','Lãi/lỗ','Cộng dồn'].map(function(h){return el('th',{text:h});}))])]),bm=el('tbody'),acc=[];
+    ord.forEach(function(k){cm+=mo[k].pl;acc.push([mo[k],cm]);});
+    acc.reverse().forEach(function(z){var q=z[0];bm.appendChild(el('tr',null,[el('td',{'data-l':'Tháng',text:q.k.slice(5)+'/'+q.k.slice(0,4)}),el('td',{'data-l':'Số kỳ',text:num(q.n)}),el('td',{'data-l':'Cặp trúng',text:q.h+'/'+q.c+' ('+pctX(q.h/q.c)+')'}),
+      el('td',{'class':'r '+(q.pl<0?'neg':''),'data-l':'Lãi/lỗ',text:(q.pl>=0?'+':'')+fmt(q.pl,0)+'k'}),el('td',{'class':'r '+(z[1]<0?'neg':''),'data-l':'Cộng dồn',text:(z[1]>=0?'+':'')+fmt(z[1],0)+'k'})]));});
+    TM.appendChild(bm);tbm.appendChild(TM);o.appendChild(tbm);return;}
   var tb=el('div',{'class':'tbl'}),T=el('table',null,[el('thead',null,[el('tr',null,['Ngày','Số ghép','Cặp trúng','Lãi/lỗ','Cộng dồn'].map(function(h){return el('th',{text:h});}))])]),bd=el('tbody');
   rows.reverse().forEach(function(a){var r=a[0];bd.appendChild(el('tr',null,[el('td',{'data-l':'Ngày',text:vnDate(r.d)}),
     el('td',{'data-l':'Số ghép',text:r.u.map(two).join(' ')+' ('+r.n+' cặp)'}),
