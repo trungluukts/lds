@@ -412,6 +412,25 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
 .site p{margin:4px 0;font-size:14px;line-height:1.5}
 .site .ck{background:var(--zebra,rgba(0,0,0,.03));border-radius:10px;padding:8px 10px;font-size:14px}
 .site .ck b{color:var(--navy)}
+#g-dbt .seg{display:flex;flex-wrap:wrap;gap:8px}
+#g-dbt .seg .btn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+#g-dbt .kdrow{display:grid;grid-template-columns:minmax(120px,150px) 1fr;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line)}
+#g-dbt .kdd b{display:block;font-size:16px;color:var(--navy)}
+#g-dbt .kdd span{font-size:13px;color:var(--muted)}
+#g-dbt .kdd .db5{font-family:var(--num);font-size:20px;font-weight:700;color:var(--red-t,#B3102A);letter-spacing:1px}
+#g-dbt .kdl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0}
+#g-dbt .kdl .k{min-width:30px;font-weight:700;font-size:14px}
+#g-dbt .kb{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:50%;font-family:var(--num);font-weight:700;font-size:17px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+#g-dbt .kb.hit{background:#1F9D55;border-color:#1F9D55;color:#fff}
+#g-dbt .kb sup{font-size:10px;margin-left:1px}
+#g-dbt .tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+#g-dbt .tag.ok{background:#DDF5E6;color:#14653A}
+#g-dbt .tag.no{background:var(--stop-bg,#FFF0F2);color:var(--red-t,#B3102A)}
+#g-dbt .tag.wait{background:rgba(127,127,127,.15);color:var(--muted)}
+#g-dbt .kdn{font-size:13px;color:var(--muted)}
+@media (max-width:560px){#g-dbt .kdrow{grid-template-columns:1fr}}
+#g-dbt .dbx summary{cursor:pointer;font-weight:600;color:var(--navy)}
+#g-dbt .site-k{font-size:13px;font-weight:600;min-width:0;flex:1 1 100%}
 </style>
 </head>
 <body>
@@ -695,7 +714,8 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
   <section class="banner no" id="cat-ban"><h2>Đang chấm các phương pháp…</h2></section>
   <section class="card" id="g-dbt" style="border-left:6px solid var(--gold)">
     <h2>Kiểm tra dự báo các trang</h2>
-    <p class="sub" style="margin:0">Mỗi chiều, trước giờ quay 18:15, app chép lại số mà các trang đăng (cầu bạch thủ, soi cầu đề, lô gan…). Khi có kết quả, app chấm trúng hay trượt và cộng dồn cho từng trang, so với chọn bừa cùng số con. Đây là kiểm tra, không phải gợi ý. Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức.</p>
+    <details class="dbx"><summary>Cách kiểm tra (bấm để xem)</summary><p class="sub" style="margin:6px 0 0">Mỗi tối sau giờ quay, app chép lại số mà các trang đăng (cầu bạch thủ, soi cầu đề, lô gan…). Khi có kết quả, app chấm trúng hay trượt và cộng dồn cho từng trang, so với chọn bừa cùng số con. Đây là kiểm tra, không phải gợi ý.</p></details>
+    <p class="note" style="margin:0">Số xanh là số đã về. Đây là kiểm tra, không phải gợi ý. Nghiêm cấm áp dụng cho cờ bạc.</p>
     <div id="dbt-out"><p class="sub">Đang tải số các trang đã báo…</p></div>
   </section>
   <section class="card" id="g-site">
@@ -2298,33 +2318,24 @@ function dbtLoad(){if(DBT||DBT_ING)return;DBT_ING=true;
       DBT=dbtParse(v.map(function(r){return r.join(',');}).join('\n'));renderDbt();},function(){DBT=[];renderDbt();});});}
 var DBT_NAME={lo:'Lô',de:'Đề'};
 function renderDbt(){var o=$('dbt-out');if(!o)return;if(!DBT){dbtLoad();return;}
-  o.textContent='';if(!DBT.length){o.appendChild(el('p',{'class':'sub',text:'Chưa đọc được số các trang đã báo (mở bản trên trang web hoặc chờ lần chép đầu tiên).'}));return;}
-  var R=numIn('pf-r',70),LC=numIn('pf-lc',23),LW=numIn('pf-lw',80),p0=LM?LM.S.p0:0.239,byD={};
+  o.textContent='';if(!DBT.length){o.appendChild(el('p',{'class':'sub',text:'Chưa có số các trang đã báo.'}));return;}
+  var R=numIn('pf-r',70),LC=numIn('pf-lc',23),LW=numIn('pf-lw',80),byD={},agg={},days={};
   M.LL.forEach(function(x){if(x.dg)byD[x.d]=x;});
-  var agg={},today=[],dates={};
-  DBT.forEach(function(r){var x=byD[r.d],key=r.s+'|'+r.k;if(!agg[key])agg[key]={s:r.s,k:r.k,u:r.u,days:0,n:0,h:0,last:null};var a=agg[key];if(r.u)a.u=r.u;
-    if(!x){today.push(r);return;}
-    var L=loList(x.dg),de=+x.dg.substr(3,2),c={};L.forEach(function(v){c[v]=(c[v]||0)+1;});
-    a.days++;a.n+=r.n.length;var hit=0;r.n.forEach(function(v){if(r.k==='de'){if(v===de)hit++;}else hit+=c[v]||0;});a.h+=hit;
-    dates[r.d]=1;a.last={d:r.d,n:r.n,hit:r.n.filter(function(v){return r.k==='de'?v===de:!!c[v];})};});
-  if(today.length){var tb=el('div',{'class':'tbl'});var tt=el('table',null,[el('thead',null,[el('tr',null,['Trang','Loại','Số trang đó báo','Trang đó trúng thật (so với bừa)'].map(function(h){return el('th',{text:h});}))])]),tbd=el('tbody');
-    today.forEach(function(r){var a=agg[r.s+'|'+r.k],rate=a&&a.n?(r.k==='de'?a.h/a.n:a.h/a.n):null;
-      tbd.appendChild(el('tr',null,[el('td',{'data-l':'Trang',text:r.s}),el('td',{'data-l':'Loại',text:DBT_NAME[r.k]||r.k}),el('td',{'data-l':'Số báo',style:'font-family:var(--num);font-size:16px',text:r.n.map(two).join(' ')}),
-        el('td',{'data-l':'Đã trúng',text:a&&a.days?(r.k==='de'?pctX(a.h/a.n)+' (bừa 1%)':fmt(a.h/a.n*100,0)+' nháy/100 số (bừa 27)')+' · '+a.days+' ngày':'chưa đủ dữ liệu'})]));});
-    tt.appendChild(tbd);tb.appendChild(tt);
-    o.appendChild(el('h3',{text:'Kỳ chưa quay: '+vnDate(today[0].d)+' (chờ kết quả, không phải gợi ý)'}));o.appendChild(tb);}
-  var keys=Object.keys(agg).filter(function(k){return agg[k].days;});
-  o.appendChild(el('h3',{text:'Kết quả cộng dồn từ ngày bắt đầu chép ('+Object.keys(dates).length+' kỳ)'}));
-  if(!keys.length){o.appendChild(el('p',{'class':'sub',text:'Chưa có kỳ nào đã quay để chấm.'}));return;}
-  var tb2=el('div',{'class':'tbl'}),t2=el('table',null,[el('thead',null,[el('tr',null,['Trang · loại','Số ngày','Số con đã báo','Trúng','Lãi/lỗ mỗi 100 đ','Kỳ gần nhất'].map(function(h){return el('th',{text:h});}))])]),b2=el('tbody');
-  keys.sort().forEach(function(k){var a=agg[k],roi=a.k==='de'?(R*a.h-a.n)/a.n:(LW*a.h-LC*a.n)/(LC*a.n);
-    var exp=a.k==='de'?'bừa 1%':'bừa ≈ '+'27'+' nháy/100 số';
-    b2.appendChild(el('tr',null,[el('td',{'data-l':'Trang',text:a.s+' · '+(DBT_NAME[a.k]||a.k)}),el('td',{'class':'r','data-l':'Số ngày',text:num(a.days)}),el('td',{'class':'r','data-l':'Số con',text:num(a.n)}),
-      el('td',{'class':'r','data-l':'Trúng',text:num(a.h)+(a.k==='de'?' số ('+pctX(a.h/a.n)+', '+exp+')':' nháy ('+fmt(a.h/a.n*100,0)+'/100 số, '+exp+')')}),
-      el('td',{'class':'r '+(roi<0?'neg':''),'data-l':'Lãi/lỗ',text:(roi>=0?'+':'')+fmt(roi*100,1)+' đ'}),
-      el('td',{'data-l':'Kỳ gần nhất',text:vnDate(a.last.d)+': '+a.last.n.map(two).join(' ')+' → '+(a.last.hit.length?'trúng '+a.last.hit.map(two).join(' '):'trượt')})]));});
-  t2.appendChild(b2);tb2.appendChild(t2);o.appendChild(tb2);
-  o.appendChild(el('p',{'class':'note',text:'Lô: mỗi số chọn bừa về trung bình khoảng '+'27'+' nháy trên 100 số (có ngày 2–3 nháy). Đề: mỗi số 1%. Vài chục ngày đầu con số dao động rất mạnh; cần vài trăm kỳ mới nói được trang nào hơn may rủi. Lô 23 ăn 80, đề 1 ăn 70 (sửa ở màn Chứng minh).'}));}
+  DBT.forEach(function(r){(days[r.d]=days[r.d]||[]).push(r);});
+  Object.keys(days).sort().reverse().forEach(function(d){var x=byD[d],rows=days[d],c={},de=-1;
+    if(x){loList(x.dg).forEach(function(v){c[v]=(c[v]||0)+1;});de=+x.dg.substr(3,2);}
+    var right=el('div');
+    rows.forEach(function(r){var hits=0;var balls=r.n.map(function(v){var h=x?(r.k==='de'?v===de:!!c[v]):false;if(h)hits++;return kdBall(v,h,r.k==='de'?1:c[v]);});
+      var key=r.s+'|'+r.k;if(x){if(!agg[key])agg[key]={s:r.s,k:r.k,days:0,n:0,h:0,dh:0};var a=agg[key];a.days++;a.n+=r.n.length;r.n.forEach(function(v){a.h+=r.k==='de'?(v===de?1:0):(c[v]||0);});if(hits)a.dh++;}
+      var tag=x?el('span',{'class':'tag '+(hits?'ok':'no'),text:hits?'Trúng '+hits+'/'+r.n.length:'Trượt'}):el('span',{'class':'tag wait',text:'Chờ kết quả'});
+      right.appendChild(el('div',{'class':'kdl'},[el('span',{'class':'site-k',text:r.s+' · '+(r.k==='de'?'Đề':'Lô')})].concat(balls).concat([tag])));});
+    o.appendChild(el('div',{'class':'kdrow'},[el('div',{'class':'kdd'},[el('b',{text:'Kỳ '+vnDate(d)}),x?el('span',{'class':'db5',text:x.dg.slice(0,5)}):el('span',{text:'Chưa quay'})]),right]));});
+  var keys=Object.keys(agg).sort();if(!keys.length)return;
+  var det=el('details',{'class':'dbx',style:'margin-top:10px'},[el('summary',{text:'Tổng kết từng trang so với chọn bừa (bấm để xem)'})]);
+  keys.forEach(function(k){var a=agg[k],roi=a.k==='de'?(R*a.h-a.n)/a.n:(LW*a.h-LC*a.n)/(LC*a.n);
+    det.appendChild(el('p',{'class':'sub',style:'margin:6px 0'},[el('b',{text:a.s+' · '+(a.k==='de'?'Đề':'Lô')+': '}),document.createTextNode(a.days+' kỳ, trúng '+a.dh+' kỳ; '+(a.k==='de'?pctX(a.h/a.n)+' số trúng (bừa 1%)':fmt(a.h/a.n*100,0)+' nháy/100 số (bừa 27)')+'; lãi/lỗ '+(roi>=0?'+':'')+fmt(roi*100,1)+' đ mỗi 100 đ.')]));});
+  det.appendChild(el('p',{'class':'note',text:'Vài chục kỳ đầu con số dao động mạnh; cần vài trăm kỳ mới so được với may rủi.'}));
+  o.appendChild(det);}
 function renderSites(){var o=$('site-out');if(!o||o.childNodes.length)return;
   SITES.forEach(function(s){o.appendChild(el('div',{'class':'site'},[
     el('h3',null,[el('a',{href:s[1],target:'_blank',rel:'noopener nofollow',text:s[0]})]),
