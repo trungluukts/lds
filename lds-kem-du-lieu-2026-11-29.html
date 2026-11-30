@@ -1498,19 +1498,22 @@ function rowTo107(c){ /* c: [ngày, 27 số] -> [yyyy-mm-dd, 107 chữ số] ho�
   var s='';for(var i=0;i<27;i++){var v=String(c[i+1]==null?'':c[i+1]).replace(/[^0-9]/g,'');if(!v||v.length>LO.PRIZES[i].len)return null;s+=v.padStart(LO.PRIZES[i].len,'0');}
   return s.length===107?[d,s]:null;
 }
-function srcGithub(){
+function srcLocal(){return fetch('moi.csv?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)return [];return r.text().then(function(x){return x.trim().split(/\r?\n/).slice(1).map(function(l){return l.split(',');}).filter(function(c){return c.length===28;});});},function(){return [];});}
+function srcGithub(){return Promise.all([srcGithub0(),srcLocal()]).then(function(a){return a[1].concat(a[0]);});}
+function srcGithub0(){
   return fetch(SRC_CSV,{cache:'no-store'}).then(function(r){if(!r.ok)throw {code:'http_'+r.status};return r.text();}).then(function(txt){
     return txt.trim().split(/\r?\n/).slice(1).map(function(l){return l.split(',');}).filter(function(c){return c.length===28;});});
 }
 function srcSheet(){
   return claude.use('mcp').then(function(mcp){
     if(!mcp)throw {code:'no_mcp'};
-    return mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:SHEET_RANGE},{cache:false});
-  }).then(function(res){
+    var bo=mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'Bo_sung!A1:AB40'},{cache:false}).then(function(r){var p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}var v=p&&(p.values||(p.content&&p.content.values));return Array.isArray(v)?v.slice(1):[];},function(){return [];});
+    return mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:SHEET_RANGE},{cache:false}).then(function(res){return bo.then(function(b){res.__bo=b;return res;});});
+  }).then(function(res){var BO=res.__bo||[];
     var p=res&&res.payload;if(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}
     var v=p&&(p.values||(p.content&&p.content.values));if(!Array.isArray(v))throw {code:'sheet_empty'};
     if(v.length&&/^#/.test(String(v[0][0])))throw {code:'sheet_ref'};
-    return v.slice(1);
+    return BO.concat(v.slice(1));
   });
 }
 function srcLabel(k){return k==='gh'?'bộ dữ liệu mở (GitHub)':'Google Sheet tự cập nhật';}
@@ -1532,7 +1535,7 @@ function fetchNew(quiet){
     if(!r){if(!quiet||errs.some(function(x){return /Cho phép truy cập|chưa kết nối|đăng nhập lại/.test(x);}))setMsg(m,'Chưa lấy được kết quả mới. '+errs.join(' · ')+'. Bạn vẫn nhập tay được ở trên.',false);return;}
     var news=[],seen={};r.rows.forEach(function(c){var x=rowTo107(c);if(x&&x[0]>last&&!seen[x[0]]){seen[x[0]]=1;news.push(x);}});
     news.sort(function(a,b){return a[0]<b[0]?-1:1;});
-    if(!news.length){if(!quiet)setMsg(m,'Chưa có kỳ nào mới hơn '+vnDate(last)+' ('+srcLabel(r.k)+'). Nguồn thường cập nhật sau 19h–21h.',true);return;}
+    if(!news.length){if(!quiet)setMsg(m,'Chưa có kỳ nào mới hơn '+vnDate(last)+' ('+srcLabel(r.k)+'). Kết quả tối nay thường được tự thêm vào khoảng 19h30–22h; bộ dữ liệu mở trên GitHub có vào trưa hôm sau.',true);return;}
     var chain=Promise.resolve(true);news.forEach(function(nw){chain=chain.then(function(){return saveDraw(nw[0],nw[1].slice(0,5),nw[1],false,m);});});
     return chain.then(function(){setMsg(m,'Đã tự thêm '+news.length+' kỳ mới từ '+srcLabel(r.k)+': '+news.map(function(x){return vnDate(x[0])+' ('+x[1].slice(0,5)+')';}).join(', ')+'. Nên đối chiếu với xosothudo.com.vn.',true);});
   }).then(function(){fetching=false;},function(){fetching=false;});
