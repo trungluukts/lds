@@ -448,6 +448,11 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
 .dn-grid button.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .dn-ban{padding:10px 12px;border-radius:10px;margin:6px 0;background:var(--soft,#f4f4f6)}
 .dn-ban b{font-family:var(--num)}
+.dn-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dn-lvbox{border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:340px;overflow:auto;font-family:var(--num);font-size:14px;line-height:1.6}
+.dn-lvbox .lvh{font-family:inherit;font-weight:700;color:var(--navy);margin-top:6px}
+.dn-lvbox .lvh.hit{color:#1F9D55}
+@media (max-width:640px){.dn-two{grid-template-columns:1fr}}
 #dc-out .burn td{background:#FDE2E2;color:#B3102A;font-weight:700}
 </style>
 </head>
@@ -770,12 +775,19 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <label style="display:block;margin-top:8px">Dàn hiện tại (sửa trực tiếp được) <textarea id="dn-cur" rows="3" style="width:100%;font-family:var(--num)"></textarea></label>
     <p class="note" id="dn-n"></p>
   </section>
-  <section class="card" id="g-dn2" data-fold="closed">
-    <h2>2. Mức số từ nhiều dàn</h2>
-    <p class="sub" style="margin:0 0 6px">Dán nhiều dàn, mỗi dàn một dòng. App đếm mỗi số có mặt trong bao nhiêu dàn (mức). Có thể lấy các số từ một mức trở lên làm dàn hiện tại.</p>
-    <textarea id="dn-many" rows="5" style="width:100%;font-family:var(--num)" placeholder="12 21 34 43 ...&#10;05 50 16 61 ..."></textarea>
-    <div class="row" style="gap:8px;margin:6px 0;flex-wrap:wrap"><button type="button" class="btn" id="dn-lv">Tạo mức số</button><label>Lấy từ mức <select id="dn-lvk"></select></label><button type="button" class="btn" id="dn-lvt">Đưa vào dàn hiện tại</button></div>
-    <div class="tbl" id="dn-lvo"></div>
+  <section class="card" id="g-dn2">
+    <h2>2. Tạo mức số từ nhiều dàn</h2>
+    <p class="sub" style="margin:0 0 6px">Dán nhiều dàn, mỗi dàn một dòng (dán thẳng từ chỗ khác được). Mức của một số là số dàn có số đó. Mức 1D đếm theo từng chữ số 0–9.</p>
+    <div class="dn-two">
+      <div><textarea id="dn-many" rows="12" style="width:100%;font-family:var(--num)" placeholder="12 21 34 43 ...&#10;05 50 16 61 ..."></textarea>
+        <div class="row" style="gap:8px;margin:6px 0;flex-wrap:wrap"><button type="button" class="btn" id="dn-lv">Tạo mức 2D</button><button type="button" class="btn" id="dn-lv1">Tạo mức 1D</button><button type="button" class="btn" id="dn-lvc">Copy</button><button type="button" class="btn" id="dn-lvx">Xoá</button></div></div>
+      <div id="dn-lvo" class="dn-lvbox"><p class="note">Kết quả theo mức hiện ở đây.</p></div>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:6px">
+      <label>Lấy từ mức <select id="dn-lvk"></select></label><button type="button" class="btn" id="dn-lvt">Đưa vào dàn hiện tại</button>
+      <label>Kết quả (2 số cuối) <input id="dn-kq" inputmode="numeric" maxlength="2" style="width:60px;font-family:var(--num)"></label><button type="button" class="btn" id="dn-kqb">Kiểm tra KQ</button>
+    </div>
+    <div id="dn-kqo" class="dn-ban" hidden></div>
   </section>
   <section class="card" id="g-dn5">
     <h2>3. Cắt dàn 9x–0x theo mức</h2>
@@ -788,7 +800,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     </div>
     <div class="row" style="gap:8px;flex-wrap:wrap">
       <button type="button" class="btn" data-cut="top">Chém trên</button><button type="button" class="btn" data-cut="bot">Chém dưới</button><button type="button" class="btn" data-cut="both">Chém 2 đầu</button><button type="button" class="btn" data-cut="mid">Chém giữa</button>
-      <button type="button" class="btn" id="dc-copy">Copy dàn cắt</button><button type="button" class="btn" id="dc-lv">Tạo bảng mức M0–M10</button>
+      <button type="button" class="btn" data-cut="rnd">9x0x ngẫu nhiên</button><button type="button" class="btn" id="dc-copy">Copy dàn cắt</button><button type="button" class="btn" id="dc-lv">Tạo bảng mức M0–M10</button>
     </div>
     <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Thông số cắt từng bậc 9x, 8x, 7x … (bấm để hiện)</summary>
       <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0" id="dc-sz"></div>
@@ -797,8 +809,18 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     </details>
     <div id="dc-res" style="margin-top:8px"></div>
   </section>
+  <section class="card" id="g-dn6">
+    <h2>4. Ghép dàn 3 càng, 4 càng</h2>
+    <p class="sub" style="margin:0 0 6px">Ghép dàn 2 số hiện tại (mục 1) với các chữ số hàng trăm, hàng nghìn để ra dàn 3 càng hoặc 4 càng, rồi chấm trên giải đặc biệt.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
+      <label>Hàng trăm <input id="d3-h" placeholder="vd 1 5 8" style="width:110px" inputmode="numeric"></label>
+      <label>Hàng nghìn (bỏ trống nếu 3 càng) <input id="d3-k" placeholder="vd 2" style="width:90px" inputmode="numeric"></label>
+      <button type="button" class="btn" id="d3-go">Ghép và chấm</button><button type="button" class="btn" id="d3-cp">Copy</button>
+    </div>
+    <div id="d3-out" style="margin-top:8px"></div>
+  </section>
   <section class="card" id="g-dn3">
-    <h2>4. Kiểm chứng dàn hiện tại</h2>
+    <h2>5. Kiểm chứng dàn hiện tại</h2>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
       <label>Chấm theo <select id="dn-k"><option value="de">Đề (2 số cuối giải ĐB)</option><option value="lo">Lô (27 giải)</option></select></label>
       <label>Khoảng <select id="dn-r"><option value="90">90 ngày</option><option value="365" selected>1 năm</option><option value="1095">3 năm</option><option value="0">Tất cả</option></select></label>
@@ -808,7 +830,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div id="dn-out" style="margin-top:8px"></div>
   </section>
   <section class="card" id="g-dn4">
-    <h2>5. Mô phỏng bảng gấp tiền (chão) cho đề</h2>
+    <h2>6. Mô phỏng bảng gấp tiền (chão) cho đề</h2>
     <p class="sub" style="margin:0 0 6px">Cách “nuôi dàn” gấp tiền: trượt thì tăng tiền để lần trúng sau gỡ hết số đã mất và còn lãi; trúng thì quay về mức đầu. App chạy cách này trên kết quả thật với dàn hiện tại, trả 1 ăn 70.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
       <label>Vốn (nghìn) <input id="dc-v" type="number" value="10000" style="width:100px"></label>
@@ -2335,16 +2357,16 @@ function dcCount(){var lines=$('dc-in').value.split(/\n+/).filter(function(s){re
   lines.forEach(function(s){if(one){var o=dnParse(s);for(var k in o)c[k]++;}else(s.match(/\d+/g)||[]).forEach(function(x){if(x.length<=2)c[+x]++;else if(x.length%2===0)for(var i=0;i<x.length;i+=2)c[+x.substr(i,2)]++;});});return {c:c,n:lines.length};}
 function dcOrder(c){var tie=$('dc-tie').value,key=function(x){return tie==='xuoi'?x:tie==='nguoc'?99-x:tie==='giua'?Math.abs(x-49.5):(x%10)*10+Math.floor(x/10);};
   return [].concat.apply([],[0].map(function(){var a=[];for(var x=0;x<100;x++)a.push(x);return a;})).sort(function(a,b){return c[b]-c[a]||key(a)-key(b);});} /* cao → thấp */
-function dcCut(mode){var o=$('dc-res');o.textContent='';var C=dcCount();if(!C.n){o.textContent='Chưa có dữ liệu: dán dữ liệu hoặc bấm "Lấy dữ liệu mục 2".';return;}
-  var ord=dcOrder(C.c),sz=dcSizes(),chain=[];
+function dcCut(mode){var o=$('dc-res');o.textContent='';var C=dcCount();if(!C.n&&mode!=='rnd'){o.textContent='Chưa có dữ liệu: dán dữ liệu hoặc bấm "Lấy dữ liệu mục 2".';return;}
+  var ord=dcOrder(C.c),sz=dcSizes(),chain=[];if(mode==='rnd'){ord=[];for(var q=0;q<100;q++)ord.push(q);for(q=99;q>0;q--){var j=Math.floor(Math.random()*(q+1)),tm=ord[q];ord[q]=ord[j];ord[j]=tm;}mode='bot';DC.rnd=1;}else DC.rnd=0;
   sz.forEach(function(N,i){var keep;
     if(mode==='bot')keep=ord.slice(0,N);else if(mode==='top')keep=ord.slice(100-N);
     else if(mode==='both'){var cut=100-N,a=Math.ceil(cut/2);keep=ord.slice(a,a+N);}
     else{var h=Math.ceil(N/2);keep=ord.slice(0,h).concat(ord.slice(100-(N-h)));}
     keep=keep.slice().sort(function(a,b){return a-b;});chain.push({lab:(sz.length-1-i)+'x',N:N,s:keep});});
   DC.chain=chain;DC.mode=mode;
-  var nm={top:'Chém trên',bot:'Chém dưới',both:'Chém 2 đầu',mid:'Chém giữa'}[mode];
-  o.appendChild(el('p',{'class':'note',text:nm+' từ '+C.n+' dàn dữ liệu. Bấm "Dùng" để đưa dàn vào mục 1 và kiểm chứng ở mục 4.'}));
+  var nm=DC.rnd?'Dàn 9x0x ngẫu nhiên (lồng nhau, mỗi lần bấm ra dàn khác)':{top:'Chém trên',bot:'Chém dưới',both:'Chém 2 đầu',mid:'Chém giữa'}[mode];
+  o.appendChild(el('p',{'class':'note',text:nm+(DC.rnd?'.':' từ '+C.n+' dàn dữ liệu.')+' Bấm "Dùng" để đưa dàn vào mục 1 và kiểm chứng ở mục 5.'}));
   var A=dnRange(365);
   chain.forEach(function(r){var set={};r.s.forEach(function(x){set[x]=1;});var h=A.filter(function(x){return set[+x.de.slice(-2)];}).length,exp=r.N/100;
     var bt=el('button',{type:'button','class':'btn',text:'Dùng'});bt.addEventListener('click',function(){DN.set=set;dnShow();$('g-dn1').scrollIntoView({behavior:'smooth'});});
@@ -2364,18 +2386,38 @@ function dnInit(){if(DN.init)return;DN.init=1;var g=$('dn-grid');
   for(var i=0;i<100;i++)(function(i){var b=el('button',{type:'button',text:two(i)});b.addEventListener('click',function(){if(DN.set[i])delete DN.set[i];else DN.set[i]=1;dnShow();});g.appendChild(b);})(i);
   document.querySelectorAll('[data-dn]').forEach(function(b){b.addEventListener('click',function(){dnAct(b.dataset.dn);});});
   $('dn-cur').addEventListener('change',function(){DN.set=dnParse(this.value);dnShow();});
-  $('dn-lv').addEventListener('click',dnLevels);$('dn-lvt').addEventListener('click',function(){if(!DN.lv)return;var k=+$('dn-lvk').value;DN.set={};for(var x=0;x<100;x++)if(DN.lv[x]>=k)DN.set[x]=1;dnShow();});
+  $('dn-lv').addEventListener('click',function(){dnLevels(false);});$('dn-lv1').addEventListener('click',function(){dnLevels(true);});$('dn-lvx').addEventListener('click',function(){$('dn-many').value='';$('dn-lvo').textContent='';DN.lv=DN.lv1=null;$('dn-kqo').hidden=true;});$('dn-lvc').addEventListener('click',function(){if(DN.lvtxt)dcCopyTxt(DN.lvtxt,$('dn-lvc'));});$('dn-kqb').addEventListener('click',dnKq);$('d3-go').addEventListener('click',d3Go);$('d3-cp').addEventListener('click',function(){if(DC.d3)dcCopyTxt(DC.d3.join(' '),$('d3-cp'));});try{var LL0=M.L[M.L.length-1];$('dn-kq').value=LL0.de.slice(-2);}catch(e){}$('dn-lvt').addEventListener('click',function(){if(!DN.lv)return;var k=+$('dn-lvk').value;DN.set={};for(var x=0;x<100;x++)if(DN.lv[x]>=k)DN.set[x]=1;dnShow();});
   $('dn-run').addEventListener('click',dnTest);$('dc-run').addEventListener('click',dnChao);
   dcSizes();$('dc-pre').addEventListener('change',dcSizes);document.querySelectorAll('[data-cut]').forEach(function(b){b.addEventListener('click',function(){dcCut(b.dataset.cut);});});
   $('dc-lv').addEventListener('click',dcLevels);$('dc-from').addEventListener('click',function(){$('dc-in').value=$('dn-many').value;});
   $('dc-copy').addEventListener('click',function(){if(!DC.chain){$('dc-res').textContent='Chưa cắt dàn: bấm một nút Chém trước.';return;}dcCopyTxt(DC.chain.map(function(r){return 'Dàn '+r.lab+' ('+r.N+' số): '+r.s.map(two).join(' ');}).join('\n'),$('dc-copy'));});
   dnShow();}
-function dnLevels(){var lines=$('dn-many').value.split(/\n+/).filter(function(s){return /\d/.test(s);}),c=new Array(100).fill(0);
-  lines.forEach(function(s){var o=dnParse(s);for(var k in o)c[k]++;});DN.lv=c;var mx=Math.max.apply(null,c),box=$('dn-lvo'),sel=$('dn-lvk');box.textContent='';sel.textContent='';
-  var T=el('table',null,[el('thead',null,[el('tr',null,[el('th',{text:'Mức'}),el('th',{'class':'r',text:'Số con'}),el('th',{text:'Các số'})])])]),tb=el('tbody');
-  for(var k=mx;k>=0;k--){var xs=[];for(var x=0;x<100;x++)if(c[x]===k)xs.push(two(x));if(!xs.length)continue;
-    tb.appendChild(el('tr',null,[el('td',{text:'M'+k}),el('td',{'class':'r',text:xs.length}),el('td',{style:'font-family:var(--num)',text:xs.join(' ')})]));sel.appendChild(el('option',{value:k,text:'M'+k+' trở lên'}));}
-  T.appendChild(tb);box.appendChild(T);box.appendChild(el('p',{'class':'note',text:lines.length+' dàn. Số ở mức cao chỉ là số được nhiều dàn chọn, không phải số dễ về hơn.'}));}
+function dnLevels(one){var lines=$('dn-many').value.split(/\n+/).filter(function(s){return /\d/.test(s);}),N=one?10:100,c=new Array(N).fill(0);
+  lines.forEach(function(s){var o={};if(one)(s.match(/\d/g)||[]).forEach(function(d){o[+d]=1;});else o=dnParse(s);for(var k in o)c[k]++;});
+  DN.lv=one?DN.lv:c;DN.lv1=one?c:DN.lv1;var mx=Math.max.apply(null,c),box=$('dn-lvo'),sel=$('dn-lvk');box.textContent='';if(!one)sel.textContent='';var txt=[];
+  box.appendChild(el('div',{'class':'note',style:'margin:0',text:lines.length+' dàn · '+(one?'mức 1D (chữ số 0–9)':'mức 2D (00–99)')}));
+  for(var k=mx;k>=0;k--){var xs=[];for(var x=0;x<N;x++)if(c[x]===k)xs.push(one?String(x):two(x));if(!xs.length)continue;
+    var h='Mức '+k+' ('+xs.length+' số)';txt.push(h+': '+xs.join(' '));box.appendChild(el('div',{'class':'lvh','data-k':k,text:h}));box.appendChild(el('div',{text:xs.join(' ')}));
+    if(!one)sel.appendChild(el('option',{value:k,text:'Mức '+k+' trở lên'}));}
+  DN.lvtxt=txt.join('\n');}
+function dnKq(){var o=$('dn-kqo'),v=($('dn-kq').value.match(/\d/g)||[]).join('');o.hidden=false;
+  if(v.length!==2){o.textContent='Nhập đúng 2 chữ số (hàng chục và hàng đơn vị).';return;}
+  if(!DN.lv&&!DN.lv1){o.textContent='Bấm "Tạo mức 2D" (hoặc 1D) trước.';return;}
+  var msg=[];document.querySelectorAll('#dn-lvo .lvh').forEach(function(x){x.classList.remove('hit');});
+  if(DN.lv){var c=DN.lv,k=c[+v],above=c.filter(function(z){return z>k;}).length,same=c.filter(function(z){return z===k;}).length;
+    msg.push(v+' ở mức '+k+'. Có '+above+' số mức cao hơn và '+same+' số cùng mức, tức nếu lấy từ mức '+k+' trở lên thì dàn có '+(above+same)+' số và có '+v+'.');
+    var hd=document.querySelector('#dn-lvo .lvh[data-k="'+k+'"]');if(hd){hd.classList.add('hit');hd.scrollIntoView({block:'nearest'});}}
+  if(DN.lv1){var c1=DN.lv1;msg.push('Mức 1D: chữ số '+v[0]+' ở mức '+c1[+v[0]]+', chữ số '+v[1]+' ở mức '+c1[+v[1]]+'.');}
+  o.textContent=msg.join(' ');}
+function d3Go(){var o=$('d3-out');o.textContent='';var S=dnList(DN.set);if(!S.length){o.textContent='Dàn 2 số đang trống: tạo dàn ở mục 1.';return;}
+  var H=(($('d3-h').value.match(/\d/g))||[]).map(Number).filter(function(v,i,a){return a.indexOf(v)===i;}),K=(($('d3-k').value.match(/\d/g))||[]).map(Number).filter(function(v,i,a){return a.indexOf(v)===i;});
+  if(!H.length){o.textContent='Nhập ít nhất 1 chữ số hàng trăm.';return;}
+  var w=K.length?4:3,out=[];(K.length?K:[null]).forEach(function(k){H.forEach(function(h){S.forEach(function(x){out.push((k===null?'':String(k))+h+two(x));});});});
+  DC.d3=out;var set={};out.forEach(function(s){set[s]=1;});
+  var A=dnRange(365).filter(function(x){return x.de.length>=w;}),hit=A.filter(function(x){return set[x.de.slice(-w)];}),N=Math.pow(10,w),exp=out.length/N,PR=w===3?numIn('pw-d3',400):numIn('pw-d4',4000);
+  o.appendChild(el('div',{'class':'dn-ban'},[el('div',null,[el('b',{text:out.length}),document.createTextNode(' số '+w+' càng ('+S.length+' số × '+H.length+' hàng trăm'+(K.length?' × '+K.length+' hàng nghìn':'')+'). Cơ hội mỗi kỳ '+pctX(exp)+'.')]),
+    el('div',null,[document.createTextNode('1 năm qua ('+A.length+' kỳ): về '),el('b',{text:hit.length}),document.createTextNode(' kỳ, may rủi khoảng '+fmt(A.length*exp,1)+' kỳ'+(hit.length?' ('+hit.map(function(x){return vnDate(x.d).slice(0,5)+': '+x.de.slice(-w);}).slice(-5).join(', ')+')':'')+'. Mỗi số 1 ăn '+PR+' thì trung bình lấy về '+pct(PR/N,0)+' tiền đặt.')])]));
+  o.appendChild(el('div',{style:'font-family:var(--num);font-size:13px;line-height:1.6;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px',text:out.join(' ')}));}
 function dnRange(R){var L=M.L.filter(function(x){return /^\d{2,}$/.test(x.de);}),last=L[L.length-1].d,from=R?addDays(last,-R):'0000';return L.filter(function(x){return x.d>from;});}
 function dnTest(){var o=$('dn-out');o.textContent='';var S=dnList(DN.set),n=S.length;if(!n){o.textContent='Dàn đang trống: tạo dàn ở mục 1.';return;}
   var k=$('dn-k').value,st=numIn('dn-s',10),A=dnRange(+$('dn-r').value);if(k==='lo')A=A.filter(function(x){return x.dg;});
