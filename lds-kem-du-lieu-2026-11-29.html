@@ -524,7 +524,17 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div class="kpi k2"><span>Qua kiểm chứng (đã hiệu chỉnh)</span><b id="k-pass"></b><small>Cần p &lt; 0,05 ÷ số biến thể</small></div>
     <div class="kpi k3"><span>“Đạt” p &lt; 5% nếu không hiệu chỉnh</span><b id="k-raw"></b><small id="k-raw2"></small></div>
   </div>
-<section class="card" id="g-dd">
+<section class="card" id="g-ch">
+    <h2>Thống kê chạm theo tháng: gãy mấy lần</h2>
+    <p class="sub" style="margin:0 0 10px">Chạm một chữ số là kỳ đó chữ số này có mặt ở 2 số cuối của 3 càng (đầu hoặc đít của đề). Không có mặt là <b>gãy</b>. Nếu ngẫu nhiên, mỗi kỳ gãy 81% (chạm 19%), tức tháng 30 kỳ gãy khoảng 24 lần.</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <label>Chạm <select id="ch-k"><option value="a">Cả 10 chữ số</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+      <label>Khoảng <select id="ch-r"><option value="12">12 tháng</option><option value="24">24 tháng</option><option value="60">5 năm</option><option value="0">Tất cả</option></select></label>
+    </div>
+    <div class="tbl" id="ch-tb"></div>
+    <p class="note" id="ch-sum"></p>
+  </section>
+  <section class="card" id="g-dd">
     <h2>Đường đi đầu, đít của số đề</h2>
     <p class="sub" style="margin:0 0 10px">Đầu là chữ số hàng chục, đít là chữ số cuối của giải đặc biệt. Nếu hoàn toàn ngẫu nhiên, đường đi dao động quanh mức trung bình (4,5 với đầu/đít, 49,5 với 2 số) và không có hướng nào lặp lại.</p>
     <div class="seg" id="dd-v" aria-label="Bật tắt từng đồ thị"><button type="button" data-v="dau" aria-pressed="true">Đầu</button><button type="button" data-v="dit" aria-pressed="true">Đít</button><button type="button" data-v="hai" aria-pressed="true">2 số cuối</button></div>
@@ -1467,7 +1477,7 @@ function recompute(){
   M={L:L,draws:draws,nTrain:nTrain,res:res,S:S,sh:null};
   var LL=L.filter(function(x){return x.dg;});M.LL=LL;
   loDirty=true;
-  renderData();renderScan();renderPicks();renderExtra();try{renderDd();}catch(e){console.error(e);}
+  renderData();renderScan();renderPicks();renderExtra();try{renderDd();}catch(e){console.error(e);}try{renderCh();}catch(e){console.error(e);}
   var cur=document.querySelector('.tab[aria-selected="true"]').dataset.tab;
   if(cur==='lo'||cur==='sug'||cur==='proof'||cur==='web')tick(runLo);else renderSug();
 }
@@ -2192,6 +2202,40 @@ function ddRules(){
 document.querySelectorAll('#dd-v button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;DD.on[v]=DD.on[v]?0:1;b.setAttribute('aria-pressed',DD.on[v]?'true':'false');renderDd();});});
 (function(){var s=$('dd-c');if(!s)return;s.appendChild(el('option',{value:'',text:'Không'}));DDN.forEach(function(n,i){s.appendChild(el('option',{value:i,text:n}));});s.value='8';})();
 ['dd-u','dd-r','dd-k','dd-c'].forEach(function(id){$(id).addEventListener('change',renderDd);});
+
+
+// ================= CHẠM THEO THÁNG (v5.2)
+function renderCh(){
+  if(!$('g-ch')||!M.L)return;var K=$('ch-k').value,w=2,R=+$('ch-r').value,pg=Math.pow(0.9,w);
+  var L=M.L.filter(function(x){return /^\d{2,}$/.test(x.de);}),mo={},ord=[];
+  L.forEach(function(x){var k=x.d.slice(0,7);if(!mo[k]){mo[k]=[];ord.push(k);}mo[k].push(x.de.slice(-w));});
+  if(R)ord=ord.slice(-R);
+  var digs=K==='a'?[0,1,2,3,4,5,6,7,8,9]:[+K],box=$('ch-tb');box.textContent='';
+  function stat(arr,d){var g=0,run=0,mx=0;arr.forEach(function(s){if(s.indexOf(String(d))<0){g++;run++;if(run>mx)mx=run;}else run=0;});return {g:g,mx:mx};}
+  var tot={},rows=[];digs.forEach(function(d){tot[d]={g:0,n:0,mx:0};});
+  ord.forEach(function(k){var arr=mo[k],r={k:k,n:arr.length,s:{}};digs.forEach(function(d){var s=stat(arr,d);r.s[d]=s;tot[d].g+=s.g;tot[d].n+=arr.length;if(s.mx>tot[d].mx)tot[d].mx=s.mx;});rows.push(r);});
+  /* chuỗi gãy dài nhất toàn khoảng (nối qua tháng) */
+  var all=[];ord.forEach(function(k){all=all.concat(mo[k]);});digs.forEach(function(d){tot[d].mx=stat(all,d).mx;var c=0;for(var i=all.length-1;i>=0&&all[i].indexOf(String(d))<0;i--)c++;tot[d].cur=c;});
+  var T;
+  if(K==='a'){
+    T=el('table',{style:'min-width:640px'},[el('thead',null,[el('tr',null,[el('th',{text:'Tháng'}),el('th',{'class':'r',text:'Số kỳ'})].concat(digs.map(function(d){return el('th',{'class':'r',text:'Chạm '+d});})))])]);
+    var tb=el('tbody');rows.slice().reverse().forEach(function(r){var e=r.n*pg,sd=Math.sqrt(r.n*pg*(1-pg));
+      tb.appendChild(el('tr',null,[el('td',{text:r.k.slice(5)+'/'+r.k.slice(0,4)}),el('td',{'class':'r',text:r.n})].concat(digs.map(function(d){var s=r.s[d],z=(s.g-e)/sd;
+        return el('td',{'class':'r',title:'gãy '+s.g+'/'+r.n+', gãy liền dài nhất '+s.mx,style:'font-family:var(--num);'+(z>1.96?'background:#FDE2E2;color:#B3102A;font-weight:700':z<-1.96?'background:#DDF3E4;color:#1F7A44;font-weight:700':''),text:s.g});}))));});
+    tb.appendChild(el('tr',{style:'font-weight:700'},[el('td',{text:'Cả khoảng'}),el('td',{'class':'r',text:num(tot[0].n)})].concat(digs.map(function(d){return el('td',{'class':'r',title:'gãy liền dài nhất '+tot[d].mx+' kỳ, đang gãy '+tot[d].cur+' kỳ',text:pct(tot[d].g/tot[d].n,0)});}))));
+    T.appendChild(tb);
+  } else {var d=+K;
+    T=el('table',null,[el('thead',null,[el('tr',null,['Tháng','Số kỳ','Chạm trúng','Gãy','Gãy liền dài nhất','May rủi (gãy)'].map(function(h,i){return el('th',{'class':i?'r':'',text:h});}))])]);
+    var tb2=el('tbody');rows.slice().reverse().forEach(function(r){var s=r.s[d],e=r.n*pg;
+      tb2.appendChild(el('tr',null,[el('td',{text:r.k.slice(5)+'/'+r.k.slice(0,4)}),el('td',{'class':'r',text:r.n}),el('td',{'class':'r',text:r.n-s.g}),el('td',{'class':'r',style:'font-weight:700',text:s.g}),el('td',{'class':'r',text:s.mx}),el('td',{'class':'r',text:'≈ '+fmt(e,1)})]));});
+    T.appendChild(tb2);}
+  box.appendChild(T);
+  var best=digs.slice().sort(function(a,b){return tot[a].g/tot[a].n-tot[b].g/tot[b].n;}),N=tot[digs[0]].n;
+  var txt='Gãy cả khoảng: '+digs.map(function(d){return d+': '+pct(tot[d].g/tot[d].n,1)+' (dài nhất '+tot[d].mx+', đang gãy '+tot[d].cur+')';}).join('; ')+'. May rủi: '+pct(pg,1)+' mỗi kỳ, lệch ±'+pct(1.96*Math.sqrt(pg*(1-pg)/Math.max(N,1)),1)+' với '+num(N)+' kỳ.';
+  if(K==='a')txt+=' Ô đỏ: tháng gãy nhiều hơn may rủi rõ rệt, ô xanh: ít hơn. Với '+rows.length*10+' ô, khoảng 5% số ô (≈ '+Math.round(rows.length*10*0.05)+' ô) có màu chỉ do may rủi; chữ số gãy nhiều tháng này không vì thế mà dễ chạm tháng sau.';
+  else txt+=' Gãy liền nhiều kỳ không làm kỳ sau dễ chạm hơn: mỗi kỳ vẫn gãy '+pct(pg,1)+'.';
+  $('ch-sum').textContent=txt;}
+['ch-k','ch-r'].forEach(function(id){$(id).addEventListener('change',renderCh);});
 
 // ================= KIỂM ĐOÁN
 var KD={key:'',cache:{},n:2,job:0};
