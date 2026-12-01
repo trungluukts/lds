@@ -777,8 +777,28 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div class="row" style="gap:8px;margin:6px 0;flex-wrap:wrap"><button type="button" class="btn" id="dn-lv">Tạo mức số</button><label>Lấy từ mức <select id="dn-lvk"></select></label><button type="button" class="btn" id="dn-lvt">Đưa vào dàn hiện tại</button></div>
     <div class="tbl" id="dn-lvo"></div>
   </section>
+  <section class="card" id="g-dn5">
+    <h2>3. Cắt dàn 9x–0x theo mức</h2>
+    <p class="sub" style="margin:0 0 6px">Dán dữ liệu (nhiều dàn, mỗi dàn một dòng). App xếp 00–99 theo mức (số dàn có mặt), rồi cắt thành chuỗi dàn lồng nhau 9x, 8x … 0x.</p>
+    <textarea id="dc-in" rows="5" style="width:100%;font-family:var(--num)" placeholder="Dán dữ liệu vào đây, mỗi dàn một dòng"></textarea>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin:6px 0">
+      <label>Dữ liệu <select id="dc-src"><option value="1">Mặc định: mỗi dòng tính 1 lần cho 1 số</option><option value="0">Đếm cả số lặp trong dòng</option></select></label>
+      <label>Dàn <select id="dc-pre"><option value="95,89,79,69,59,49,39,29,19,9">95/89/79/69…/9</option><option value="96,88,78,68,58,48,38,28,18,8">96/88/78/68…/8</option><option value="90,80,70,60,50,40,30,20,10">90/80/70…/10</option></select></label>
+      <button type="button" class="btn" id="dc-from">Lấy dữ liệu mục 2</button>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn" data-cut="top">Chém trên</button><button type="button" class="btn" data-cut="bot">Chém dưới</button><button type="button" class="btn" data-cut="both">Chém 2 đầu</button><button type="button" class="btn" data-cut="mid">Chém giữa</button>
+      <button type="button" class="btn" id="dc-copy">Copy dàn cắt</button><button type="button" class="btn" id="dc-lv">Tạo bảng mức M0–M10</button>
+    </div>
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Thông số cắt từng bậc 9x, 8x, 7x … (bấm để hiện)</summary>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0" id="dc-sz"></div>
+      <label>Khi nhiều số cùng mức thì lấy <select id="dc-tie"><option value="deu">Đều (xen kẽ đầu số)</option><option value="xuoi">Xuôi (00 → 99)</option><option value="nguoc">Ngược (99 → 00)</option><option value="giua">Giữa (từ 50 ra hai phía)</option></select></label>
+      <p class="note">Chém trên: bỏ các số mức cao, giữ số mức thấp. Chém dưới: bỏ số mức thấp, giữ số mức cao. Chém 2 đầu: bỏ đều ở cả hai đầu, giữ phần giữa. Chém giữa: bỏ phần giữa, giữ hai đầu.</p>
+    </details>
+    <div id="dc-res" style="margin-top:8px"></div>
+  </section>
   <section class="card" id="g-dn3">
-    <h2>3. Kiểm chứng dàn hiện tại</h2>
+    <h2>4. Kiểm chứng dàn hiện tại</h2>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
       <label>Chấm theo <select id="dn-k"><option value="de">Đề (2 số cuối giải ĐB)</option><option value="lo">Lô (27 giải)</option></select></label>
       <label>Khoảng <select id="dn-r"><option value="90">90 ngày</option><option value="365" selected>1 năm</option><option value="1095">3 năm</option><option value="0">Tất cả</option></select></label>
@@ -788,7 +808,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div id="dn-out" style="margin-top:8px"></div>
   </section>
   <section class="card" id="g-dn4">
-    <h2>4. Mô phỏng bảng gấp tiền (chão) cho đề</h2>
+    <h2>5. Mô phỏng bảng gấp tiền (chão) cho đề</h2>
     <p class="sub" style="margin:0 0 6px">Cách “nuôi dàn” gấp tiền: trượt thì tăng tiền để lần trúng sau gỡ hết số đã mất và còn lãi; trúng thì quay về mức đầu. App chạy cách này trên kết quả thật với dàn hiện tại, trả 1 ăn 70.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
       <label>Vốn (nghìn) <input id="dc-v" type="number" value="10000" style="width:100px"></label>
@@ -2307,12 +2327,48 @@ function dnAct(op){if(op==='clr'){DN.set={};dnShow();return;}
   else if(op==='del')for(k in S)delete DN.set[k];
   else{var N={};for(k in DN.set)if(S[k])N[k]=1;DN.set=N;}
   dnShow();}
+
+var DC={cut:null,chain:null};
+function dcSizes(){var b=$('dc-sz'),pre=$('dc-pre').value;if(b.dataset.pre!==pre){b.dataset.pre=pre;b.textContent='';pre.split(',').forEach(function(v,i){var n=pre.split(',').length;b.appendChild(el('label',null,[document.createTextNode((n-1-i)+'x '),el('input',{type:'number',min:1,max:99,value:v,style:'width:56px'})]));});}
+  return [].map.call(b.querySelectorAll('input'),function(x){return Math.max(1,Math.min(99,+x.value||1));});}
+function dcCount(){var lines=$('dc-in').value.split(/\n+/).filter(function(s){return /\d/.test(s);}),c=new Array(100).fill(0),one=$('dc-src').value==='1';
+  lines.forEach(function(s){if(one){var o=dnParse(s);for(var k in o)c[k]++;}else(s.match(/\d+/g)||[]).forEach(function(x){if(x.length<=2)c[+x]++;else if(x.length%2===0)for(var i=0;i<x.length;i+=2)c[+x.substr(i,2)]++;});});return {c:c,n:lines.length};}
+function dcOrder(c){var tie=$('dc-tie').value,key=function(x){return tie==='xuoi'?x:tie==='nguoc'?99-x:tie==='giua'?Math.abs(x-49.5):(x%10)*10+Math.floor(x/10);};
+  return [].concat.apply([],[0].map(function(){var a=[];for(var x=0;x<100;x++)a.push(x);return a;})).sort(function(a,b){return c[b]-c[a]||key(a)-key(b);});} /* cao → thấp */
+function dcCut(mode){var o=$('dc-res');o.textContent='';var C=dcCount();if(!C.n){o.textContent='Chưa có dữ liệu: dán dữ liệu hoặc bấm "Lấy dữ liệu mục 2".';return;}
+  var ord=dcOrder(C.c),sz=dcSizes(),chain=[];
+  sz.forEach(function(N,i){var keep;
+    if(mode==='bot')keep=ord.slice(0,N);else if(mode==='top')keep=ord.slice(100-N);
+    else if(mode==='both'){var cut=100-N,a=Math.ceil(cut/2);keep=ord.slice(a,a+N);}
+    else{var h=Math.ceil(N/2);keep=ord.slice(0,h).concat(ord.slice(100-(N-h)));}
+    keep=keep.slice().sort(function(a,b){return a-b;});chain.push({lab:(sz.length-1-i)+'x',N:N,s:keep});});
+  DC.chain=chain;DC.mode=mode;
+  var nm={top:'Chém trên',bot:'Chém dưới',both:'Chém 2 đầu',mid:'Chém giữa'}[mode];
+  o.appendChild(el('p',{'class':'note',text:nm+' từ '+C.n+' dàn dữ liệu. Bấm "Dùng" để đưa dàn vào mục 1 và kiểm chứng ở mục 4.'}));
+  var A=dnRange(365);
+  chain.forEach(function(r){var set={};r.s.forEach(function(x){set[x]=1;});var h=A.filter(function(x){return set[+x.de.slice(-2)];}).length,exp=r.N/100;
+    var bt=el('button',{type:'button','class':'btn',text:'Dùng'});bt.addEventListener('click',function(){DN.set=set;dnShow();$('g-dn1').scrollIntoView({behavior:'smooth'});});
+    o.appendChild(el('div',{style:'border-top:1px solid var(--line);padding:8px 0'},[el('div',{style:'display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px'},[el('b',{style:'font-size:17px;color:var(--navy)',text:'Dàn '+r.lab+' · '+r.N+' số'}),el('span',{'class':'note',style:'margin:0',text:'Đề về 1 năm: '+h+'/'+A.length+' ('+pct(h/A.length,1)+', may rủi '+pct(exp,0)+')'}),bt]),
+      el('div',{style:'font-family:var(--num);font-size:14px;line-height:1.6;margin-top:4px;word-spacing:2px',text:r.s.map(two).join(' ')})]));});
+  o.appendChild(el('p',{'class':'note',text:'Dàn cắt kiểu nào thì tỷ lệ đề về cũng quanh đúng số con chia 100. Mức chỉ là số dàn dữ liệu chọn số đó, không phải khả năng về.'}));}
+function dcLevels(){var o=$('dc-res');o.textContent='';var C=dcCount();if(!C.n){o.textContent='Chưa có dữ liệu.';return;}
+  var mx=Math.max(10,Math.max.apply(null,C.c)),T=el('table',null,[el('thead',null,[el('tr',null,[el('th',{text:'Mức'}),el('th',{'class':'r',text:'Số con'}),el('th',{text:'Các số'})])])]),tb=el('tbody'),txt=[];
+  for(var k=0;k<=Math.min(mx,10);k++){var xs=[];for(var x=0;x<100;x++)if((k<10?C.c[x]===k:C.c[x]>=10))xs.push(two(x));var lab='M'+k+(k===10?'+':'');txt.push(lab+' ('+xs.length+'): '+xs.join(' '));
+    tb.appendChild(el('tr',null,[el('td',{style:'font-weight:700',text:lab}),el('td',{'class':'r',text:xs.length}),el('td',{style:'font-family:var(--num);font-size:13px',text:xs.join(' ')})]));}
+  T.appendChild(tb);o.appendChild(el('div',{'class':'tbl'},[T]));DC.lvtxt=txt.join('\n');
+  var bt=el('button',{type:'button','class':'btn',text:'Copy bảng mức'});bt.addEventListener('click',function(){dcCopyTxt(DC.lvtxt,bt);});o.appendChild(bt);}
+function dcCopyTxt(s,btn){function ok(){var o=btn.textContent;btn.textContent='Đã copy';setTimeout(function(){btn.textContent=o;},1500);}
+  try{navigator.clipboard.writeText(s).then(ok,function(){fb();});}catch(e){fb();}
+  function fb(){var ta=el('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}}
 function dnInit(){if(DN.init)return;DN.init=1;var g=$('dn-grid');
   for(var i=0;i<100;i++)(function(i){var b=el('button',{type:'button',text:two(i)});b.addEventListener('click',function(){if(DN.set[i])delete DN.set[i];else DN.set[i]=1;dnShow();});g.appendChild(b);})(i);
   document.querySelectorAll('[data-dn]').forEach(function(b){b.addEventListener('click',function(){dnAct(b.dataset.dn);});});
   $('dn-cur').addEventListener('change',function(){DN.set=dnParse(this.value);dnShow();});
   $('dn-lv').addEventListener('click',dnLevels);$('dn-lvt').addEventListener('click',function(){if(!DN.lv)return;var k=+$('dn-lvk').value;DN.set={};for(var x=0;x<100;x++)if(DN.lv[x]>=k)DN.set[x]=1;dnShow();});
   $('dn-run').addEventListener('click',dnTest);$('dc-run').addEventListener('click',dnChao);
+  dcSizes();$('dc-pre').addEventListener('change',dcSizes);document.querySelectorAll('[data-cut]').forEach(function(b){b.addEventListener('click',function(){dcCut(b.dataset.cut);});});
+  $('dc-lv').addEventListener('click',dcLevels);$('dc-from').addEventListener('click',function(){$('dc-in').value=$('dn-many').value;});
+  $('dc-copy').addEventListener('click',function(){if(!DC.chain){$('dc-res').textContent='Chưa cắt dàn: bấm một nút Chém trước.';return;}dcCopyTxt(DC.chain.map(function(r){return 'Dàn '+r.lab+' ('+r.N+' số): '+r.s.map(two).join(' ');}).join('\n'),$('dc-copy'));});
   dnShow();}
 function dnLevels(){var lines=$('dn-many').value.split(/\n+/).filter(function(s){return /\d/.test(s);}),c=new Array(100).fill(0);
   lines.forEach(function(s){var o=dnParse(s);for(var k in o)c[k]++;});DN.lv=c;var mx=Math.max.apply(null,c),box=$('dn-lvo'),sel=$('dn-lvk');box.textContent='';sel.textContent='';
