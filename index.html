@@ -448,6 +448,15 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
 .dn-grid button.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .dn-ban{padding:10px 12px;border-radius:10px;margin:6px 0;background:var(--soft,#f4f4f6)}
 .dn-ban b{font-family:var(--num)}
+.dq-wrap{border:1px dashed var(--gold);border-radius:12px;padding:10px;margin:0 0 12px}
+.dq-h{font-weight:700;margin-bottom:6px}
+.dq-g{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}
+.dq-g>span{min-width:64px;font-weight:700;font-size:13px;color:var(--muted)}
+.dq-g button{font-family:var(--num);font-weight:700;font-size:14px;padding:5px 9px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dq-g button.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.dq-res{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft,#f4f4f6)}
+.dq-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.dq-nums{font-family:var(--num);font-size:15px;line-height:1.6;margin-top:6px;word-spacing:3px;user-select:all}
 .dn-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dn-lvbox{border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:340px;overflow:auto;font-family:var(--num);font-size:14px;line-height:1.6}
 .dn-lvbox .lvh{font-family:inherit;font-weight:700;color:var(--navy);margin-top:6px}
@@ -765,6 +774,10 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
   <p class="sub">Công cụ tạo dàn 2 số theo đầu, đuôi, tổng, hiệu, chạm; gộp nhiều dàn thành mức số; rồi đem dàn chấm trên toàn bộ lịch sử và mô phỏng cách gấp tiền. Mọi dàn có cơ hội đúng bằng số con chia 100, dàn nào cũng vậy. <b>Nghiêm cấm áp dụng cho cờ bạc.</b></p></div>
   <section class="card" id="g-dn1">
     <h2>1. Tạo dàn</h2>
+    <div class="dq-wrap"><div class="dq-h">Lấy nhanh dàn đặc biệt: bấm là ra dàn và tự copy</div><div id="dq-btn"></div>
+      <div id="dq-res" class="dq-res" hidden><div class="dq-top"><b id="dq-name"></b><span id="dq-n" class="note" style="margin:0"></span>
+        <button type="button" class="btn" id="dq-cp">Copy</button><button type="button" class="btn" data-dq="add">+ Thêm vào dàn</button><button type="button" class="btn" data-dq="and">x Giữ chung</button><button type="button" class="btn" data-dq="del">Bỏ khỏi dàn</button></div>
+        <div id="dq-nums" class="dq-nums"></div></div></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
       <label>Theo <select id="dn-t"><option value="dau">Đầu</option><option value="duoi">Đuôi</option><option value="tong">Tổng</option><option value="hieu">Hiệu</option><option value="cham">Chạm</option><option value="kep">Kép (không cần chữ số)</option></select></label>
       <label>Chữ số <input id="dn-d" placeholder="vd 1 3 5" style="width:110px" inputmode="numeric"></label>
@@ -773,6 +786,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <p class="note" style="margin:6px 0">Tổng = (đầu + đuôi) lấy chữ số cuối; Hiệu = đầu trừ đuôi, bỏ dấu; Chạm = có chữ số đó ở đầu hoặc đuôi. Bấm vào ô để thêm hoặc bỏ từng số.</p>
     <div id="dn-grid" class="dn-grid"></div>
     <label style="display:block;margin-top:8px">Dàn hiện tại (sửa trực tiếp được) <textarea id="dn-cur" rows="3" style="width:100%;font-family:var(--num)"></textarea></label>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" id="dn-cp">Copy dàn hiện tại</button><label>Ngăn cách <select id="dn-sep"><option value=" ">dấu cách</option><option value=",">dấu phẩy</option><option value="-">gạch ngang</option><option value="">viết liền</option></select></label></div>
     <p class="note" id="dn-n"></p>
   </section>
   <section class="card" id="g-dn2">
@@ -2382,7 +2396,31 @@ function dcLevels(){var o=$('dc-res');o.textContent='';var C=dcCount();if(!C.n){
 function dcCopyTxt(s,btn){function ok(){var o=btn.textContent;btn.textContent='Đã copy';setTimeout(function(){btn.textContent=o;},1500);}
   try{navigator.clipboard.writeText(s).then(ok,function(){fb();});}catch(e){fb();}
   function fb(){var ta=el('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}}
-function dnInit(){if(DN.init)return;DN.init=1;var g=$('dn-grid');
+
+var DQ={cur:null,name:''};
+function dqSets(){var G=[],bo=function(x){return (x+5)%10;},R=function(f){var a=[];for(var x=0;x<100;x++)if(f(Math.floor(x/10),x%10,x))a.push(x);return a;};
+  var D=[0,1,2,3,4,5,6,7,8,9];
+  G.push(['Đầu',D.map(function(d){return [String(d),'Đầu '+d,R(function(a){return a===d;})];})]);
+  G.push(['Đuôi',D.map(function(d){return [String(d),'Đuôi '+d,R(function(a,b){return b===d;})];})]);
+  G.push(['Tổng',D.map(function(d){return [String(d),'Tổng '+d,R(function(a,b){return (a+b)%10===d;})];})]);
+  G.push(['Hiệu',D.map(function(d){return [String(d),'Hiệu '+d,R(function(a,b){return Math.abs(a-b)===d;})];})]);
+  G.push(['Chạm',D.map(function(d){return [String(d),'Chạm '+d,R(function(a,b){return a===d||b===d;})];})]);
+  var B=[];for(var a=0;a<5;a++)for(var b=a;b<10;b++){if(b>=5&&b-5<a)continue;var s={};[[a,b],[b,a],[bo(a),b],[b,bo(a)],[a,bo(b)],[bo(b),a],[bo(a),bo(b)],[bo(b),bo(a)]].forEach(function(p){s[p[0]*10+p[1]]=1;});B.push([''+a+b,'Bộ '+a+b,dnList(s)]);}
+  G.push(['Bộ',B]);
+  G.push(['Đặc biệt',[['Kép bằng','Kép bằng',R(function(a,b){return a===b;})],['Kép lệch','Kép lệch',R(function(a,b){return Math.abs(a-b)===5;})],['Sát kép','Sát kép',R(function(a,b){return Math.abs(a-b)===1;})],
+    ['Chẵn chẵn','Chẵn chẵn',R(function(a,b){return a%2===0&&b%2===0;})],['Chẵn lẻ','Chẵn lẻ',R(function(a,b){return a%2===0&&b%2===1;})],['Lẻ chẵn','Lẻ chẵn',R(function(a,b){return a%2===1&&b%2===0;})],['Lẻ lẻ','Lẻ lẻ',R(function(a,b){return a%2===1&&b%2===1;})],
+    ['Nhỏ nhỏ','Nhỏ nhỏ (0–4, 0–4)',R(function(a,b){return a<5&&b<5;})],['Nhỏ to','Nhỏ to',R(function(a,b){return a<5&&b>4;})],['To nhỏ','To nhỏ',R(function(a,b){return a>4&&b<5;})],['To to','To to',R(function(a,b){return a>4&&b>4;})]]]);
+  return G;}
+function dqFmt(L){var sep=($('dn-sep')||{}).value;if(sep==null)sep=' ';return L.map(two).join(sep);}
+function dqInit(){var box=$('dq-btn');if(!box||box.childNodes.length)return;
+  dqSets().forEach(function(g){var row=el('div',{'class':'dq-g'},[el('span',{text:g[0]})]);g[1].forEach(function(it){var b=el('button',{type:'button',text:it[0],title:it[1]+': '+it[2].length+' số'});
+      b.addEventListener('click',function(){document.querySelectorAll('#dq-btn button.on').forEach(function(x){x.classList.remove('on');});b.classList.add('on');DQ.cur=it[2];DQ.name=it[1];
+        $('dq-res').hidden=false;$('dq-name').textContent=it[1];$('dq-n').textContent=it[2].length+' số';$('dq-nums').textContent=dqFmt(it[2]);dcCopyTxt(dqFmt(it[2]),$('dq-cp'));});row.appendChild(b);});box.appendChild(row);});
+  $('dq-cp').addEventListener('click',function(){if(DQ.cur)dcCopyTxt(dqFmt(DQ.cur),$('dq-cp'));});
+  document.querySelectorAll('[data-dq]').forEach(function(b){b.addEventListener('click',function(){if(!DQ.cur)return;var S={};DQ.cur.forEach(function(x){S[x]=1;});var op=b.dataset.dq;
+    if(op==='add')for(var k in S)DN.set[k]=1;else if(op==='del')for(k in S)delete DN.set[k];else{var N={};for(k in DN.set)if(S[k])N[k]=1;DN.set=N;}dnShow();});});
+  $('dn-cp').addEventListener('click',function(){dcCopyTxt(dqFmt(dnList(DN.set)),$('dn-cp'));});}
+function dnInit(){if(DN.init)return;DN.init=1;dqInit();var g=$('dn-grid');
   for(var i=0;i<100;i++)(function(i){var b=el('button',{type:'button',text:two(i)});b.addEventListener('click',function(){if(DN.set[i])delete DN.set[i];else DN.set[i]=1;dnShow();});g.appendChild(b);})(i);
   document.querySelectorAll('[data-dn]').forEach(function(b){b.addEventListener('click',function(){dnAct(b.dataset.dn);});});
   $('dn-cur').addEventListener('change',function(){DN.set=dnParse(this.value);dnShow();});
