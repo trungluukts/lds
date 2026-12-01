@@ -339,6 +339,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
 #g-kd .kdfam{margin-top:6px}#g-kd .kdfam summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0}
 .kp{display:inline-block;padding:3px 9px;border-radius:14px;border:2px solid var(--line);font-family:var(--num);font-weight:700;font-size:15px;background:var(--card);color:var(--ink);white-space:nowrap}
 .kp.hit{background:#1F9D55;border-color:#1F9D55;color:#fff}
+.kp.ring{border:2px dashed var(--gold);background:var(--gold-bg,transparent)}
 #fc-x9{flex-wrap:wrap;gap:6px}
 #g-kd .kb sup{font-size:10px;margin-left:1px}
 #g-kd .tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
@@ -529,14 +530,16 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div class="seg" id="dd-v" aria-label="Bật tắt từng đồ thị"><button type="button" data-v="dau" aria-pressed="true">Đầu</button><button type="button" data-v="dit" aria-pressed="true">Đít</button><button type="button" data-v="hai" aria-pressed="true">2 số cuối</button></div>
     <div class="row" style="gap:10px;margin:10px 0;flex-wrap:wrap">
       <label>Đơn vị <select id="dd-u"><option value="d">Ngày</option><option value="w">Tuần (trung bình)</option><option value="m">Tháng (trung bình)</option><option value="t">Thứ trong tuần</option><option value="n">Ngày trong tháng</option></select></label>
-      <label>Khoảng <select id="dd-r"><option value="30">30 ngày</option><option value="90">90 ngày</option><option value="365" selected>1 năm</option><option value="1095">3 năm</option><option value="0">Tất cả</option></select></label>
+      <label>Khoảng <select id="dd-r"><option value="30" selected>30 ngày</option><option value="90">90 ngày</option><option value="365">1 năm</option><option value="1095">3 năm</option><option value="0">Tất cả</option></select></label>
+      <label>Khoanh số dự đoán <select id="dd-c"></select></label>
       <label>Đánh dấu chữ số <select id="dd-k"><option value="">Không</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
     </div>
     <div id="dd-chart" style="width:100%;overflow:hidden"></div>
     <p class="note" id="dd-note"></p>
+    <div id="dd-day" style="margin:10px 0"></div>
     <h3 style="margin:14px 0 4px">Thử tìm quy luật từ đường đi</h3>
-    <p class="sub" style="margin:0 0 8px">8 cách đoán từ đường đi, chấm trên từng kỳ chỉ dùng dữ liệu trước kỳ đó. Kiểm chứng là các kỳ từ 29/08/2023. Đoán bừa: đầu hoặc đít đúng 10%, 2 số đúng 1%.</p>
-    <div class="tbl"><table style="min-width:720px"><thead><tr><th>Cách đoán</th><th>Báo kỳ tới</th><th class="r">Đầu đúng</th><th class="r">Đít đúng</th><th class="r">2 số đúng</th><th>Kết luận</th></tr></thead><tbody id="dd-tb"></tbody></table></div>
+    <p class="sub" style="margin:0 0 8px">8 cách đoán từ đường đi và cách Tổng hợp (lấy số được nhiều cách cùng báo nhất), chấm trên từng kỳ chỉ dùng dữ liệu trước kỳ đó. Kiểm chứng là các kỳ từ 29/08/2023. Đoán bừa: đầu hoặc đít đúng 10%, 2 số đúng 1%.</p>
+    <div class="tbl"><table style="min-width:720px"><thead><tr><th>Cách đoán</th><th>Báo kỳ tới</th><th id="dd-lh">Kỳ vừa rồi</th><th class="r">Đầu đúng</th><th class="r">Đít đúng</th><th class="r">2 số đúng</th><th>Kết luận</th></tr></thead><tbody id="dd-tb"></tbody></table></div>
     <p class="note" id="dd-sum"></p>
   </section>
   <section class="card">
@@ -2089,14 +2092,16 @@ function ddSvg(pts,opt){ /* pts: [{x:label,y:value,n}] */
       s.appendChild(E('text',{x:cx,y:Y(p.y)-4,'text-anchor':'middle','font-size':12,fill:'var(--ink)'},fmt(p.y,1)));
       if(pts.length<=12||i%3===0)s.appendChild(E('text',{x:cx,y:H-10,'text-anchor':'middle','font-size':12,fill:'var(--muted)'},p.x));});
     return s;}
-  var d='';pts.forEach(function(p,i){d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1);});
+  var d='',mv=1;pts.forEach(function(p,i){if(p.y==null){mv=1;return;}d+=(mv?'M':'L')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1);mv=0;});
   s.appendChild(E('path',{d:d,fill:'none',stroke:'var(--blue)','stroke-width':pts.length>200?1:2,'stroke-linejoin':'round'}));
+  if(opt.ring)pts.forEach(function(p,i){var q=opt.ring(p);if(!q)return;var c=E('circle',{cx:X(i),cy:Y(q.y),r:7,fill:'none',stroke:q.hit===null?'var(--gold)':q.hit?'#1F9D55':'var(--muted)','stroke-width':q.hit===null?3:q.hit?3:1.5,'stroke-dasharray':q.hit===null?'3 2':'none'});
+      c.appendChild(E('title',null,p.x+': báo '+q.y+(q.hit===null?' (chờ kết quả)':q.hit?' – đúng':' – sai, về '+p.y)));s.appendChild(c);});
   if(opt.mark)pts.forEach(function(p,i){if(opt.mark(p)){var c=E('circle',{cx:X(i),cy:Y(p.y),r:pts.length>200?3:4.5,fill:'var(--red)',stroke:'var(--card)','stroke-width':1});c.appendChild(E('title',null,p.x+': '+p.y));s.appendChild(c);}});
-  if(pts.length<=120&&!opt.mark)pts.forEach(function(p,i){var c=E('circle',{cx:X(i),cy:Y(p.y),r:pts.length>60?2.5:3.5,fill:'var(--blue)'});c.appendChild(E('title',null,p.x+': '+(opt.int?p.y:fmt(p.y,2))));s.appendChild(c);});
+  if(pts.length<=120&&!opt.mark)pts.forEach(function(p,i){if(p.y==null)return;var c=E('circle',{cx:X(i),cy:Y(p.y),r:pts.length>60?2.5:3.5,fill:'var(--blue)'});c.appendChild(E('title',null,p.x+': '+(opt.int?p.y:fmt(p.y,2))));s.appendChild(c);});
   var lab=[0,Math.floor((pts.length-1)/2),pts.length-1];lab.forEach(function(i,k){if(pts[i])s.appendChild(E('text',{x:X(i),y:H-10,'text-anchor':k===0?'start':k===2?'end':'middle','font-size':12,fill:'var(--muted)'},pts[i].x));});
   return s;}
 function renderDd(){
-  if(!$('g-dd')||!M.L)return;var L=M.L,u=$('dd-u').value,R=+$('dd-r').value,K=$('dd-k').value;
+  if(!$('g-dd')||!M.L)return;ddRules();var ci=$('dd-c').value,L=M.L,u=$('dd-u').value,R=+$('dd-r').value,K=$('dd-k').value;
   var last=L[L.length-1].d,from=R?addDays(last,-R):'0000',A=L.filter(function(x){return x.d>from&&/^\d{2,}$/.test(x.de);});
   var c=$('dd-chart');c.textContent='';if(!A.length){c.textContent='Chưa có dữ liệu.';return;}
   var vs=['dau','dit','hai'].filter(function(v){return DD.on[v];}),W=Math.max(300,Math.min(720,c.clientWidth||720)),notes=[];
@@ -2113,18 +2118,35 @@ function renderDd(){
     if(u==='t')ord=[1,2,3,4,5,6,0].filter(function(k){return g[k];});
     if(u==='n')ord.sort(function(a,b){return a-b;});
     if(u!=='d')pts=ord.map(function(k){return {x:g[k].x,y:g[k].s/g[k].n,n:g[k].n};});
+    var ring=null;
+    if(u==='d'&&ci!==''&&A.length<=120){pts.forEach(function(p,i){p.t=DD.idx[A[i].d];});pts.push({x:'Kỳ tới',y:null,t:DD.n});
+      ring=function(p){var P=DD.P[p.t];if(!P)return null;var q=P[+ci],pv=v==='dau'?q[0]:v==='dit'?q[1]:q[0]*10+q[1];return {y:pv,hit:p.y==null?null:pv===p.y};};}
     var mk=null;if(K!==''&&u==='d'){var k=+K;mk=v==='dau'?function(p){return p.a===k;}:v==='dit'?function(p){return p.b===k;}:function(p){return p.a===k||p.b===k;};}
     c.appendChild(el('div',{style:'font-weight:700;margin:8px 0 2px;color:var(--navy)',text:NAME[v]+(mk?' · chấm đỏ: có chữ số '+K:'')}));
-    c.appendChild(ddSvg(pts,{W:W,H:vs.length>1?190:250,max:max,mean:mean,bar:u==='t'||u==='n',int:u==='d',mark:mk,title:'Đường đi '+NAME[v]}));
+    c.appendChild(ddSvg(pts,{W:W,H:vs.length>1?190:250,max:max,mean:mean,bar:u==='t'||u==='n',int:u==='d',mark:mk,ring:ring,title:'Đường đi '+NAME[v]}));
     if(u!=='d'){var lo=1e9,hi=-1,lk,hk;pts.forEach(function(p){if(p.y<lo){lo=p.y;lk=p.x;}if(p.y>hi){hi=p.y;hk=p.x;}});var nn=Math.round(A.length/pts.length);
       notes.push(NAME[v]+': cao nhất '+hk+' ('+fmt(hi,2)+'), thấp nhất '+lk+' ('+fmt(lo,2)+'); do may rủi đã lệch khoảng ±'+fmt(1.96*sd/Math.sqrt(Math.max(nn,1)),2)+' quanh '+fmt(mean,1)+'.');}
-    else if(mk){var h=pts.filter(mk).length,ex=v==='hai'?0.19:0.1,gap=0;for(var i=pts.length-1;i>=0&&!mk(pts[i]);i--)gap++;
+    if(ring){var hh=0,nn2=0;pts.forEach(function(p){var q=ring(p);if(q&&q.hit!==null){nn2++;if(q.hit)hh++;}});
+      notes.push(NAME[v]+': cách “'+DDN[+ci]+'” đúng '+hh+'/'+nn2+' kỳ trong khoảng này (đoán bừa '+(v==='hai'?'1%':'10%')+').');}
+    if(u==='d'&&mk){pts=pts.filter(function(p){return p.y!=null;});var h=pts.filter(mk).length,ex=v==='hai'?0.19:0.1,gap=0;for(var i=pts.length-1;i>=0&&!mk(pts[i]);i--)gap++;
       notes.push(NAME[v]+': có chữ số '+K+' ở '+h+'/'+pts.length+' kỳ ('+pct(h/pts.length)+', ngẫu nhiên '+pct(ex)+'); '+(gap?gap+' kỳ gần nhất chưa có.':'kỳ gần nhất có.'));}
   });
   if(!vs.length)c.textContent='Bật ít nhất một đồ thị.';
-  var nt='Đường đỏ đứt là mức trung bình nếu ngẫu nhiên. '+(u==='d'&&K===''?'Mỗi điểm là 1 kỳ; chọn "Đánh dấu chữ số" để xem chữ số đó về những kỳ nào. ':'')+(u!=='d'&&K!==''?'Đánh dấu chữ số chỉ dùng khi đơn vị là Ngày. ':'')+notes.join(' ')+(u!=='d'?' Có nhiều nhóm thì cứ khoảng 20 nhóm sẽ có 1 nhóm vượt mức lệch này chỉ do may rủi.':'');
+  var nt='Đường đỏ đứt là mức trung bình nếu ngẫu nhiên. '+(u==='d'&&K===''?'Mỗi điểm là 1 kỳ; chọn "Đánh dấu chữ số" để xem chữ số đó về những kỳ nào. ':'')+(u!=='d'&&K!==''?'Đánh dấu chữ số chỉ dùng khi đơn vị là Ngày. ':'')+(ci!==''&&(u!=='d'||A.length>120)?'Vòng khoanh số dự đoán hiện khi đơn vị là Ngày và khoảng 30 hoặc 90 ngày. ':(u==='d'&&ci!==''?'Vòng xanh: báo đúng; vòng xám: báo sai; vòng vàng đứt ở cuối: số báo cho kỳ tới. ':''))+notes.join(' ')+(u!=='d'?' Có nhiều nhóm thì cứ khoảng 20 nhóm sẽ có 1 nhóm vượt mức lệch này chỉ do may rủi.':'');
   $('dd-note').textContent=nt;
-  ddRules();}
+  ddDay();}
+function ddDay(){var box=$('dd-day');if(!box||!DD.P)return;var s=$('dd-ds');
+  if(!s||s.dataset.k!==DD.key){box.textContent='';s=el('select',{id:'dd-ds'});s.dataset.k=DD.key;s.appendChild(el('option',{value:DD.n,text:'Kỳ tới '+vnDate(addDays(DD.L[DD.n-1].d,1))}));
+    for(var i=DD.n-1;i>=Math.max(30,DD.n-120);i--)s.appendChild(el('option',{value:i,text:vnDate(DD.L[i].d)}));
+    s.addEventListener('change',ddDay);box.appendChild(el('label',{style:'font-weight:700'},[document.createTextNode('Xem ngày dự đoán '),s]));box.appendChild(el('div',{id:'dd-dayb'}));}
+  var t=+s.value,P=DD.P[t],x=t<DD.n?DD.L[t]:null,b=$('dd-dayb');b.textContent='';if(!P)return;
+  var a=x?+x.de.slice(-2,-1):null,c=x?+x.de.slice(-1):null;
+  b.appendChild(el('div',{'class':'kdn',style:'margin:6px 0',text:x?'Kết quả '+vnDate(x.d)+': '+x.de+' → đầu '+a+', đít '+c+', 2 số '+a+c:'Chưa có kết quả.'}));
+  P.forEach(function(q,i){var hd=x&&q[0]===a,ht=x&&q[1]===c,h2=hd&&ht;
+    b.appendChild(el('div',{'class':'kdl',style:'display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 0;border-top:1px solid var(--line)'+(i===8?';font-weight:700':'')},[
+      el('span',{style:'min-width:210px',text:DDN[i]}),
+      el('span',{'class':'kp'+(hd?' hit':''),text:'đầu '+q[0]}),el('span',{'class':'kp'+(ht?' hit':''),text:'đít '+q[1]}),el('span',{'class':'kp'+(h2?' hit':''),text:''+q[0]+q[1]}),
+      el('span',{'class':'tag '+(!x?'wait':(hd||ht)?'ok':'no'),text:!x?'Chờ kết quả':h2?'Đúng cả 2 số':hd?'Đúng đầu':ht?'Đúng đít':'Sai'})]));});}
 var DDR=[
  ['Lặp lại kỳ trước',function(h){return h[h.length-1];}],
  ['Theo đà (kỳ trước + bước vừa đi)',function(h){var a=h[h.length-1],b=h[h.length-2];return ((2*a-b)%10+10)%10;}],
@@ -2133,34 +2155,43 @@ var DDR=[
  ['Về nhiều nhất 30 kỳ',function(h){var c=new Array(10).fill(0);for(var i=1;i<=30;i++)c[h[h.length-i]]++;return c.indexOf(Math.max.apply(null,c));}],
  ['Lâu chưa về nhất (gan)',function(h){var seen=[],i=h.length-1;while(i>=0&&seen.length<10){if(seen.indexOf(h[i])<0)seen.push(h[i]);i--;}for(var k=0;k<10;k++)if(seen.indexOf(k)<0)return k;return seen[9];}],
  ['Hay về nhất theo thứ',null],
- ['Hay về nhất theo ngày trong tháng',null]];
+ ['Hay về nhất theo ngày trong tháng',null],
+ ['Tổng hợp (số trùng nhiều nhất)',null]];
+var DDN=DDR.map(function(r){return r[0];});
+function ddVote(a){var c={},b=a[0];a.forEach(function(v){c[v]=(c[v]||0)+1;if(c[v]>c[b])b=v;});return b;}
 function ddRules(){
   var L=M.L.filter(function(x){return /^\d{2,}$/.test(x.de);}),key=L.length+'|'+L[L.length-1].d;if(DD.key===key)return;DD.key=key;
   var n=L.length,D=L.map(function(x){return +x.de.slice(-2,-1);}),T=L.map(function(x){return +x.de.slice(-1);});
   var WD=L.map(function(x){return ddWd(x.d);}),DM=L.map(function(x){return +x.d.slice(8);});
-  var nT=0;while(nT<n&&L[nT].d<CUT)nT++;
+  var nT=0;while(nT<n&&L[nT].d<CUT)nT++;DD.L=L;DD.n=n;DD.P=[];DD.idx={};L.forEach(function(x,i){DD.idx[x.d]=i;});
   var cw={dau:{},dit:{}};function cnt(o,k,v){var a=o[k]||(o[k]=new Array(10).fill(0));a[v]++;}
   function md(o,k){var a=o[k];if(!a)return 0;return a.indexOf(Math.max.apply(null,a));}
   var res=DDR.map(function(r){return {name:r[0],a:[0,0,0],b:[0,0,0],m:[0,0,0],nx:null};});
   for(var t=30;t<=n;t++){
     var hd=D.slice(t-30,t),ht=T.slice(t-30,t),wd=t<n?WD[t]:(WD[n-1]+1)%7,dm=t<n?DM[t]:+addDays(L[n-1].d,1).slice(8);
-    res.forEach(function(r,i){var pd,pt;
-      if(i===6){pd=md(cw.dau,'w'+wd);pt=md(cw.dit,'w'+wd);}else if(i===7){pd=md(cw.dau,'d'+dm);pt=md(cw.dit,'d'+dm);}
+    var PP=[];res.forEach(function(r,i){var pd,pt;
+      if(i===8){pd=ddVote(PP.map(function(q){return q[0];}));pt=ddVote(PP.map(function(q){return q[1];}));}
+      else if(i===6){pd=md(cw.dau,'w'+wd);pt=md(cw.dit,'w'+wd);}else if(i===7){pd=md(cw.dau,'d'+dm);pt=md(cw.dit,'d'+dm);}
       else{pd=DDR[i][1](hd);pt=DDR[i][1](ht);}
-      if(t===n){r.nx=[pd,pt];return;}
+      PP.push([pd,pt]);if(t===n){r.nx=[pd,pt];return;}
       var A=t<nT?r.a:r.b;A[0]+=pd===D[t]?1:0;A[1]+=pt===T[t]?1:0;A[2]+=(pd===D[t]&&pt===T[t])?1:0;if(t>=nT)r.m[0]++;else r.m[1]++;});
+    DD.P[t]=PP;
     if(t<n){cnt(cw.dau,'w'+WD[t],D[t]);cnt(cw.dit,'w'+WD[t],T[t]);cnt(cw.dau,'d'+DM[t],D[t]);cnt(cw.dit,'d'+DM[t],T[t]);}
   }
   var tb=$('dd-tb');tb.textContent='';var NT=res.length*3,pass=0,best=null;
-  res.forEach(function(r){var N=r.m[0],cells=[[r.b[0],0.1],[r.b[1],0.1],[r.b[2],0.01]],ok=false;
+  function ddLast(i){var P=DD.P[n-1],q=P&&P[i];if(!q)return el('td');var a=D[n-1],b=T[n-1],hd=q[0]===a,ht=q[1]===b;
+    return el('td',null,[el('span',{'class':'kp'+(hd?' hit':''),text:'đầu '+q[0]}),' ',el('span',{'class':'kp'+(ht?' hit':''),text:'đít '+q[1]}),' ',el('span',{'class':'kp'+(hd&&ht?' hit':''),text:''+q[0]+q[1]}),' ',el('span',{'class':'tag '+(hd||ht?'ok':'no'),text:hd&&ht?'Đúng cả 2 số':hd?'Đúng đầu':ht?'Đúng đít':'Sai'})]);}
+  $('dd-lh').textContent='Kỳ '+vnDate(L[n-1].d)+' (về '+D[n-1]+T[n-1]+')';
+  res.forEach(function(r,ri){var N=r.m[0],cells=[[r.b[0],0.1],[r.b[1],0.1],[r.b[2],0.01]],ok=false;
     var tds=cells.map(function(c){var p=LO.binTail(c[0],N,c[1]),sig=p<0.05/NT;if(sig)ok=true;var z=(c[0]-N*c[1])/Math.sqrt(N*c[1]*(1-c[1]));if(!best||z>best.z)best={z:z,name:r.name};
       return el('td',{'class':'r',title:'p = '+fmt(p,3),text:pctX(c[0]/Math.max(N,1))+' ('+c[0]+'/'+N+')'});});
     if(ok)pass++;
-    tb.appendChild(el('tr',null,[el('td',{text:r.name}),el('td',{style:'font-family:var(--num);font-weight:700;font-size:17px',text:'đầu '+r.nx[0]+' · đít '+r.nx[1]+' → '+r.nx[0]+r.nx[1]})].concat(tds).concat([el('td',null,[el('span',{'class':'badge '+(ok?'yes':'no'),text:ok?'Có quy luật':'Không hơn may rủi'})])])));});
+    tb.appendChild(el('tr',null,[el('td',{text:r.name}),el('td',null,[el('span',{'class':'kp ring',text:'đầu '+r.nx[0]}),' ',el('span',{'class':'kp ring',text:'đít '+r.nx[1]}),' ',el('span',{'class':'kp ring',text:''+r.nx[0]+r.nx[1]})]),ddLast(ri)].concat(tds).concat([el('td',null,[el('span',{'class':'badge '+(ok?'yes':'no'),text:ok?'Có quy luật':'Không hơn may rủi'})])])));});
   $('dd-sum').textContent='Kiểm chứng '+num(res[0].m[0])+' kỳ. '+(pass?pass+' cách vượt ngưỡng đã hiệu chỉnh cho '+NT+' phép thử.':'Không cách nào vượt mức may rủi sau khi hiệu chỉnh cho '+NT+' phép thử (ngưỡng p < 0,05 ÷ '+NT+'). Tỷ lệ đúng của mọi cách đều quanh 10% với đầu, đít và 1% với 2 số: đường đi của số đề không có quy luật để đoán.')+' Rê chuột lên ô để xem p.';
 }
 document.querySelectorAll('#dd-v button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;DD.on[v]=DD.on[v]?0:1;b.setAttribute('aria-pressed',DD.on[v]?'true':'false');renderDd();});});
-['dd-u','dd-r','dd-k'].forEach(function(id){$(id).addEventListener('change',renderDd);});
+(function(){var s=$('dd-c');if(!s)return;s.appendChild(el('option',{value:'',text:'Không'}));DDN.forEach(function(n,i){s.appendChild(el('option',{value:i,text:n}));});s.value='8';})();
+['dd-u','dd-r','dd-k','dd-c'].forEach(function(id){$(id).addEventListener('change',renderDd);});
 
 // ================= KIỂM ĐOÁN
 var KD={key:'',cache:{},n:2,job:0};
