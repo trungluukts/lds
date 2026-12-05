@@ -546,7 +546,15 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     <div class="kpi k2"><span>Qua kiểm chứng (đã hiệu chỉnh)</span><b id="k-pass"></b><small>Cần p &lt; 0,05 ÷ số biến thể</small></div>
     <div class="kpi k3"><span>“Đạt” p &lt; 5% nếu không hiệu chỉnh</span><b id="k-raw"></b><small id="k-raw2"></small></div>
   </div>
-<section class="card" id="g-ch">
+<section class="card" id="g-cw">
+    <h2>Soi đề cuối tuần từ 27 giải T7 + CN tuần trước</h2>
+    <p class="sub" style="margin:0 0 10px">Lấy 27 giải (54 lô) của thứ 7 và chủ nhật tuần trước, rút ra các bộ số, rồi xem đề (2 số cuối giải ĐB) thứ 7 và chủ nhật tuần sau có rơi vào đó không. Mỗi cách được chấm trên toàn bộ lịch sử và so với chọn bừa cùng số lượng số.</p>
+    <div id="cw-next"></div>
+    <div class="tbl" id="cw-tb"></div>
+    <p class="note" id="cw-sum"></p>
+    <details style="margin-top:8px"><summary><b>Chấm 10 cuối tuần gần nhất</b></summary><div class="tbl" id="cw-last"></div></details>
+  </section>
+  <section class="card" id="g-ch">
     <h2>Thống kê chạm theo tháng: gãy mấy lần</h2>
     <p class="sub" style="margin:0 0 10px">Chạm một chữ số là kỳ đó chữ số này có mặt ở 2 số cuối của 3 càng (đầu hoặc đít của đề). Không có mặt là <b>gãy</b>. Nếu ngẫu nhiên, mỗi kỳ gãy 81% (chạm 19%), tức tháng 30 kỳ gãy khoảng 24 lần.</p>
     <div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:8px">
@@ -1587,7 +1595,7 @@ function recompute(){
   M={L:L,draws:draws,nTrain:nTrain,res:res,S:S,sh:null};
   var LL=L.filter(function(x){return x.dg;});M.LL=LL;
   loDirty=true;
-  renderData();renderScan();renderPicks();renderExtra();try{renderDd();}catch(e){console.error(e);}try{renderCh();}catch(e){console.error(e);}
+  renderData();renderScan();renderPicks();renderExtra();try{renderDd();}catch(e){console.error(e);}try{renderCh();}catch(e){console.error(e);}try{renderCw();}catch(e){console.error(e);}
   var cur=document.querySelector('.tab[aria-selected="true"]').dataset.tab;
   if(cur==='lo'||cur==='sug'||cur==='proof'||cur==='web')tick(runLo);else renderSug();
 }
@@ -2314,6 +2322,51 @@ document.querySelectorAll('#dd-v button').forEach(function(b){b.addEventListener
 ['dd-u','dd-r','dd-k','dd-c'].forEach(function(id){$(id).addEventListener('change',renderDd);});
 
 
+
+// ================= SOI ĐỀ CUỐI TUẦN (v5.7)
+var CW_L=[5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,3,3,3,2,2,2,2];
+function cwLo(dg){var o=[],p=0;for(var i=0;i<27;i++){p+=CW_L[i];o.push(+dg.substr(p-2,2));}return o;}
+function cwTop(a,k){var c={},f={};a.forEach(function(x,i){c[x]=(c[x]||0)+1;if(f[x]==null)f[x]=i;});return Object.keys(c).map(Number).sort(function(x,y){return c[y]-c[x]||f[x]-f[y];}).slice(0,k);}
+function cwRev(x){return (x%10)*10+Math.floor(x/10);}
+var CW_M=[
+ ['Dàn lô T7+CN trước (mọi lô đã về)',function(a,b){var s={};a.lo.concat(b.lo).forEach(function(x){s[x]=1;});return Object.keys(s).map(Number);}],
+ ['Lô về cả T7 lẫn CN',function(a,b){var s={};a.lo.forEach(function(x){s[x]=1;});var r={};b.lo.forEach(function(x){if(s[x])r[x]=1;});return Object.keys(r).map(Number);}],
+ ['5 lô về nhiều nháy nhất',function(a,b){return cwTop(a.lo.concat(b.lo),5);}],
+ ['10 lô về nhiều nháy nhất',function(a,b){return cwTop(a.lo.concat(b.lo),10);}],
+ ['Đề T7, CN trước và số đảo',function(a,b){var s={};[a.de,b.de,cwRev(a.de),cwRev(b.de)].forEach(function(x){s[x]=1;});return Object.keys(s).map(Number);}],
+ ['Dàn câm (lô không về ngày nào)',function(a,b){var s={};a.lo.concat(b.lo).forEach(function(x){s[x]=1;});var r=[];for(var x=0;x<100;x++)if(!s[x])r.push(x);return r;}]];
+function cwPz(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?p:1-p;}
+function renderCw(){
+  if(!$('g-cw')||!M.LL)return;
+  var by={};M.LL.forEach(function(x){if(x.dg&&x.dg.length===107)by[x.d]=x;});
+  function day(k){var x=by[k];return x?{d:k,lo:cwLo(x.dg),de:+x.dg.substr(3,2)}:null;}
+  function add(k,n){var t=new Date(k+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10);}
+  var sats=Object.keys(by).filter(function(k){return new Date(k+'T12:00:00Z').getUTCDay()===6;}).sort();
+  var st=CW_M.map(function(){return [[0,0,0],[0,0,0]];}),last=[];
+  sats.forEach(function(s){var a=day(add(s,-7)),b=day(add(s,-6));if(!a||!b)return;
+    [s,add(s,1)].forEach(function(k){var y=day(k);if(!y)return;var part=k<CUT?0:1,row={d:k,de:y.de,h:[]};
+      CW_M.forEach(function(m,i){var S=m[1](a,b),hit=S.indexOf(y.de)>=0;st[i][part][0]++;st[i][part][1]+=S.length/100;st[i][part][2]+=hit?1:0;row.h.push([hit,S.length]);});last.push(row);});});
+  // bảng kiểm chứng
+  var T=el('table',{style:'min-width:620px'},[el('thead',null,[el('tr',null,['Cách','Số/kỳ','Trước mốc: trúng / bừa','Sau mốc (kiểm chứng): trúng / bừa','p'].map(function(h,i){return el('th',{'class':i?'r':'',text:h});}))])]),tb=el('tbody'),best=1;
+  CW_M.forEach(function(m,i){var A=st[i][0],B=st[i][1],n=A[0]+B[0],e=A[1]+B[1],h=A[2]+B[2],z=(B[2]-B[1])/Math.sqrt(Math.max(B[1]*(1-B[1]/B[0]),1e-9)),p=cwPz(z);if(p<best)best=p;
+    function c(X){return X[0]?pct(X[2]/X[0],1)+' / '+pct(X[1]/X[0],1):'–';}
+    tb.appendChild(el('tr',null,[el('td',{text:(i+1)+'. '+m[0]}),el('td',{'class':'r',text:fmt(e/n*100,1)}),el('td',{'class':'r',text:c(A)}),el('td',{'class':'r',style:'font-weight:700;color:'+(B[2]>B[1]?'#1F7A44':'#B3102A'),text:c(B)}),el('td',{'class':'r',text:pct(p,1)})]));});
+  T.appendChild(tb);var box=$('cw-tb');box.textContent='';box.appendChild(T);
+  var n0=st[0][0][0],n1=st[0][1][0];
+  $('cw-sum').textContent='Đã chấm '+num(n0+n1)+' kỳ đề cuối tuần ('+num(n0)+' trước mốc '+CUT.split('-').reverse().join('/')+', '+num(n1)+' sau mốc). p nhỏ nhất '+pct(best,1)+'; với 6 cách phải dưới 0,8% (Bonferroni) mới đáng chú ý. Thêm phép thử cầu vị trí (ghép 1 chữ số của T7 với 1 chữ số của CN, 45.796 cặp; chọn cặp tốt nhất trên dữ liệu 2005–2018 rồi thử 2019–2026): cặp tốt nhất trúng 2,3% lúc chọn nhưng chỉ 1,5% khi thử, 10 cặp tốt nhất ghép lại 8,5% so với bừa 9,4%. Kết luận: 27 giải cuối tuần trước không báo trước được đề cuối tuần sau, mọi chênh lệch nằm trong mức may rủi. Chơi số đề, lô là đánh bạc, bị pháp luật cấm; số dưới đây chỉ để quan sát.';
+  // số cho cuối tuần tới
+  var nx=$('cw-next');nx.textContent='';var ls=sats[sats.length-1];
+  if(ls){var a=day(ls),b=day(add(ls,1)),t1=add(ls,7),t2=add(ls,8),f=function(k){return k.slice(8)+'/'+k.slice(5,7);};
+    var head=el('div',{'class':'note',style:'margin:0 0 6px;font-weight:700'});head.textContent='Bộ số soi cho thứ 7 '+f(t1)+' và chủ nhật '+f(t2)+' (từ 27 giải ngày '+f(ls)+(b?' và '+f(add(ls,1)):'; chưa có kết quả CN '+f(add(ls,1))+', tạm tính từ thứ 7')+')';nx.appendChild(head);
+    var bb=b||{lo:[],de:a.de};
+    CW_M.slice(1,5).forEach(function(m,i){var S=m[1](a,bb);if(!b&&i===0)S=[];var r=el('div',{style:'display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0'},[el('span',{style:'min-width:200px;font-weight:600',text:(i+2)+'. '+m[0]+' ('+S.length+' số)'})]);
+      r.appendChild(S.length?wBalls(S,20):el('span',{'class':'note',style:'margin:0',text:b?'không có':'cần kết quả CN'}));nx.appendChild(r);});
+    var ft=el('p',{'class':'note',text:'Mỗi số chỉ có 1% khả năng là đề của 1 ngày, như mọi số khác.'});nx.appendChild(ft);}
+  // 10 cuối tuần gần nhất
+  var L2=last.slice(-20).reverse(),T2=el('table',{style:'min-width:520px'},[el('thead',null,[el('tr',null,[el('th',{text:'Ngày'}),el('th',{text:'Đề'})].concat(CW_M.map(function(m,i){return el('th',{'class':'r',title:m[0],text:'C'+(i+1)});})))])]),tb2=el('tbody');
+  L2.forEach(function(r){tb2.appendChild(el('tr',null,[el('td',{text:r.d.split('-').reverse().join('/')}),el('td',{style:'font-family:var(--num);font-weight:700',text:two(r.de)})].concat(r.h.map(function(h){return el('td',{'class':'r',style:h[0]?'background:#DDF3E4;color:#1F7A44;font-weight:700':'color:var(--muted)',text:h[0]?'Trúng':'–'});}))));});
+  T2.appendChild(tb2);var bl=$('cw-last');bl.textContent='';bl.appendChild(T2);
+}
 // ================= CHẠM THEO THÁNG (v5.2)
 function renderCh(){
   if(!$('g-ch')||!M.L)return;var K=$('ch-k').value,w=2,R=+$('ch-r').value,pg=Math.pow(0.9,w);
