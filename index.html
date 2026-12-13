@@ -957,8 +957,8 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
       <button type="button" class="btn" id="gd-cp">Copy cả bảng</button>
     </div>
     <div id="gd-out"></div>
-    <details style="margin-top:8px"><summary><b>Kiểm chứng: các dàn này về bao nhiêu so với may rủi</b></summary>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button type="button" class="btn ghost sm" data-gdk="30">30 kỳ gần nhất</button><button type="button" class="btn ghost sm" data-gdk="100">100 kỳ (chờ 2–3 phút)</button></div>
+    <details style="margin-top:8px"><summary><b>Chấm trúng trượt từng ngày và kiểm chứng so với may rủi</b></summary>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button type="button" class="btn ghost sm" data-gdk="7">7 kỳ</button><button type="button" class="btn ghost sm" data-gdk="30">30 kỳ gần nhất</button><button type="button" class="btn ghost sm" data-gdk="100">100 kỳ (chờ 2–3 phút)</button></div>
       <div id="gd-chk"></div></details>
     <p class="fc-law" style="margin:0"><b>Chỉ dùng cho nghiên cứu.</b> Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức. Dàn N số có khả năng chứa đề đúng N%, dù xếp theo cách nào, kể cả theo số hay về (kết quả xổ số là ngẫu nhiên, kỳ trước không ảnh hưởng kỳ sau); chưa cầu nào qua kiểm chứng ngoài mẫu nên thứ tự này không làm dàn tốt hơn dàn chọn bừa.</p>
   </section>
@@ -2602,18 +2602,21 @@ function gdShow(){var o=$('gd-out'),d=$('gd-d').value;o.textContent='Đang tính
   setTimeout(function(){var rk=gdRank(d),sz=gdSizes(),L=M.L,x=null;for(var t=L.length-1;t>=0;t--)if(L[t].d===d){x=L[t];break;}
     var de=x?+x.de.slice(-2):-1,B=el('div',{style:'margin-top:6px'}),txt=['Dàn đề ngày '+vnDate(d)+(x?' (KQ đề '+two(de)+')':'')+', lập từ dự báo LĐS, chỉ dùng cho nghiên cứu'];
     sz.forEach(function(n,i){var a=rk.slice(0,n).sort(function(p,q){return p-q;}),nm='Dàn '+gdName(i,sz.length),ok=a.indexOf(de)>=0,c=el('div',{style:'font-family:var(--num);font-size:16px;line-height:1.5;margin:0 0 10px;word-spacing:2px'});
-      a.forEach(function(v,j){c.appendChild(v===de?el('b',{style:'color:var(--ok,#0a8a3a)',text:two(v)}):document.createTextNode(two(v)));if(j<a.length-1)c.appendChild(document.createTextNode(' '));});
-      B.appendChild(el('div',{style:'font-weight:700;font-size:16px'},[document.createTextNode(nm+' ')].concat(x?[el('span',{style:'font-size:13px;font-weight:600;color:'+(ok?'#0a8a3a':'#c0392b'),text:ok?'· có đề '+two(de):'· không có đề '+two(de)})]:[])));B.appendChild(c);
-      txt.push(nm);txt.push(a.map(two).join(' '));});
+      a.forEach(function(v,j){c.appendChild(v===de?el('b',{style:'color:#fff;background:#0a8a3a;border-radius:4px;padding:0 3px;font-weight:800',text:two(v)}):document.createTextNode(two(v)));if(j<a.length-1)c.appendChild(document.createTextNode(' '));});
+      B.appendChild(el('div',{style:'font-weight:700;font-size:16px'},[document.createTextNode(nm+' ')].concat(x?[el('span',{style:'font-size:13px;font-weight:600;color:'+(ok?'#0a8a3a':'#c0392b'),text:ok?'· TRÚNG (đề '+two(de)+')':'· TRƯỢT (đề '+two(de)+')'})]:[])));B.appendChild(c);
+      txt.push(nm+(x?(ok?' - Trúng':' - Trượt'):''));txt.push(a.map(two).join(' '));});
     GD.txt=txt.join('\n');o.textContent='';o.appendChild(B);
     var ta=el('textarea',{readonly:'readonly',rows:'4',style:'width:100%;font-family:var(--num);font-size:13px;margin-top:6px'});ta.value=GD.txt;o.appendChild(ta);
     o.appendChild(el('p',{'class':'note',text:(rk.site.n?'Có dùng '+rk.site.n+' bộ số của '+rk.site.s.length+' trang ('+rk.site.s.join('; ')+'). ':'Ngày này chưa có số các trang báo, dàn chỉ theo cầu của app. ')+'Bản copy dạng chữ, dán được vào Zalo, Excel, ghi chú.'}));},20);}
-function gdCheck(N){var o=$('gd-chk'),L=M.L,job=++GD.job,sz=gdSizes(),h=sz.map(function(){return 0;}),n=0,t=Math.max(1,L.length-N);
-  (function step(){if(job!==GD.job)return;var e=Date.now();while(t<L.length&&Date.now()-e<250){var rk=gdRank(L[t].d),de=+L[t].de.slice(-2),pos=rk.indexOf(de);sz.forEach(function(m,i){if(pos<m)h[i]++;});n++;t++;}
+function gdCheck(N){var o=$('gd-chk'),L=M.L,job=++GD.job,sz=gdSizes(),h=sz.map(function(){return 0;}),n=0,DR=[],t=Math.max(1,L.length-N);
+  (function step(){if(job!==GD.job)return;var e=Date.now();while(t<L.length&&Date.now()-e<250){var rk=gdRank(L[t].d),de=+L[t].de.slice(-2),pos=rk.indexOf(de);DR.push([L[t].d,de,pos]);sz.forEach(function(m,i){if(pos<m)h[i]++;});n++;t++;}
     o.textContent='';var T=el('table'),tb=el('tbody');T.appendChild(el('thead',{},[el('tr',{},[el('th',{text:'Dàn'}),el('th',{text:'Số kỳ có đề'}),el('th',{text:'Tỷ lệ'}),el('th',{text:'May rủi'})])]));
     sz.forEach(function(m,i){tb.appendChild(el('tr',{},[el('td',{text:gdName(i,sz.length)+' ('+m+' số)'}),el('td',{text:h[i]+'/'+n}),el('td',{text:fmt(100*h[i]/n,1)+'%'}),el('td',{text:m+'%'})]));});
     T.appendChild(tb);o.appendChild(el('div',{'class':'tbl'},[T]));
     o.appendChild(el('p',{'class':'note',text:t<L.length?'Đang chấm… '+n+'/'+Math.min(N,L.length-1)+' kỳ':'Xong '+n+' kỳ, tất cả sau giai đoạn dò. Tỷ lệ lệch vài điểm % quanh mức may rủi là bình thường với số kỳ này.'}));
+    var D=el('table'),db=el('tbody');D.appendChild(el('thead',{},[el('tr',{},[el('th',{text:'Ngày'}),el('th',{text:'Đề'})].concat(sz.map(function(m,i){return el('th',{text:gdName(i,sz.length)});})))]));
+    DR.slice().reverse().forEach(function(r){db.appendChild(el('tr',{},[el('td',{text:vnDate(r[0])}),el('td',{},[el('b',{text:two(r[1])})])].concat(sz.map(function(m){var ok=r[2]<m;return el('td',{style:'font-weight:700;color:'+(ok?'#0a8a3a':'#c0392b'),text:ok?'Trúng':'Trượt'});}))));});
+    D.appendChild(db);o.appendChild(el('p',{'class':'note',style:'margin:8px 0 2px',text:'Từng ngày (mới nhất trên cùng): dàn lập từ dữ liệu trước ngày đó, so với đề về.'}));o.appendChild(el('div',{'class':'tbl'},[D]));
     if(t<L.length)setTimeout(step,0);})();}
 function kdFamBox(fam,x){ /* x: kỳ đã có kết quả, hoặc null = chờ */
   fam={de:fam.de.filter(function(a){return a[1].length;}),lo:fam.lo.filter(function(a){return a[1].length;})};
