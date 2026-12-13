@@ -2600,15 +2600,14 @@ function gdInit(){var s=$('gd-d');if(!s||!M.L)return;var L=M.L,nx=addDays(L[L.le
   gdShow();}
 function gdShow(){var o=$('gd-out'),d=$('gd-d').value;o.textContent='Đang tính…';
   setTimeout(function(){var rk=gdRank(d),sz=gdSizes(),L=M.L,x=null;for(var t=L.length-1;t>=0;t--)if(L[t].d===d){x=L[t];break;}
-    var de=x?+x.de.slice(-2):-1,T=el('table'),tb=el('tbody'),txt=['Dàn đề ngày '+vnDate(d)+(x?' (KQ đề '+two(de)+')':'')+', lập từ dự báo LĐS, chỉ dùng cho nghiên cứu'];
-    T.appendChild(el('thead',{},[el('tr',{},[el('th',{text:'Dàn'}),el('th',{text:'Số lượng'}),el('th',{text:'Các số (tăng dần)'})].concat(x?[el('th',{text:'Đề '+two(de)})]:[]))]));
-    sz.forEach(function(n,i){var a=rk.slice(0,n).sort(function(p,q){return p-q;}),nm=gdName(i,sz.length),ok=a.indexOf(de)>=0,c=el('td',{style:'font-family:var(--num);font-size:15px;line-height:1.5'});
+    var de=x?+x.de.slice(-2):-1,B=el('div',{style:'margin-top:6px'}),txt=['Dàn đề ngày '+vnDate(d)+(x?' (KQ đề '+two(de)+')':'')+', lập từ dự báo LĐS, chỉ dùng cho nghiên cứu'];
+    sz.forEach(function(n,i){var a=rk.slice(0,n).sort(function(p,q){return p-q;}),nm='Dàn '+gdName(i,sz.length),ok=a.indexOf(de)>=0,c=el('div',{style:'font-family:var(--num);font-size:16px;line-height:1.5;margin:0 0 10px;word-spacing:2px'});
       a.forEach(function(v,j){c.appendChild(v===de?el('b',{style:'color:var(--ok,#0a8a3a)',text:two(v)}):document.createTextNode(two(v)));if(j<a.length-1)c.appendChild(document.createTextNode(' '));});
-      tb.appendChild(el('tr',{},[el('td',{'data-l':'Dàn',text:nm}),el('td',{'data-l':'Số lượng',text:n+' số ('+n+'%)'}),c].concat(x?[el('td',{'data-l':'Kết quả'},[el('span',{'class':'tag '+(ok?'ok':'no'),text:ok?'Có':'Không'})])]:[])));
-      txt.push(nm+' ('+n+' số): '+a.map(two).join(' '));});
-    T.appendChild(tb);GD.txt=txt.join('\n');o.textContent='';o.appendChild(el('div',{'class':'tbl'},[T]));
+      B.appendChild(el('div',{style:'font-weight:700;font-size:16px'},[document.createTextNode(nm+' ')].concat(x?[el('span',{style:'font-size:13px;font-weight:600;color:'+(ok?'#0a8a3a':'#c0392b'),text:ok?'· có đề '+two(de):'· không có đề '+two(de)})]:[])));B.appendChild(c);
+      txt.push(nm);txt.push(a.map(two).join(' '));});
+    GD.txt=txt.join('\n');o.textContent='';o.appendChild(B);
     var ta=el('textarea',{readonly:'readonly',rows:'4',style:'width:100%;font-family:var(--num);font-size:13px;margin-top:6px'});ta.value=GD.txt;o.appendChild(ta);
-    o.appendChild(el('p',{'class':'note',text:(rk.site.n?'Có dùng '+rk.site.n+' bộ số của '+rk.site.s.length+' trang ('+rk.site.s.join('; ')+'). ':'Ngày này chưa có số các trang báo, dàn chỉ theo cầu của app. ')+'Số đứng đầu (0x): '+rk.slice(0,sz[sz.length-1]).map(two).join(' ')+'. Bảng copy dạng chữ, dán được vào Zalo, Excel, ghi chú.'}));},20);}
+    o.appendChild(el('p',{'class':'note',text:(rk.site.n?'Có dùng '+rk.site.n+' bộ số của '+rk.site.s.length+' trang ('+rk.site.s.join('; ')+'). ':'Ngày này chưa có số các trang báo, dàn chỉ theo cầu của app. ')+'Bản copy dạng chữ, dán được vào Zalo, Excel, ghi chú.'}));},20);}
 function gdCheck(N){var o=$('gd-chk'),L=M.L,job=++GD.job,sz=gdSizes(),h=sz.map(function(){return 0;}),n=0,t=Math.max(1,L.length-N);
   (function step(){if(job!==GD.job)return;var e=Date.now();while(t<L.length&&Date.now()-e<250){var rk=gdRank(L[t].d),de=+L[t].de.slice(-2),pos=rk.indexOf(de);sz.forEach(function(m,i){if(pos<m)h[i]++;});n++;t++;}
     o.textContent='';var T=el('table'),tb=el('tbody');T.appendChild(el('thead',{},[el('tr',{},[el('th',{text:'Dàn'}),el('th',{text:'Số kỳ có đề'}),el('th',{text:'Tỷ lệ'}),el('th',{text:'May rủi'})])]));
