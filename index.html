@@ -949,7 +949,7 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
   </section>
   <section class="card" id="g-gd">
     <h2>Lập dàn đề 9x–0x theo ngày, từ dự báo của trang</h2>
-    <p class="sub" style="margin:0">Xếp đủ 100 số theo điểm dự báo đề của chính app: mỗi loại cầu tốt nhất báo số nào thì số đó được 1 phiếu lớn (như ô “Dự báo”), cộng thêm điểm nhỏ từ mọi cầu có z giai đoạn dò dương (z chia cho số số cầu báo). Dàn Nx lấy các số đứng đầu, lồng nhau: 9x = 96 số, 8x = 86, 7x = 76, 6x = 66, 5x = 56, 4x = 46, 3x = 36, 2x = 26, 1x = 16, 0x = 9 (sửa được). Mỗi ngày chỉ dùng các kỳ trước ngày đó. Khi có kết quả mới, trang tự lập lại dàn cho kỳ tới, không cần bấm.</p>
+    <p class="sub" style="margin:0">Xếp đủ 100 số theo điểm tổng hợp mọi phép tính của app (điểm 100 = 1 phiếu lớn): mỗi loại cầu đề tốt nhất báo số nào được 100 điểm (như ô “Dự báo”); mọi cầu đề có z giai đoạn dò dương cộng z chia số số cầu báo; mỗi loại cầu lô tốt nhất báo số nào (10 số đầu) được 30; số hay về: mỗi lần làm đề trong 365 kỳ gần nhất +5, mỗi nháy lô trong 30 kỳ gần nhất +2. Dàn Nx lấy các số đứng đầu, lồng nhau: 9x = 96 số, 8x = 86, 7x = 76, 6x = 66, 5x = 56, 4x = 46, 3x = 36, 2x = 26, 1x = 16, 0x = 9 (sửa được). Cộng thêm số các trang đã báo cho ngày đó (màn Trang mạng, “Kiểm tra dự báo các trang”): số đề trang báo được 1 phiếu lớn, số lô trang báo được 30 điểm. Mỗi ngày chỉ dùng các kỳ trước ngày đó. Khi có kết quả mới, trang tự lập lại dàn cho kỳ tới, không cần bấm.</p>
     <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
       <label class="f" style="max-width:200px">Ngày<select id="gd-d"></select></label>
       <label class="f" style="max-width:300px">Số lượng 9x → 0x<input type="text" id="gd-sz" value="96,86,76,66,56,46,36,26,16,9"></label>
@@ -958,9 +958,9 @@ h2.fold-head,.fold-head h2{flex:1 1 auto}
     </div>
     <div id="gd-out"></div>
     <details style="margin-top:8px"><summary><b>Kiểm chứng: các dàn này về bao nhiêu so với may rủi</b></summary>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button type="button" class="btn ghost sm" data-gdk="30">30 kỳ gần nhất</button><button type="button" class="btn ghost sm" data-gdk="100">100 kỳ</button><button type="button" class="btn ghost sm" data-gdk="365">365 kỳ (lâu, vài phút)</button></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button type="button" class="btn ghost sm" data-gdk="30">30 kỳ gần nhất</button><button type="button" class="btn ghost sm" data-gdk="100">100 kỳ (chờ 2–3 phút)</button></div>
       <div id="gd-chk"></div></details>
-    <p class="fc-law" style="margin:0"><b>Chỉ dùng cho nghiên cứu.</b> Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức. Dàn N số có khả năng chứa đề đúng N%, dù xếp theo cách nào; chưa cầu nào qua kiểm chứng ngoài mẫu nên thứ tự này không làm dàn tốt hơn dàn chọn bừa.</p>
+    <p class="fc-law" style="margin:0"><b>Chỉ dùng cho nghiên cứu.</b> Nghiêm cấm áp dụng cho cờ bạc dưới mọi hình thức. Dàn N số có khả năng chứa đề đúng N%, dù xếp theo cách nào, kể cả theo số hay về (kết quả xổ số là ngẫu nhiên, kỳ trước không ảnh hưởng kỳ sau); chưa cầu nào qua kiểm chứng ngoài mẫu nên thứ tự này không làm dàn tốt hơn dàn chọn bừa.</p>
   </section>
   <section class="card" id="g-xg">
     <h2>Ghép xiên 2 từ số xiên 2 và xiên 3: kiểm chứng</h2>
@@ -2581,11 +2581,16 @@ function kdForecast(d){ /* dự báo cho ngày d, chỉ dùng các kỳ trước
   return {de:kdTop(dv,3),lo:kdTop(lv,3),X:X,fam:fam};
 }
 var GD={cache:{},key:'',job:0};
-function gdRank(d){var L=M.L,k=L.length+'|'+L[L.length-1].d;if(GD.key!==k){GD.key=k;GD.cache={};}if(GD.cache[d])return GD.cache[d];
-  var i=0;while(i<L.length&&L[i].d<d)i++;var R=KC.scan(M.draws.slice(0,i),M.nTrain,true),S=KC.summarize(R),sc=[];for(var x=0;x<100;x++)sc[x]=0;
+function gdRank(d){var L=M.L,k=L.length+'|'+L[L.length-1].d;if(GD.key!==k){GD.key=k;GD.cache={};}var sc=GD.cache[d];if(!sc){
+  var i=0;while(i<L.length&&L[i].d<d)i++;var R=KC.scan(M.draws.slice(0,i),M.nTrain,true),S=KC.summarize(R);sc=[];for(var x=0;x<100;x++)sc[x]=0;
   KC.FAM_ORDER.forEach(function(f){var r=S.best[f];if(r)r.next.forEach(function(x){sc[+x]+=100;});});
   R.forEach(function(r){if(r.next&&r.next.length&&r.zTr>0)r.next.forEach(function(x){sc[+x]+=r.zTr/r.next.length;});});
-  var o=[];for(x=0;x<100;x++)o.push(x);o.sort(function(a,b){return sc[b]-sc[a]||a-b;});GD.cache[d]=o;return o;}
+  for(var t=Math.max(0,i-365);t<i;t++)sc[+L[t].de.slice(-2)]+=5;
+  var LL=M.LL,j=0;while(j<LL.length&&LL[j].d<d)j++;var nT=0;while(nT<LL.length&&LL[nT].d<CUT)nT++;
+  if(j>nT+30){try{var LS=LO.summarize(LO.scan(LL.slice(0,j).map(function(q){return q.dg;}),nT,true));LO.FAM_ORDER.forEach(function(f){var r=LS.best[f];if(r)r.next.slice(0,10).forEach(function(x){sc[+x]+=30;});});}catch(e){}}
+  for(t=Math.max(0,j-30);t<j;t++)if(LL[t].dg)loList(LL[t].dg).forEach(function(v){sc[v]+=2;});
+  GD.cache[d]=sc;}var st=gdSite(d),f=[];for(var x=0;x<100;x++)f[x]=sc[x]+st.sc[x];var o=[];for(x=0;x<100;x++)o.push(x);o.sort(function(a,b){return f[b]-f[a]||a-b;});o.site=st;return o;}
+function gdSite(d){var sc=[],n=0,ss={};for(var x=0;x<100;x++)sc[x]=0;(typeof DBT!=='undefined'&&DBT||[]).forEach(function(r){if(r.d!==d)return;n++;ss[r.s]=1;r.n.forEach(function(v){sc[v]+=r.k==='de'?100:30;});});return {sc:sc,n:n,s:Object.keys(ss)};}
 function gdSizes(){var a=($('gd-sz').value.match(/\d+/g)||[]).map(Number).filter(function(v){return v>0&&v<=100;});return a.length?a:[96,86,76,66,56,46,36,26,16,9];}
 function gdName(i,n){return n===10?(9-i)+'x':'Dàn '+(i+1);}
 function gdInit(){var s=$('gd-d');if(!s||!M.L)return;var L=M.L,nx=addDays(L[L.length-1].d,1),k=nx+'|'+L.length;if(s.dataset.k===k)return;s.dataset.k=k;s.textContent='';
@@ -2603,7 +2608,7 @@ function gdShow(){var o=$('gd-out'),d=$('gd-d').value;o.textContent='Đang tính
       txt.push(nm+' ('+n+' số): '+a.map(two).join(' '));});
     T.appendChild(tb);GD.txt=txt.join('\n');o.textContent='';o.appendChild(el('div',{'class':'tbl'},[T]));
     var ta=el('textarea',{readonly:'readonly',rows:'4',style:'width:100%;font-family:var(--num);font-size:13px;margin-top:6px'});ta.value=GD.txt;o.appendChild(ta);
-    o.appendChild(el('p',{'class':'note',text:'Số đứng đầu (0x): '+rk.slice(0,sz[sz.length-1]).map(two).join(' ')+'. Bảng copy dạng chữ, dán được vào Zalo, Excel, ghi chú.'}));},20);}
+    o.appendChild(el('p',{'class':'note',text:(rk.site.n?'Có dùng '+rk.site.n+' bộ số của '+rk.site.s.length+' trang ('+rk.site.s.join('; ')+'). ':'Ngày này chưa có số các trang báo, dàn chỉ theo cầu của app. ')+'Số đứng đầu (0x): '+rk.slice(0,sz[sz.length-1]).map(two).join(' ')+'. Bảng copy dạng chữ, dán được vào Zalo, Excel, ghi chú.'}));},20);}
 function gdCheck(N){var o=$('gd-chk'),L=M.L,job=++GD.job,sz=gdSizes(),h=sz.map(function(){return 0;}),n=0,t=Math.max(1,L.length-N);
   (function step(){if(job!==GD.job)return;var e=Date.now();while(t<L.length&&Date.now()-e<250){var rk=gdRank(L[t].d),de=+L[t].de.slice(-2),pos=rk.indexOf(de);sz.forEach(function(m,i){if(pos<m)h[i]++;});n++;t++;}
     o.textContent='';var T=el('table'),tb=el('tbody');T.appendChild(el('thead',{},[el('tr',{},[el('th',{text:'Dàn'}),el('th',{text:'Số kỳ có đề'}),el('th',{text:'Tỷ lệ'}),el('th',{text:'May rủi'})])]));
@@ -2961,7 +2966,7 @@ function dbtLoad(){if(DBT||DBT_ING)return;DBT_ING=true;
     claude.use('mcp').then(function(mcp){return mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'Du_bao!A1:F400'},{cache:false});}).then(function(res){var p=res&&res.payload;if(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}var v=p&&(p.values||(p.content&&p.content.values))||[];
       DBT=dbtParse(v.map(function(r){return r.join(',');}).join('\n'));renderDbt();},function(){DBT=[];renderDbt();});});}
 var DBT_NAME={lo:'Lô',de:'Đề'};
-function renderDbt(){var o=$('dbt-out');if(!o)return;if(!DBT){dbtLoad();return;}
+function renderDbt(){var o=$('dbt-out');if(!o)return;if(!DBT){dbtLoad();return;}if(!GD.dbt){GD.dbt=1;try{if($('gd-d').value)gdShow();}catch(e){}}
   o.textContent='';if(!DBT.length){o.appendChild(el('p',{'class':'sub',text:'Chưa có số các trang đã báo.'}));return;}
   var R=numIn('pf-r',70),LC=numIn('pf-lc',23),LW=numIn('pf-lw',80),byD={},agg={},days={};
   M.LL.forEach(function(x){if(x.dg)byD[x.d]=x;});
