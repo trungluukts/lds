@@ -3127,5 +3127,153 @@ claude.use('db').then(function(d){
 claude.use('user').then(function(u){if(u&&u.can){Promise.resolve(u.can('data.write')).then(function(c){if(c===false){canWrite=false;$('a-btn').disabled=true;setMsg($('a-msg'),'Bạn đang xem ở chế độ chỉ đọc.',false);}});}});
 })();
 </script>
+<!-- LDS-QUANLY: bộ đếm lượt vào (GoatCounter) và trang quản lý có khóa, mở bằng ?quanly -->
+<style>
+.ldsq{position:fixed;inset:0;z-index:99999;background:var(--bg,#EEF2F8);color:var(--ink,#17181A);overflow:auto;font-family:inherit}
+.ldsq *{box-sizing:border-box}
+.ldsq-top{position:sticky;top:0;background:var(--navy,#0E2257);color:#fff;display:flex;align-items:center;gap:8px;padding:14px 18px}
+.ldsq-top h1{font-size:19px;margin:0;flex:1;font-weight:700}
+.ldsq-top button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.ldsq-top .ldsq-x{border:0;font-size:24px;line-height:1;padding:2px 6px}
+.ldsq-in{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.ldsq-note{font-size:13px;color:var(--muted,#4A4D55);margin:2px 2px 14px}
+.ldsq-card{background:var(--card,#fff);border:1px solid var(--line,#D6DEEC);border-radius:12px;padding:16px;margin-bottom:14px}
+.ldsq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.ldsq-grid .ldsq-card{margin:0}
+.ldsq-lb{font-size:13px;color:var(--muted,#4A4D55)}
+.ldsq-num{font-size:30px;font-weight:700;color:var(--navy,#0E2257);margin-top:6px}
+:root[data-theme="dark"] .ldsq-num,:root[data-lds="dark"] .ldsq-num{color:var(--ink)}
+.ldsq h2{font-size:15px;margin:0 0 10px;font-weight:700}
+.ldsq-chart{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:16px;border-bottom:1px solid var(--line,#D6DEEC)}
+.ldsq-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.ldsq-bar i{display:block;width:100%;max-width:22px;background:var(--blue,#1F4FD1);border-radius:3px 3px 0 0;min-height:2px}
+.ldsq-bar.now i{background:var(--amber,#FFC247)}
+.ldsq-bar b{font-size:10px;font-weight:400;color:var(--muted,#4A4D55);margin-bottom:3px}
+.ldsq-days{display:flex;gap:4px}
+.ldsq-days span{flex:1;text-align:center;font-size:10px;color:var(--muted,#4A4D55);padding-top:4px}
+.ldsq-btn{display:block;width:100%;background:var(--blue,#1F4FD1);color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-size:15px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;margin-top:8px}
+.ldsq-btn.sub{background:transparent;color:var(--blue,#1F4FD1);border:1px solid var(--blue,#1F4FD1)}
+.ldsq-input{width:100%;padding:12px;border:1px solid var(--line,#9AA6BF);border-radius:8px;font:inherit;font-size:15px;background:var(--card,#fff);color:var(--ink,#17181A)}
+.ldsq-chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:12px 0 4px}
+.ldsq-err{color:var(--hit,#C2410C);font-size:13px;margin-top:8px;min-height:1em}
+.ldsq-lock{text-align:center}
+.ldsq-lock .ic{width:52px;height:52px;border-radius:50%;background:var(--blue-bg,#E8EEFC);display:flex;align-items:center;justify-content:center;margin:4px auto 10px}
+.ldsq ol{padding-left:20px;margin:6px 0;font-size:14px;line-height:1.55}
+.ldsq ol li{margin-bottom:6px}
+.ldsq code{background:var(--soft,#EFEFEA);padding:1px 5px;border-radius:4px;font-size:13px}
+.ldsq-row{display:flex;gap:8px}
+.ldsq-row .ldsq-btn{flex:1}
+</style>
+<script>
+(function(){
+  /* Tên trang (mã site) trên GoatCounter, phần đứng trước .goatcounter.com */
+  var GC='';
+  /* Ngày bắt đầu đếm (giờ Việt Nam) */
+  var START_DAY='2026-12-22';
+
+  var isAdmin=/(^|[?&])quanly(=|&|$)/.test(location.search.slice(1));
+  if(!isAdmin){
+    if(GC){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(s);}
+    return;
+  }
+
+  var KEY='ldsq-key';
+  function getKey(){try{return localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'';}catch(e){return '';}}
+  function saveKey(k,remember){try{if(remember){localStorage.setItem(KEY,k);localStorage.setItem('skipgc','t');}else{sessionStorage.setItem(KEY,k);}}catch(e){}}
+  function dropKey(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);localStorage.removeItem('skipgc');}catch(e){}}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(n){return Number(n||0).toLocaleString('vi-VN');}
+  function pad(n){return (n<10?'0':'')+n;}
+  function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function iso(d){return d.toISOString().slice(0,19)+'Z';}
+  var base=GC?'https://'+GC+'.goatcounter.com':'';
+  var adminLink=location.origin+location.pathname+'?quanly';
+
+  var box=document.createElement('div');box.className='ldsq';box.setAttribute('role','dialog');box.setAttribute('aria-label','LĐS Quản lý');
+  document.body.appendChild(box);
+  document.documentElement.style.overflow='hidden';
+
+  function shell(inner,locked){
+    box.innerHTML='<div class="ldsq-top"><h1>LĐS · Quản lý</h1>'+(locked?'':'<button type="button" id="ldsq-lockbtn">Khóa lại</button>')+'<button type="button" class="ldsq-x" id="ldsq-close" aria-label="Đóng">×</button></div><div class="ldsq-in">'+inner+'</div>';
+    box.querySelector('#ldsq-close').onclick=function(){location.href=location.pathname;};
+    var lb=box.querySelector('#ldsq-lockbtn');if(lb)lb.onclick=function(){dropKey();showLock('');};
+  }
+
+  function showLock(msg){
+    if(!GC){shell('<div class="ldsq-card"><h2>Chưa gắn tài khoản GoatCounter</h2><p class="ldsq-note">Trang quản lý sẽ chạy khi tài khoản GoatCounter của trang được gắn vào.</p></div>',true);return;}
+    shell('<div class="ldsq-card ldsq-lock"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue,#1F4FD1)" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2" fill="var(--blue,#1F4FD1)"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>'+
+      '<h2 style="font-size:17px">Trang này đã khóa</h2><p class="ldsq-note">Nhập mã khóa của bạn để xem số người vào trang.</p>'+
+      '<input class="ldsq-input" id="ldsq-key" type="password" autocomplete="off" placeholder="Dán mã khóa vào đây">'+
+      '<label class="ldsq-chk"><input type="checkbox" id="ldsq-rem" checked> Nhớ trên máy này</label>'+
+      '<button type="button" class="ldsq-btn" id="ldsq-open">Mở khóa</button><div class="ldsq-err" id="ldsq-err">'+esc(msg||'')+'</div>'+
+      '<p class="ldsq-note" style="margin-top:6px">Mã chỉ lưu trên máy này, chỉ dùng để lấy số liệu từ GoatCounter.</p></div>',true);
+    var inp=box.querySelector('#ldsq-key');
+    function go(){var k=inp.value.trim();if(!k){box.querySelector('#ldsq-err').textContent='Bạn chưa nhập mã.';return;}saveKey(k,box.querySelector('#ldsq-rem').checked);load(k);}
+    box.querySelector('#ldsq-open').onclick=go;
+    inp.onkeydown=function(e){if(e.key==='Enter')go();};
+    setTimeout(function(){inp.focus();},50);
+  }
+
+  function api(k,start,end){
+    var url=base+'/api/v0/stats/total?start='+encodeURIComponent(iso(start))+'&end='+encodeURIComponent(iso(end));
+    return fetch(url,{headers:{'Authorization':'Bearer '+k}}).then(function(r){
+      if(r.status===401||r.status===403){var e=new Error('auth');e.auth=true;throw e;}
+      if(!r.ok)throw new Error('http '+r.status);
+      return r.json();
+    });
+  }
+
+  function load(k){
+    shell('<p class="ldsq-note">Đang lấy số liệu…</p>',false);
+    var now=new Date();
+    var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()+1);
+    var s30=new Date(now.getFullYear(),now.getMonth(),now.getDate()-29);
+    var p=START_DAY.split('-');var s0=new Date(+p[0],+p[1]-1,+p[2]);
+    Promise.all([api(k,s30,end),api(k,s0<s30?s0:s30,end)]).then(function(res){render(res[0],res[1],now);}).catch(function(e){
+      if(e.auth){dropKey();showLock('Mã không đúng hoặc đã bị xóa. Bạn kiểm tra lại mã.');}
+      else showLock('Chưa lấy được số liệu, bạn thử lại sau ít phút.');
+    });
+  }
+
+  function render(d30,dAll,now){
+    var by={};(d30.stats||[]).forEach(function(x){by[x.day]=x.daily||0;});
+    var days=[];for(var i=29;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push({d:d,k:ymd(d),v:by[ymd(d)]||0});}
+    var today=days[29].v,sum7=0,sum30=0;days.forEach(function(x,i){sum30+=x.v;if(i>=23)sum7+=x.v;});
+    var peak=days.reduce(function(a,b){return b.v>a.v?b:a;},days[0]);
+    var counted=days.filter(function(x){return x.k>=START_DAY;}).length||1;
+    var avg=Math.round(sum30/Math.min(30,counted));
+    var last14=days.slice(16);var mx=Math.max.apply(null,last14.map(function(x){return x.v;}))||1;
+    var bars='',lbl='';
+    last14.forEach(function(x,i){bars+='<div class="ldsq-bar'+(i===13?' now':'')+'"><b>'+x.v+'</b><i style="height:'+Math.round(x.v/mx*100)+'%"></i></div>';lbl+='<span>'+pad(x.d.getDate())+'</span>';});
+    var stat=function(l,v){return '<div class="ldsq-card"><div class="ldsq-lb">'+l+'</div><div class="ldsq-num">'+fmt(v)+'</div></div>';};
+    var html='<p class="ldsq-note">Số người vào trang. Bộ đếm bắt đầu từ '+START_DAY.split('-').reverse().join('/')+'.</p>'+
+      '<div class="ldsq-grid">'+stat('Hôm nay',today)+stat('7 ngày qua',sum7)+stat('30 ngày qua',sum30)+stat('Từ khi bắt đầu đếm',dAll.total)+'</div>'+
+      '<div class="ldsq-card"><h2>14 ngày qua</h2><div class="ldsq-chart">'+bars+'</div><div class="ldsq-days">'+lbl+'</div><p class="ldsq-note" style="margin:8px 0 0">Cột vàng là hôm nay.</p></div>'+
+      '<div class="ldsq-card"><h2>Ngày đông nhất (30 ngày)</h2><p class="ldsq-note">'+(peak.v?pad(peak.d.getDate())+'/'+pad(peak.d.getMonth()+1)+': '+fmt(peak.v)+' người':'Chưa có lượt nào')+'</p>'+
+      '<h2>Trung bình mỗi ngày</h2><p class="ldsq-note" style="margin-bottom:0">'+fmt(avg)+' người</p></div>'+
+      '<a class="ldsq-btn" href="'+base+'/" target="_blank" rel="noopener">Xem chi tiết: điện thoại hay máy tính, đến từ đâu</a>'+
+      '<p class="ldsq-note" style="text-align:center;margin-top:6px">Trang chi tiết cần đăng nhập tài khoản GoatCounter của chủ trang.</p>'+
+      '<div class="ldsq-card" style="margin-top:18px"><h2>Chia sẻ cho người khác</h2>'+
+      '<p class="ldsq-note">Mỗi người một mã riêng. Xóa mã của ai thì riêng người đó hết xem được.</p><ol>'+
+      '<li>Bấm <b>Mở trang tạo mã</b> bên dưới, đăng nhập GoatCounter nếu được hỏi.</li>'+
+      '<li>Ở phần <code>Add new API Token</code>: ô <code>Name</code> gõ tên người nhận, ví dụ Hà. Ở <code>Permissions</code> chỉ tích <code>Read statistics</code>. Bấm <code>Add new</code>.</li>'+
+      '<li>Chép dãy mã mới ở cột <code>Token</code>, gửi người đó kèm link trang quản lý (nút Chép link).</li>'+
+      '<li>Thu hồi: cùng trang đó, bấm <code>delete</code> ở dòng tên người đó. Cột <code>Last used</code> cho biết lần cuối họ dùng mã.</li></ol>'+
+      '<div class="ldsq-row"><a class="ldsq-btn" href="'+base+'/user/api" target="_blank" rel="noopener">Mở trang tạo mã</a><button type="button" class="ldsq-btn sub" id="ldsq-copy">Chép link</button></div>'+
+      '<div class="ldsq-err" id="ldsq-cmsg" style="color:var(--teal,#0F766E)"></div></div>';
+    shell(html,false);
+    box.querySelector('#ldsq-copy').onclick=function(){
+      var m=box.querySelector('#ldsq-cmsg');
+      function ok(){m.textContent='Đã chép: '+adminLink;}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(adminLink).then(ok,function(){m.textContent=adminLink;});
+      else m.textContent=adminLink;
+    };
+  }
+
+  var k=getKey();
+  if(GC&&k)load(k);else showLock('');
+})();
+</script>
+
 </body>
 </html>
