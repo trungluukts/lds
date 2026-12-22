@@ -3206,7 +3206,8 @@ claude.use('user').then(function(u){if(u&&u.can){Promise.resolve(u.can('data.wri
       '<input class="ldsq-input" id="ldsq-key" type="password" autocomplete="off" placeholder="Dán mã khóa vào đây">'+
       '<label class="ldsq-chk"><input type="checkbox" id="ldsq-rem" checked> Nhớ trên máy này</label>'+
       '<button type="button" class="ldsq-btn" id="ldsq-open">Mở khóa</button><div class="ldsq-err" id="ldsq-err">'+esc(msg||'')+'</div>'+
-      '<p class="ldsq-note" style="margin-top:6px">Mã chỉ lưu trên máy này, chỉ dùng để lấy số liệu từ GoatCounter.</p></div>',true);
+      '<p class="ldsq-note" style="margin-top:6px">Mã chỉ lưu trên máy này, chỉ dùng để lấy số liệu từ GoatCounter.</p>'+
+      '<p class="ldsq-note" style="margin-top:10px">Chủ trang chưa có mã? <a href="'+base+'/user/api" target="_blank" rel="noopener" style="color:var(--blue,#1F4FD1)">Tạo mã trên GoatCounter</a>: đăng nhập, ô <code>Name</code> gõ tên bạn, chỉ tích <code>Read statistics</code>, bấm <code>Add new</code>, rồi chép dãy mã ở cột <code>Token</code> dán vào ô trên.</p></div>',true);
     var inp=box.querySelector('#ldsq-key');
     function go(){var k=inp.value.trim();if(!k){box.querySelector('#ldsq-err').textContent='Bạn chưa nhập mã.';return;}saveKey(k,box.querySelector('#ldsq-rem').checked);load(k);}
     box.querySelector('#ldsq-open').onclick=go;
